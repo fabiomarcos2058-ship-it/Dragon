@@ -1,15 +1,15 @@
 {
- "versao": "8f9ccf126675",
- "gerado": "2026-12-11T23:01:37Z",
+ "versao": "50040c5d2814",
+ "gerado": "2026-12-11T23:04:36Z",
  "data": "2026-12-11",
- "conteudo": "686ac2c1e1125e76c8e91d0208dc17b78b094986efa70814719ea002add314f3",
- "novidades": "Catálogo atualizado: nomes dos personagens como no jogo em português (ex.: Super Saiyajin Blue Goku, Deus da Destruição Bills). A busca aceita o nome em português ou em inglês.",
+ "conteudo": "4aa805982e128614ecce207901a4190496e55eeb7ca5772aceef2a2cac47f2d5",
+ "novidades": "Catálogo atualizado: eventos, trocas, peças e menus do \"Onde pegar\" em português (ex.: Rush do Super Espaço-Tempo, Medalha Rush, Peça Rara 1).",
  "exe": {
   "versao": 5,
   "sha256": "0f2ac11f6138cae2a42d50aa255f134c05de74f4ff0e42d28ef0c737281aba58"
  },
  "arquivos": {
-  "data.js": "9323930967f9e95fcad156601c249f730fff8a16fbbcf76fc7a55a92ba54acd8",
+  "data.js": "c027c26272674543c628c21e27d139a580cb1f1d25b2dae76200591ec257fcee",
   "img/EqIco_1068.webp": "6c8d43916a1fc822dcd6315e69fafa10d12b37cbed7cd1ea64431ff807460700",
   "img/EqIco_1089.webp": "35ce6d8be1ade0ff01886526b4dd3a749b6b1b9b8f396989690a9caac153a4f2",
   "img/EqIco_1136.webp": "264a93784836e33293a2222e05f7de4aad319dd68b5da9203c1f5320a735e086",
@@ -442,7 +442,7 @@
   "img/i_Cmn_icnPiece_RED1L.webp": "90e0bcc6782cc195a9a6f79f68196adec2022bc710d28419f6e8cfba78d481bf",
   "img/i_Cmn_icnPiece_YEL1L.webp": "819c4c91064e2aecb1864e401c38418c4220aebd372e6dacf5dbd20a9fbce8d4",
   "img/i_Cmn_icnZennyL.webp": "b5d8d856824a220725ec4e2803ec50e690696e0948af03bf4c13cd54304193f1",
-  "index.html": "693ec263d44433bd9b163b55f047aaa9435dd3c7f0deb1271e308d2261de7512"
+  "index.html": "8b9eb443a92f011347947d0051f326232c772fdb40a8f4b8d71777c96886be0e"
  },
  "personagens": {
   "DBL101-01L": "Super Saiyan 4 Goku & Vegeta",

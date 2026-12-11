@@ -179,6 +179,27 @@ for por_time in vt.values():
         for k in ('must', 'pick', 'extra'):
             for e in v['rec'][k]: names.add(e['n'])
 
+def obter(p, txt):
+    """Onde obter: fontes do equipamento (troca, evento, PvP...)."""
+    get_ = []
+    for a in re.finditer(r'<article class="obt-c (s-\w+)" data-k="([^"]*)">(.*?)</article>', p, re.S):
+        st, kind, b = a.groups()
+        nm = re.search(r'class="obt-nm"[^>]*>(.*?)</a>', b, re.S)
+        ln = re.findall(r'<p class="obt-ln"[^>]*>(.*?)</p>', b, re.S)
+        tm = re.findall(r'<time[^>]*>(.*?)</time>', b, re.S)
+        get_.append(dict(st=st[2:], k=html.unescape(kind), n=txt(nm.group(1)) if nm else '', ln=txt(ln[0]) if ln else '', t=txt(tm[-1]) if tm else ''))
+    return get_
+
+def receita(p, txt):
+    """Receita do despertar: Memória do equipamento + fragmentos + Zeni."""
+    aw = re.search(r'<article class="eqd-cc aw">(.*?)</article>', p, re.S)
+    if not aw: return {}
+    its = []
+    for it in re.finditer(r'class="eqd-it"[^>]*title="([^"]*)"[^>]*>\s*<img src="/assets/cmn_items/(\w+)\.webp"[^>]*>\s*<b>(.*?)</b>', aw.group(1), re.S):
+        its.append(dict(n=html.unescape(it.group(1)), ic=it.group(2), q=txt(it.group(3)).replace('×', '').strip()))
+    mem = re.search(r'<small>Memory</small><b>(.*?)</b>', aw.group(1), re.S)
+    return {'awk': dict(mem=txt(mem.group(1)).replace('×', '').strip() if mem else '', its=its)}
+
 def req_slots(p, txt):
     """Requisitos (quem pode equipar) e efeitos dos slots de uma página de equipamento."""
     req = re.search(r'class="eqd-req">(.*?)</section>', p, re.S)
@@ -206,22 +227,17 @@ def eq_detail(e):
         forma = lambda sl: [[len(o) for o in x] for x in sl]
         if forma(spt) == forma(d['slots']) and [len(g) for g in wpt] == [len(g) for g in d['who']]:
             d['whopt'], d['slotspt'] = wpt, spt
-    get_ = []
-    for a in re.finditer(r'<article class="obt-c (s-\w+)" data-k="([^"]*)">(.*?)</article>', p, re.S):
-        st, kind, b = a.groups()
-        nm = re.search(r'class="obt-nm"[^>]*>(.*?)</a>', b, re.S)
-        ln = re.findall(r'<p class="obt-ln"[^>]*>(.*?)</p>', b, re.S)
-        tm = re.findall(r'<time[^>]*>(.*?)</time>', b, re.S)
-        get_.append(dict(st=st[2:], k=html.unescape(kind), n=txt(nm.group(1)) if nm else '', ln=txt(ln[0]) if ln else '', t=txt(tm[-1]) if tm else ''))
-    d['get'] = get_
-    # receita do despertar: Memória do equipamento + fragmentos + Zeni
-    aw = re.search(r'<article class="eqd-cc aw">(.*?)</article>', p, re.S)
-    if aw:
-        its = []
-        for it in re.finditer(r'class="eqd-it"[^>]*title="([^"]*)"[^>]*>\s*<img src="/assets/cmn_items/(\w+)\.webp"[^>]*>\s*<b>(.*?)</b>', aw.group(1), re.S):
-            its.append(dict(n=html.unescape(it.group(1)), ic=it.group(2), q=txt(it.group(3)).replace('×', '').strip()))
-        mem = re.search(r'<small>Memory</small><b>(.*?)</b>', aw.group(1), re.S)
-        d['awk'] = dict(mem=txt(mem.group(1)).replace('×', '').strip() if mem else '', its=its)
+    d['get'] = obter(p, txt)
+    d.update(receita(p, txt))
+    if ppt:  # nomes de eventos, moedas e fragmentos em português, na mesma ordem
+        gpt = obter(ppt, txt)
+        if [g['k'] for g in gpt] == [g['k'] for g in d['get']]:
+            for g, gp in zip(d['get'], gpt):
+                if gp['n']: g['np'] = gp['n']
+                if gp['ln']: g['lp'] = gp['ln']
+        rpt = receita(ppt, txt)
+        if 'awk' in d and 'awk' in rpt and len(rpt['awk']['its']) == len(d['awk']['its']):
+            for it, ip in zip(d['awk']['its'], rpt['awk']['its']): it['np'] = ip['n']
     return d
 
 eqs = {}
