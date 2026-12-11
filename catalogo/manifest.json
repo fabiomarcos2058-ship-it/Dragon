@@ -1,9 +1,9 @@
 {
- "versao": "18fb7039ea35",
- "gerado": "2026-12-11T22:14:36Z",
+ "versao": "6bdfab4eef7c",
+ "gerado": "2026-12-11T22:18:21Z",
  "data": "2026-12-11",
  "conteudo": "b1bd30dfea0e869d3992700ae19c162e0e071f90f1d33183ce2f582f7835fcf8",
- "novidades": "Catálogo atualizado: 205 personagens novos: Super Saiyan 4 Goku & Vegeta, Omega Shenron, Super Saiyan God SS Vegeta, Super Saiyan Trunks (Teen) & Gohan, Super Saiyan God Shallet, Super Saiyan Rosé Ultra Supervillain Goku Black…; 103 equipamentos novos.",
+ "novidades": "Catálogo atualizado: cada equipamento mostra quem pode usar, e avisa quando a versão Ouro não serve para o personagem (só depois de despertar).",
  "exe": {
   "versao": 5,
   "sha256": "0f2ac11f6138cae2a42d50aa255f134c05de74f4ff0e42d28ef0c737281aba58"
@@ -431,7 +431,7 @@
   "img/c83.webp": "ff3e273fec0940d0229371eaff7bbe24dd96bee569bb4f59823599ace1b41388",
   "img/c85.webp": "9197242e4e248ac1e6c1b68b0374d994cd6e1d13ada80e74370378ed1515a616",
   "img/c9000.webp": "f9d82fe3f762ff187999077f134c9211bda6c893d05a88dbdb02b17836346f43",
-  "index.html": "5a52cf198c43eca99518448cc2c3964fd1dfbae945ab3ae9c9a6d0ffb78a7185"
+  "index.html": "34a0af16019c01dd1c76a3dfc0c450904b495d7266f6a0d4fe52171952f50005"
  },
  "personagens": {
   "DBL101-01L": "Super Saiyan 4 Goku & Vegeta",
