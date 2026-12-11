@@ -1,6 +1,6 @@
 {
- "versao": "3e2c4eb148bb",
- "gerado": "2026-12-11T22:00:20Z",
+ "versao": "82334467cc94",
+ "gerado": "2026-12-11T22:02:59Z",
  "data": "2026-12-11",
  "conteudo": "56dc879d8c90a3d22abeb874877a0f535ee352f069e2159b5ac57f72128ca5e1",
  "novidades": "Catálogo atualizado: melhorias no app.",
@@ -9,7 +9,7 @@
   "sha256": "0f2ac11f6138cae2a42d50aa255f134c05de74f4ff0e42d28ef0c737281aba58"
  },
  "arquivos": {
-  "data.js": "a407f934ca211c1ad356fe49403f2adf293abb3fca44b8d47ee09b6151920fa7",
+  "data.js": "e03e094d32f8a7b54e6004ac036901960a82b06b7d7bb67ad467308b525cdd6d",
   "img/EqIco_1381.webp": "6f9f08f2d9ce2c669c954288e8e8eec4b0e7035aa9d33fb3b22eeb43c2fc716d",
   "img/EqIco_1419.webp": "39a333c615700ef85922260bbe45514a8f3d41c54e520494d830287c7cc41b82",
   "img/EqIco_1449.webp": "0b12b8b6ba092fe5bc4aae347418d8b855939716d234ad2f23da95a6de0922ed",
