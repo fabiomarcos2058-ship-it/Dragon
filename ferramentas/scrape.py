@@ -60,6 +60,11 @@ for m in re.finditer(r'<a href="character/(\d+)" class="chara-list[^"]*"([^>]*)>
                      rar=attrs.get('rarity'), zk=attrs.get('zenkai') == '1', ll=attrs.get('lf') == '1',
                      tags=[int(t) for t in attrs.get('tags', '').split()], icon=icons[0] if icons else None))
 print('characters', len(allc), 'tags', len(tagmap))
+# nomes das tags no jogo em português (Brasil), pelo mesmo número
+tpt = {}
+for m in re.finditer(r'\[(\d+),"((?:[^"\\]|\\.)*)","Tags"\]', get('https://pt-br.dblegends.net/characters') or ''):
+    if int(m.group(1)) in tagmap: tpt[tagmap[int(m.group(1))]] = json.loads('"%s"' % m.group(2))
+if len(tpt) < len(tagmap) * 0.9: FALHAS.append('tags pt-br incompletas')
 
 # ---------- vault team ----------
 def vault_team(team):
@@ -128,6 +133,10 @@ def detail(c):
     c['z'] = z.get('Z Ability IV') or z.get('Z Ability III')
     c['zen'] = z[zkeys[-1]] if zkeys else None
     c['tagn'] = [v[0] for v in tr.values() if v[0]]
+    # mesmas tags em português (Brasil), pelo mesmo número: vira o dicionário inglês → jogo em português
+    ppt = get('https://pt-br.dblegends.net/character/%d' % c['id'])
+    trpt = (jscript(ppt, 'tr') or {}) if ppt else {}
+    c['_tpt'] = {v[0]: trpt[k][0] for k, v in tr.items() if v[0] and k in trpt and trpt[k][0]}
     return c
 
 with ThreadPoolExecutor(4) as ex:
@@ -245,7 +254,9 @@ with ThreadPoolExecutor(4) as ex: list(ex.map(dl, jobs))
 # ---------- write ----------
 if FALHAS or len(allc) < 500 or not eqlist:
     sys.exit('Coleta incompleta (%d falhas, %d personagens): nada foi escrito.' % (len(FALHAS), len(allc)))
+for c in want: tpt.update(c.pop('_tpt', {}))
 lib = dict(
+    tpt=tpt,
     teams=[dict(s=slug, n=tagmap.get(tag, slug), tag=tagmap.get(tag, slug)) for slug, tag in TEAMS],
     updated=time.strftime('%Y-%m-%d'),
     tags={str(k): v for k, v in tagmap.items()},
