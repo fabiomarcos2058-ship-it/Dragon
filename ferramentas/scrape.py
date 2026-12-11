@@ -139,6 +139,12 @@ eqlist = []
 for m in re.finditer(r'<a href="/equip/(\d+)" class="eqc"[^>]*title="([^"]*)">\s*<span class="eqx-thumb"><img class="eqx-art" src="assets/equips/(\w+)\.webp"[^>]*/><span class="eqx-frame (\w+)"', eqh):
     eqlist.append(dict(id=int(m.group(1)), n=html.unescape(m.group(2)), icon=m.group(3), fr=m.group(4)))
 print('equipment list', len(eqlist))
+# nomes oficiais em português (Brasil), como aparecem no jogo
+eqpt = {}
+for m in re.finditer(r'<a href="/equip/(\d+)" class="eqc"[^>]*title="([^"]*)"', get('https://pt-br.dblegends.net/equipment') or ''):
+    eqpt[int(m.group(1))] = html.unescape(m.group(2))
+print('equipment pt-br', len(eqpt))
+if len(eqpt) < len(eqlist) * 0.9: FALHAS.append('lista pt-br de equipamentos incompleta')
 
 def find_eq(name):
     aw = name.startswith('[Awakened] ')
@@ -161,6 +167,7 @@ def eq_detail(e):
     p = get('https://dblegends.net/equip/%d' % e['id'])
     txt = lambda s: re.sub(r'\s+', ' ', html.unescape(re.sub(r'<[^>]+>', ' ', s))).replace(' %', '%').replace('% ~ ', '% ~ ').strip()
     d = dict(id=e['id'], n=e['n'], icon=e['icon'], fr=e['fr'])
+    if eqpt.get(e['id']): d['pt'] = eqpt[e['id']]
     req = re.search(r'class="eqd-req">(.*?)</section>', p, re.S)
     grps = re.findall(r'<div class="eqd-grp">(.*?)</div>', req.group(1), re.S) if req else []
     if req and not grps:
