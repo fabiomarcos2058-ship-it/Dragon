@@ -1,15 +1,15 @@
 {
- "versao": "898fb89fc221",
- "gerado": "2026-12-11T22:35:17Z",
+ "versao": "2c6749a5420d",
+ "gerado": "2026-12-11T22:36:31Z",
  "data": "2026-12-11",
- "conteudo": "02a2a536aee7f1116b9bcf966f3f9dd75d05cc6e8022cb40c47abc7893e24e82",
- "novidades": "Catálogo atualizado: os equipamentos agora aparecem com o nome em português do jogo (ex.: \"Poder máximo!\"), com o original em inglês embaixo.",
+ "conteudo": "971e0d15a6c31ed918bef0d9114bd32433eb914256b599f66312c3ad02d092a5",
+ "novidades": "Catálogo atualizado: efeitos e requisitos dos equipamentos agora com os textos do jogo em português (Ataque Físico, Defesa de Energia, Clã Vegeta...).",
  "exe": {
   "versao": 5,
   "sha256": "0f2ac11f6138cae2a42d50aa255f134c05de74f4ff0e42d28ef0c737281aba58"
  },
  "arquivos": {
-  "data.js": "2811b8b6ba5569e7f2f887ac4de91d7483fa14089b30e10e760b68aaface383c",
+  "data.js": "73732d2ec85d0251bed2be0da774face3395fa6b0211b9c92455ad0d409e67e0",
   "img/EqIco_1068.webp": "6c8d43916a1fc822dcd6315e69fafa10d12b37cbed7cd1ea64431ff807460700",
   "img/EqIco_1089.webp": "35ce6d8be1ade0ff01886526b4dd3a749b6b1b9b8f396989690a9caac153a4f2",
   "img/EqIco_1136.webp": "264a93784836e33293a2222e05f7de4aad319dd68b5da9203c1f5320a735e086",
@@ -442,7 +442,7 @@
   "img/i_Cmn_icnPiece_RED1L.webp": "90e0bcc6782cc195a9a6f79f68196adec2022bc710d28419f6e8cfba78d481bf",
   "img/i_Cmn_icnPiece_YEL1L.webp": "819c4c91064e2aecb1864e401c38418c4220aebd372e6dacf5dbd20a9fbce8d4",
   "img/i_Cmn_icnZennyL.webp": "b5d8d856824a220725ec4e2803ec50e690696e0948af03bf4c13cd54304193f1",
-  "index.html": "691daa49b8f7855745691195e16774a2aa3df9a4af5318dce811f90d6e083b7f"
+  "index.html": "3f9bb800730ada63cd3fb5d96f03b19c36845c6f382880a4abab9c25651f05a7"
  },
  "personagens": {
   "DBL101-01L": "Super Saiyan 4 Goku & Vegeta",

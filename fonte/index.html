@@ -227,6 +227,9 @@ function wRow(g){const [ic,nm,ab]=WK[g.k]||['•',g.k,''];
  const live=g.st==='live';
  const linha=[n&&esc(n),g.ln&&esc(lnTr(g.ln))].filter(Boolean).join(' · ');
  return `<div class="wr"><span class="wi">${ic}</span><div><span class="wt">${esc(nm)}</span>${ab?`<span class="ab">${esc(ab)}</span>`:''}${live?'<span class="ab now">rolando agora</span>':''}${linha?'<br>'+linha:''}${g.t&&g.k!=='Awakening'?`<br><small>${esc(dt(g.t))}</small>`:''}</div></div>`}
+// Texto oficial do jogo em português para um efeito (slot i, opção j, linha k); cai na tradução própria se faltar.
+const ptx=t=>t.replace(/"Tag: ([^"]+)"/g,'$1').replace(/"(?:Elemento|Element): (\w+)"/g,'Elemento $1').replace(/"(?:Episódio|Episode): ([^"]+)"/g,'Episódio $1').replace(/"(?:Personagem|Character): ([^"]+)"/g,'$1').replace(/"(?:Estilo de Batalha|Battle Style): ([^"]+)"/g,'$1').replace(/ ~ /g,' a ').replace(/(\d+)\.(\d+)%/g,'$1,$2%');
+const efx=(e,i,j,k,x)=>{const p=e.slotspt?.[i]?.[j]?.[k];return p?ptx(p):tr(x)};
 const whoTxt=w=>(w||[]).map(g=>g.map(x=>x.replace(/ Type$/,'')).join(' + ')).join(' ou ');
 function whereView(e,ouro,c){
  const vale=g=>(g.n||g.ln)&&!(g.k==='Awakening'&&e.awk);const ok=(e.get||[]).filter(g=>g.st!=='end'&&vale(g)),fim=(e.get||[]).filter(g=>g.st==='end'&&vale(g));
@@ -238,7 +241,7 @@ function whereView(e,ouro,c){
   const itn=n=>n==='Zeni'?'Zeni':n.replace(/^(Rare )?Fragment\b/,(m,r)=>r?'Fragmento Raro':'Fragmento').replace(/\[(\w+)\]/,(m,c)=>'['+(PT[c]||c)+']');
   if(R)h+=`<div class="sub2">Como despertar (Equipment → Awakening):</div><div class="awr"><span class="awi"><span class="mem"><img src="img/${esc(e.icon)}.webp" alt=""></span><b>×${esc(R.mem||'1')}</b><small>Memória (item verde) deste equipamento</small></span>${R.its.map(it=>`<span class="awi"><img src="img/i_${esc(it.ic)}.webp" alt=""><b>${it.n==='Zeni'?'':'×'}${esc(it.q.replace(/,/g,'.'))}</b><small>${esc(itn(it.n))}</small></span>`).join('')}</div><div class="get">A Memória sai na troca de planta acima. <a href="#despertar">Como funciona?</a></div>`;
   if(ouro){const pode=!c||eligible(c,ouro.who);
-   h+=`<div class="get">Existe também uma versão Ouro${ouro.who&&ouro.who.length?`, que só pode ser usada por ${esc(whoTxt(ouro.who))}`:''}. Ela é outro equipamento e não entra no despertar.</div>`+(pode?'':`<div class="tip">⚠️ Ele não consegue usar a versão Ouro: use só a Despertada (equipável por ${esc(whoTxt(e.who))}).</div>`);
+   h+=`<div class="get">Existe também uma versão Ouro${ouro.who&&ouro.who.length?`, que só pode ser usada por ${esc(whoTxt(ouro.whopt||ouro.who))}`:''}. Ela é outro equipamento e não entra no despertar.</div>`+(pode?'':`<div class="tip">⚠️ Ele não consegue usar a versão Ouro: use só a Despertada (equipável por ${esc(whoTxt(e.whopt||e.who))}).</div>`);
    const ob=(ouro.get||[]).filter(g=>g.st!=='end'&&vale(g));if(pode&&ob.length)h+=`<details><summary>Onde pegar a versão Ouro</summary>${ob.map(wRow).join('')}</details>`}
  }
  if(fim.length)h+=`<details><summary>Já saiu em ${fim.length} evento${fim.length>1?'s':''} que acabou (pode voltar)</summary>${fim.map(wRow).join('')}</details>`;
@@ -280,16 +283,16 @@ function eqView(name,c,all,label,cls,note){
  if(S.gear==='gold'&&/awaken/.test(e.fr)){if(e.base&&eligible(c,e.base.who)){e=e.base;gold=true}else return `<div class="eq"><div class="eqt"><div class="fr aw"><img src="img/${esc(e.icon)}.webp" alt=""></div><div><span class="tag ${cls}">${label}</span><div class="eqn">${eqName(e)}</div></div></div><div class="tip">Só existe em versão Despertada para ele. Troque para "Ouro + Despertados" para ver.</div></div>`}
  const aw=/awaken/.test(e.fr);
  const slots=e.slots.map((opts,i)=>{
-  if(opts.length<2)return `<div><small>Slot ${i+1}</small> ${opts[0].map(x=>esc(tr(x))).join(' + ')}</div>`;
+  if(opts.length<2)return `<div><small>Slot ${i+1}</small> ${opts[0].map((x,k)=>esc(efx(e,i,0,k,x))).join(' + ')}</div>`;
   const sc=opts.map(o=>optScore(c,all,o.join(' ')));const best=Math.max(...sc);const uniq=sc.filter(x=>x===best).length===1;
-  return opts.map((o,j)=>`<div class="${uniq?(sc[j]===best?'pk':'no'):''}"><small>Slot ${i+1} · opção ${j+1}${uniq&&sc[j]===best?' ✔ fique com esta':''}</small><br>${o.map(x=>esc(tr(x))).join(' + ')}</div>`).join('')}).join('');
+  return opts.map((o,j)=>`<div class="${uniq?(sc[j]===best?'pk':'no'):''}"><small>Slot ${i+1} · opção ${j+1}${uniq&&sc[j]===best?' ✔ fique com esta':''}</small><br>${o.map((x,k)=>esc(efx(e,i,j,k,x))).join(' + ')}</div>`).join('')}).join('');
  let tip='';
  if(note){const t=ntr(note);const nn=note.toLowerCase().replace(/-/g,' ');
   const tagsIn=Object.values(D.tags).filter(x=>x.length>3&&!/Type$/.test(x)&&new RegExp('\\b'+x.toLowerCase().replace(/[.*+?^${}()|[\]\\]/g,'\\$&')+'\\b').test(nn));
   if(/\bmelee\b/.test(nn))tagsIn.push('Melee Type');if(/\branged\b/.test(nn))tagsIn.push('Ranged Type');if(/17&frieza/.test(nn))tagsIn.push('17&F');
   const met=tagsIn.length&&tagsIn.every(k=>all.some(o=>o&&o!==c&&(k==='17&F'?o.code==='DBL97-02L':o.tags.includes(k))));
   tip=`<div class="tip${met?' ok':''}">${met?'✔ Seu time atende: ':''}${esc(t)}</div>`}
- return `<div class="eq${cls==='o'?' best':''}"><div class="eqt"><div class="fr${aw?' aw':''}"><img src="img/${esc(e.icon)}.webp" alt="${esc(e.pt||e.n)}" loading="lazy"></div><div><span class="tag ${cls}">${label}</span><span class="tag ${aw?'aw':'gd'}">${aw?'Despertado':'Ouro'}</span><div class="eqn">${eqName(e)}</div>${e.who&&e.who.length?`<div class="get">Equipável: ${esc(whoTxt(e.who))}</div>`:''}</div></div>${gold?'<div class="tip">Versão Ouro: mais fraca que a Despertada.</div>':''}<div class="sl">${slots}</div>${tip}${whereView(e,gold?null:ouro,c)}</div>`;
+ return `<div class="eq${cls==='o'?' best':''}"><div class="eqt"><div class="fr${aw?' aw':''}"><img src="img/${esc(e.icon)}.webp" alt="${esc(e.pt||e.n)}" loading="lazy"></div><div><span class="tag ${cls}">${label}</span><span class="tag ${aw?'aw':'gd'}">${aw?'Despertado':'Ouro'}</span><div class="eqn">${eqName(e)}</div>${e.who&&e.who.length?`<div class="get">Equipável: ${esc(whoTxt(e.whopt||e.who))}</div>`:''}</div></div>${gold?'<div class="tip">Versão Ouro: mais fraca que a Despertada.</div>':''}<div class="sl">${slots}</div>${tip}${whereView(e,gold?null:ouro,c)}</div>`;
 }
 
 function render(){

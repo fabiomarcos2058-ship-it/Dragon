@@ -163,25 +163,33 @@ for por_time in vt.values():
         for k in ('must', 'pick', 'extra'):
             for e in v['rec'][k]: names.add(e['n'])
 
+def req_slots(p, txt):
+    """Requisitos (quem pode equipar) e efeitos dos slots de uma página de equipamento."""
+    req = re.search(r'class="eqd-req">(.*?)</section>', p, re.S)
+    grps = re.findall(r'<div class="eqd-grp">(.*?)</div>', req.group(1), re.S) if req else []
+    if req and not grps:
+        grps = [req.group(1).split('eqd-aw')[0]]
+    who = [[txt(c) for c in re.findall(r'class="eqd-chip[^"]*"[^>]*>(.*?)</a>', g, re.S)] for g in grps]
+    slots = []
+    for sm in re.finditer(r'<div class="eqd-slot" data-s="(\d)">(.*?)(?=<div class="eqd-slot"|</div>\s*<aside)', p, re.S):
+        body = sm.group(2)
+        opts = re.split(r'<div class="eqd-optc">', body)[1:] if 'eqd-optc' in body else [body]
+        slots.append([[txt(x) for x in re.findall(r'<div class="eqd-etx">(.*?)</div>', o, re.S)] for o in opts])
+    return who, slots
+
 def eq_detail(e):
     p = get('https://dblegends.net/equip/%d' % e['id'])
     txt = lambda s: re.sub(r'\s+', ' ', html.unescape(re.sub(r'<[^>]+>', ' ', s))).replace(' %', '%').replace('% ~ ', '% ~ ').strip()
     d = dict(id=e['id'], n=e['n'], icon=e['icon'], fr=e['fr'])
     if eqpt.get(e['id']): d['pt'] = eqpt[e['id']]
-    req = re.search(r'class="eqd-req">(.*?)</section>', p, re.S)
-    grps = re.findall(r'<div class="eqd-grp">(.*?)</div>', req.group(1), re.S) if req else []
-    if req and not grps:
-        grps = [req.group(1).split('eqd-aw')[0]]
-    d['who'] = [[txt(c) for c in re.findall(r'class="eqd-chip[^"]*"[^>]*>(.*?)</a>', g, re.S)] for g in grps]
-    slots = []
-    for sm in re.finditer(r'<div class="eqd-slot" data-s="(\d)">(.*?)(?=<div class="eqd-slot"|</div>\s*<aside)', p, re.S):
-        body = sm.group(2)
-        if 'eqd-optc' in body:
-            opts = re.split(r'<div class="eqd-optc">', body)[1:]
-        else:
-            opts = [body]
-        slots.append([[txt(x) for x in re.findall(r'<div class="eqd-etx">(.*?)</div>', o, re.S)] for o in opts])
-    d['slots'] = slots
+    d['who'], d['slots'] = req_slots(p, txt)
+    # textos oficiais do jogo em português (Brasil): só para mostrar; a lógica usa os em inglês
+    ppt = get('https://pt-br.dblegends.net/equip/%d' % e['id'])
+    if ppt:
+        wpt, spt = req_slots(ppt, txt)
+        forma = lambda sl: [[len(o) for o in x] for x in sl]
+        if forma(spt) == forma(d['slots']) and [len(g) for g in wpt] == [len(g) for g in d['who']]:
+            d['whopt'], d['slotspt'] = wpt, spt
     get_ = []
     for a in re.finditer(r'<article class="obt-c (s-\w+)" data-k="([^"]*)">(.*?)</article>', p, re.S):
         st, kind, b = a.groups()
