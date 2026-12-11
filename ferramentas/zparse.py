@@ -4,18 +4,23 @@ import re, json, sys
 STAT = {('Strike', 'Attack'): 'sa', ('Blast', 'Attack'): 'ba', ('Strike', 'Defense'): 'sd', ('Blast', 'Defense'): 'bd'}
 
 def stats_of(s):
+    try: return _stats_of(s)
+    except (ValueError, KeyError): return []  # formato desconhecido: ignora a linha
+
+def _stats_of(s):
     s = s.strip().rstrip('.')
-    if 'Health' in s: return ['hp']
-    parts = [p.strip() for p in s.split('&')]
+    if re.search(r'health', s, re.I) and '&' not in s: return ['hp']
+    parts = [re.sub(r'\b(base|max)\b', '', p, flags=re.I).split() for p in s.split('&')]
+    parts = [p for p in parts if p]
     out = []
-    if len(parts) == 1:
-        t, n = parts[0].split()
-        return [STAT[(t, n)]]
-    a, b = parts
-    aw, bw = a.split(), b.split()
-    if len(aw) == 1: aw = [aw[0], bw[-1]]
-    if len(bw) == 1: bw = [aw[0], bw[0]]
-    return [STAT[tuple(aw)], STAT[tuple(bw)]]
+    for i, w in enumerate(parts):
+        if len(w) == 1:  # "Strike Attack & Defense" / "Strike & Blast Attack"
+            outro = parts[i - 1] if i else parts[i + 1] if i + 1 < len(parts) else w
+            w = [outro[0], w[0]] if w[0] in ('Attack', 'Defense') else [w[0], outro[-1]]
+        if len(w) == 1 and re.match(r'health', w[0], re.I): out.append('hp'); continue
+        k = STAT.get(tuple(w[-2:]))
+        if k: out.append(k)  # partes como "Critical" ficam de fora
+    return out
 
 def atom(s):
     s = s.strip().strip('"').strip()
@@ -50,26 +55,32 @@ def parse(text):
             if not lines or not lines[0].startswith('If '): skipped.append(blk); continue
             st = {}
             for l in lines[1:]:
-                m = re.match(r'・Base (.+?) \+(\d+)%', l)
+                m = re.match(r'・(?:Max )?[Bb]ase (.+?) \+(\d+)%', l)
                 if m:
                     for k in stats_of(m.group(1)): st[k] = st.get(k, 0) + int(m.group(2))
                 else: skipped.append(l)
-            rules.append({'c': cond_short(lines[0][3:]), 's': st})
+            if st: rules.append({'c': cond_short(lines[0][3:]), 's': st})  # blocos só de dano (sem status base) ficam de fora
         return rules, skipped
-    m = re.match(r'Increases the following stats of (.*?) during battle:\n(.*)', t, re.S)
+    m = re.match(r'Increases the following stat(?:us)?(?:es|s) (?:of (.*?) )?during battle:\s*\n(.*)', t, re.S)
     if m:
-        st = {}
-        for l in m.group(2).split('\n'):
+        st, quem, corpo = {}, m.group(1), m.group(2)
+        cond = None
+        if '[Targets]' in corpo:  # cada linha de alvo: todas as condições juntas (E); linhas diferentes: OU
+            corpo, alvos = corpo.split('[Targets]', 1)
+            cond = [[atom(x) for x in re.findall(r'"[^"]+"', l)] for l in alvos.split('\n') if '"' in l]
+        for l in corpo.split('\n'):
             mm = re.match(r'\+(\d+)% to (?:max )?base (.+?)\.?$', l.strip())
             if mm:
                 for k in stats_of(mm.group(2)): st[k] = st.get(k, 0) + int(mm.group(1))
             elif l.strip(): skipped.append(l)
-        return [{'c': cond_long(m.group(1)), 's': st}], skipped
+        return ([{'c': cond or cond_long(quem or ''), 's': st}] if st else []), skipped
     body = re.sub(r'\s*during battle\.?\s*$', '', t.strip())
-    for cl in re.split(r' and (?=\+\d+%)', body):
+    for cl in re.split(r',?\s+and\s+(?=\+\d+%)|,\s*(?=\+\d+%)', body):
         mm = re.match(r'\+(\d+)% to (.*?) (?:max )?base (.+)$', cl.strip())
         if not mm or 'damage' in cl: skipped.append(cl); continue
-        rules.append({'c': cond_long(mm.group(2)), 's': {k: int(mm.group(1)) for k in stats_of(mm.group(3))}})
+        st = {k: int(mm.group(1)) for k in stats_of(mm.group(3))}
+        if st: rules.append({'c': cond_long(mm.group(2)), 's': st})
+        else: skipped.append(cl)
     return rules, skipped
 
 if __name__ == '__main__':
@@ -80,9 +91,9 @@ if __name__ == '__main__':
         for k in ('z', 'zen'):
             r, sk = parse(c.get(k))
             c[k + 'r'] = r
-            if c.get(k) and (not r or any(not x['s'] for x in r)):
+            if c.get(k) and not r and re.search(r'[Bb]ase (Strike|Blast|Health)', c[k]):
                 bad += 1; print('UNPARSED', c['n'], k, repr(c[k])[:200])
             for s in sk:
-                if 'damage' not in s and 'Damage Guard' not in s: print('skip', c['n'], k, s[:120])
+                if not re.search(r'damage|Damage Guard|Ki Recovery|Critical|recover', s, re.I): print('skip', c['n'], k, s[:120])
     json.dump(d, open(path, 'w', encoding='utf8'), ensure_ascii=False, separators=(',', ':'))
     print('bad', bad)

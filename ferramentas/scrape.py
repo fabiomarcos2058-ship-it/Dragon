@@ -1,4 +1,4 @@
-"""Uso: python scrape.py catalogo [time no dblvault] [id da tag]
+"""Uso: python scrape.py catalogo [times]   ex.: universe-rep:56,god-ki:40 (time no dblvault:id da tag no dblegends)
 Depois: python zparse.py catalogo/data.json  e  python montar_catalogo.py
 Com DBL_CACHE=1 guarda as páginas em ferramentas/cache (só para testes locais).
 Se alguma página falhar, sai com erro e não escreve nada.
@@ -20,7 +20,9 @@ def get(url, binary=False):
     if cf and not binary and os.path.exists(cf):
         return open(cf, encoding='utf8').read()
     err = None
-    for i in range(5):
+    if 'dblvault.com' in url:
+        time.sleep(1.2)  # o dblvault limita acessos seguidos
+    for i in range(6):
         try:
             r = urllib.request.urlopen(urllib.request.Request(url, headers=UA), timeout=40).read()
             if binary: return r
@@ -28,15 +30,21 @@ def get(url, binary=False):
             if cf: open(cf, 'w', encoding='utf8').write(s)
             return s
         except Exception as e:
-            err = e; time.sleep(2 + i * 2)
+            err = e
+            espera = 2 + i * 2
+            if getattr(e, 'code', None) == 429:  # pediu para esperar
+                ra = e.headers.get('Retry-After') if getattr(e, 'headers', None) else None
+                espera = int(ra) if ra and ra.isdigit() else 15 * (i + 1)
+            time.sleep(min(espera, 120))
     print('FAIL', url, err); FALHAS.append(url); return None
 
 def jscript(page, sid):
     m = re.search(r'<script id="%s"\s+type="application/json">(.*?)</script>' % sid, page, re.S)
     return json.loads(m.group(1)) if m else None
 
-TEAM = sys.argv[2] if len(sys.argv) > 2 else 'universe-rep'
-TEAM_TAG = int(sys.argv[3]) if len(sys.argv) > 3 else 56
+# Times do catálogo: slug no dblvault, id da tag no dblegends. Para adicionar um time, inclua aqui.
+TIMES_PADRAO = 'universe-rep:56,god-ki:40,gt:32,hybrid-saiyan:8'
+TEAMS = [(t.split(':')[0], int(t.split(':')[1])) for t in (sys.argv[2] if len(sys.argv) > 2 else TIMES_PADRAO).split(',')]
 
 # ---------- all characters ----------
 ch = get('https://dblegends.net/characters')
@@ -66,6 +74,7 @@ def vault_team(team):
 
 def vault_char(team, vid):
     p = get('https://dblvault.com/teams/%s/%d' % (team, vid))
+    if not p: return dict(must=[], pick=[], extra=[])  # a falha já foi anotada: a coleta será recusada no fim
     secs, cur = [], None
     for m in re.finditer(r'<h[234][^>]*>(.*?)</h[234]>|<img[^>]*src="https://images\.dblvault\.com/equipment_images/\d+\.webp"[^>]*>|<textarea[^>]*>(.*?)</textarea>', p, re.S):
         if m.group(1) is not None:
@@ -83,19 +92,25 @@ def vault_char(team, vid):
         elif s['h'].startswith('Note Worthy'): extra = s['eq']
     return dict(must=must, pick=pick, extra=extra)
 
-team = vault_team(TEAM)
-seen, roles = {}, {}
-for sec, vid, code in team:
-    if sec.upper().startswith('NOTES'): sec = 'Escolhas'
-    roles.setdefault(code, sec)
-    seen[code] = vid
-print('vault team', len(seen))
-with ThreadPoolExecutor(4) as ex:
-    vres = dict(zip(seen, ex.map(lambda c: vault_char(TEAM, seen[c]), seen)))
+# vt[code][time] = {role, rec}
+vt, jobs_v = {}, []
+for slug, _tag in TEAMS:
+    seen = {}
+    for sec, vid, code in vault_team(slug):
+        if sec.upper().startswith('NOTES'): sec = 'Escolhas'
+        if code not in seen:
+            seen[code] = vid
+            vt.setdefault(code, {})[slug] = {'role': sec}
+    print('vault team', slug, len(seen))
+    jobs_v += [(slug, code, vid) for code, vid in seen.items()]
+with ThreadPoolExecutor(1) as ex:  # um por vez: o dblvault limita acessos
+    for (slug, code, _), rec in zip(jobs_v, ex.map(lambda j: vault_char(j[0], j[2]), jobs_v)):
+        vt[code][slug]['rec'] = rec
 
 # ---------- character details ----------
 bycode = {c['code']: c for c in allc}
-want = [c for c in allc if TEAM_TAG in c['tags'] or c['code'] in seen]
+team_tags = {tag for _, tag in TEAMS}
+want = [c for c in allc if team_tags & set(c['tags']) or c['code'] in vt]
 print('library chars', len(want))
 
 def clean(t):
@@ -137,9 +152,10 @@ def find_eq(name):
     return cands[0] if cands else None
 
 names = set()
-for v in vres.values():
-    for k in ('must', 'pick', 'extra'):
-        for e in v[k]: names.add(e['n'])
+for por_time in vt.values():
+    for v in por_time.values():
+        for k in ('must', 'pick', 'extra'):
+            for e in v['rec'][k]: names.add(e['n'])
 
 def eq_detail(e):
     p = get('https://dblegends.net/equip/%d' % e['id'])
@@ -171,7 +187,7 @@ def eq_detail(e):
 
 eqs = {}
 with ThreadPoolExecutor(4) as ex:
-    found = {n: find_eq(n) for n in names}
+    found = {n: find_eq(n) for n in sorted(names)}
     for n, f in found.items():
         if not f: print('NO MATCH', n)
     res = list(ex.map(eq_detail, [f for f in found.values() if f]))
@@ -204,11 +220,12 @@ with ThreadPoolExecutor(4) as ex: list(ex.map(dl, jobs))
 if FALHAS or len(allc) < 500 or not eqlist:
     sys.exit('Coleta incompleta (%d falhas, %d personagens): nada foi escrito.' % (len(FALHAS), len(allc)))
 lib = dict(
-    team=TEAM, updated=time.strftime('%Y-%m-%d'),
+    teams=[dict(s=slug, n=tagmap.get(tag, slug), tag=tagmap.get(tag, slug)) for slug, tag in TEAMS],
+    updated=time.strftime('%Y-%m-%d'),
     tags={str(k): v for k, v in tagmap.items()},
     chars=[dict(id=c['id'], code=c['code'], n=c['name'], f=c['form'], el=c['el'], r=c['rar'], ll=c['ll'], zk=c['zk'],
                 tags=c.get('tagn') or [tagmap.get(t, '') for t in c['tags'] if t in tagmap],
-                z=c.get('z'), zen=c.get('zen'), role=roles.get(c['code']), rec=vres.get(c['code'])) for c in want],
+                z=c.get('z'), zen=c.get('zen'), vt=vt.get(c['code'], {})) for c in want],
     eq=eqs,
     index=[[c['id'], c['code'], c['name'], c['el']] for c in allc],
 )

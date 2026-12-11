@@ -26,7 +26,7 @@ jobs:
           python-version: '3.12'
 
       - name: Coletar (dblegends.net + dblvault.com)
-        run: python ferramentas/scrape.py catalogo universe-rep 56
+        run: python ferramentas/scrape.py catalogo
 
       - name: Ler habilidades Z e Zenkai
         run: python ferramentas/zparse.py catalogo/data.json
