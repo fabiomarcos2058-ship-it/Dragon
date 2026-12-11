@@ -248,6 +248,8 @@ function whereView(e,ouro,c){
  return `<div class="where"><b>Onde pegar</b>${h}</div>`}
 
 // Guias (times do dblvault): qual guia usar para as recomendações.
+// Nome do personagem como no jogo em português (a lógica usa c.n, em inglês).
+const cn=c=>c.np||c.n;
 const tg=x=>(D.tpt&&D.tpt[x])||x;
 // Troca nomes de tags em inglês dentro de um texto pelos do jogo em português (os mais longos primeiro).
 let TGRX=null;const tgTxt=s=>{if(!D.tpt)return s;if(!TGRX){const ks=Object.keys(D.tpt).filter(k=>k.length>2&&D.tpt[k]!==k&&!/^(RED|YEL|PUR|GRN|BLU|Male|Female|Other)$/.test(k)).sort((a,b)=>b.length-a.length);TGRX=new RegExp('\\b('+ks.map(k=>k.replace(/[.*+?^${}()|[\]\\]/g,'\\$&')).join('|')+')\\b','g')}return s.replace(TGRX,m=>D.tpt[m])};
@@ -303,17 +305,17 @@ function render(){
  $('#teamSel').innerHTML=S.teams.map(x=>`<option value="${esc(x.id)}"${x.id===t.id?' selected':''}>${esc(x.name)}</option>`).join('');
  $('#guideSel').innerHTML=`<option value=""${t.g?'':' selected'}>Automático (${esc(tName(guideOf({},all)))})</option>`+D.teams.map(x=>`<option value="${esc(x.s)}"${t.g===x.s?' selected':''}>${esc(tg(x.n))}</option>`).join('');
  $('#gGold').setAttribute('aria-pressed',S.gear==='gold');$('#gAwk').setAttribute('aria-pressed',S.gear==='awk');
- $('#team').innerHTML=all.map((c,i)=>c?`<div class="slot" style="--el:var(--${esc(c.el)})"><span class="pos">${i<3?'Batalha':'Reserva'} ${i+1}</span><button class="x" data-rm="${i}" aria-label="Remover ${esc(c.n)}">✕</button><img class="cimg" src="img/c${c.id}.webp" alt="" data-pk="${i}" style="cursor:pointer"><div class="nm">${esc(c.n)}</div><div class="chips"><span class="chip el">${esc(ELN[c.el]||c.el)}</span>${c.ll?'<span class="chip ll">LL</span>':''}${roleOf(c,g)?`<span class="chip">${esc(ROLE[roleOf(c,g).toUpperCase()]||roleOf(c,g))}</span>`:''}</div>${c.zk&&c.zenr.length?`<label class="zk"><input type="checkbox" data-zk="${i}"${c.zkOn?' checked':''}> Tem Zenkai</label>`:''}</div>`:`<div class="slot empty"><button data-pk="${i}"><b>+</b>Adicionar personagem ${i+1}</button></div>`).join('');
+ $('#team').innerHTML=all.map((c,i)=>c?`<div class="slot" style="--el:var(--${esc(c.el)})"><span class="pos">${i<3?'Batalha':'Reserva'} ${i+1}</span><button class="x" data-rm="${i}" aria-label="Remover ${esc(cn(c))}">✕</button><img class="cimg" src="img/c${c.id}.webp" alt="" data-pk="${i}" style="cursor:pointer"><div class="nm">${esc(cn(c))}</div><div class="chips"><span class="chip el">${esc(ELN[c.el]||c.el)}</span>${c.ll?'<span class="chip ll">LL</span>':''}${roleOf(c,g)?`<span class="chip">${esc(ROLE[roleOf(c,g).toUpperCase()]||roleOf(c,g))}</span>`:''}</div>${c.zk&&c.zenr.length?`<label class="zk"><input type="checkbox" data-zk="${i}"${c.zkOn?' checked':''}> Tem Zenkai</label>`:''}</div>`:`<div class="slot empty"><button data-pk="${i}"><b>+</b>Adicionar personagem ${i+1}</button></div>`).join('');
  $('#teamNote').textContent=(t.sample?'Time de exemplo com personagens do guia Representante do Universo. Toque num personagem para trocar. ':'')+`Equipamentos e papéis pelo guia ${tName(g)}${t.g?'':' (escolhido pelo time)'}.`;
  const filled=all.filter(Boolean);
  $('#buffs').innerHTML=filled.length?filled.map(c=>{const {tot,src}=buffsFor(c,all);
-  return `<div class="bcard" style="--el:var(--${esc(c.el)})"><div class="bhead"><img src="img/c${c.id}.webp" alt=""><b>${esc(c.n)}</b></div>${ST.map(([k,l,cl])=>`<div class="bar ${cl}"><span>${l}</span><i><s style="width:${Math.min(100,(tot[k]||0)/3)}%"></s></i><em>+${tot[k]||0}%</em></div>`).join('')}<details class="src"><summary>De onde vem (${src.length})</summary>${src.length?src.map(([s,g])=>`<div>${esc(s.n)}${s===c?' (ele mesmo)':''}: ${ST.filter(([k])=>g[k]).map(([k,l])=>l+' +'+g[k]+'%').join(', ')}</div>`).join(''):'Ninguém do time dá buff para ele.'}</details></div>`}).join(''):'<div class="empty-msg">Adicione personagens ao time para ver os buffs.</div>';
+  return `<div class="bcard" style="--el:var(--${esc(c.el)})"><div class="bhead"><img src="img/c${c.id}.webp" alt=""><b>${esc(cn(c))}</b></div>${ST.map(([k,l,cl])=>`<div class="bar ${cl}"><span>${l}</span><i><s style="width:${Math.min(100,(tot[k]||0)/3)}%"></s></i><em>+${tot[k]||0}%</em></div>`).join('')}<details class="src"><summary>De onde vem (${src.length})</summary>${src.length?src.map(([s,g])=>`<div>${esc(cn(s))}${s===c?' (ele mesmo)':''}: ${ST.filter(([k])=>g[k]).map(([k,l])=>l+' +'+g[k]+'%').join(', ')}</div>`).join(''):'Ninguém do time dá buff para ele.'}</details></div>`}).join(''):'<div class="empty-msg">Adicione personagens ao time para ver os buffs.</div>';
  $('#eqLead').textContent=S.gear==='gold'?'Mostrando só equipamentos Ouro. Os Despertados aparecem na versão Ouro quando ela existe para o personagem.':'Mostrando Ouro e Despertados. Use 3 equipamentos: os obrigatórios e mais 1 dos que vêm depois. A barrinha laranja nos slots indica a opção para manter quando você sortear.';
  $('#eqs').innerHTML=filled.length?filled.map(c=>{const {r,from}=recOf(c,g);
   const body=r&&(r.must.length||r.pick.length)?`<div class="grp">Obrigatórios</div><div class="eqs">${r.must.map(e=>eqView(e.n,c,all,'Obrigatório','',e.note)).join('')}</div><div class="grp">3º equipamento: escolha 1 (do melhor para o pior)</div><div class="eqs">${r.pick.map((e,i)=>eqView(e.n,c,all,i?'Opção '+(i+1):'Melhor escolha',i?'g':'o',e.note)).join('')}</div>${r.extra.length?`<div class="grp">Outras boas opções, dependendo do time</div><div class="eqs">${r.extra.map(e=>eqView(e.n,c,all,'Alternativa','g',e.note)).join('')}</div>`:''}`
    :`<div class="empty-msg">${roleOf(c,g)?'O guia usa este personagem no banco, pelo Zenkai, então não indica equipamentos para ele.':'Os guias ainda não indicam equipamentos para este personagem.'}</div>`;
   const outro=r&&from!==g?`<div class="tip">Ele não está no guia ${esc(tName(g))}: recomendações do guia ${esc(tName(from))}.</div>`:'';
-  return `<div class="ecard" style="--el:var(--${esc(c.el)})"><div class="ehead"><img src="img/c${c.id}.webp" alt=""><div><h3>${esc(c.n)}</h3><div class="note">${esc(c.code)} · ${esc(c.tags.filter(x=>/Type$/.test(x)).map(tg).join(''))}</div></div></div>${outro}${body}</div>`}).join(''):'';
+  return `<div class="ecard" style="--el:var(--${esc(c.el)})"><div class="ehead"><img src="img/c${c.id}.webp" alt=""><div><h3>${esc(cn(c))}</h3><div class="note">${esc(c.code)} · ${esc(c.tags.filter(x=>/Type$/.test(x)).map(tg).join(''))}</div></div></div>${outro}${body}</div>`}).join(''):'';
 }
 
 function save(){lastEdit=Date.now();
@@ -327,10 +329,10 @@ const edit=f=>{const t=team();f(t);delete t.sample;render();save()};
 function openPick(i){pickSlot=i;$('#q').value='';$('#pmsg').hidden=true;listPick();$('#pick').showModal();setTimeout(()=>$('#q').focus(),30)}
 function listPick(){const q=$('#q').value.trim().toLowerCase();
  const tf=tmFilter&&D.teams.find(x=>x.s===tmFilter);const g=guideOf(team(),members());
- const res=D.chars.filter(c=>(!elFilter||c.el===elFilter)&&(!tf||c.tags.includes(tf.tag)||c.vt[tf.s])&&(!q||c.n.toLowerCase().includes(q)||c.code.toLowerCase().includes(q)||(c.f||'').toLowerCase().includes(q)));
+ const res=D.chars.filter(c=>(!elFilter||c.el===elFilter)&&(!tf||c.tags.includes(tf.tag)||c.vt[tf.s])&&(!q||c.n.toLowerCase().includes(q)||(c.np||'').toLowerCase().includes(q)||c.code.toLowerCase().includes(q)||(c.f||'').toLowerCase().includes(q)));
  const sc=c=>(filled3(c.vt[g]?.rec)?4:0)+(c.vt[g]?2:0)+(Object.keys(c.vt).length?1:0);
  res.sort((a,b)=>sc(b)-sc(a)||b.id-a.id);
- $('#plist').innerHTML=res.map(c=>`<button class="pc" data-c="${c.id}" style="--el:var(--${esc(c.el)})"><img src="img/c${c.id}.webp" alt="" loading="lazy">${esc(c.n)}<small>${esc(c.code)}${c.ll?' · LL':''}</small></button>`).join('')||'<div class="note">Nenhum personagem encontrado na biblioteca.</div>';
+ $('#plist').innerHTML=res.map(c=>`<button class="pc" data-c="${c.id}" style="--el:var(--${esc(c.el)})"><img src="img/c${c.id}.webp" alt="" loading="lazy">${esc(cn(c))}<small>${esc(c.code)}${c.ll?' · LL':''}</small></button>`).join('')||'<div class="note">Nenhum personagem encontrado na biblioteca.</div>';
 }
 function choose(id){const c=byId[id];edit(t=>{t.m[pickSlot]={id,zk:c.zk}});$('#pick').close()}
 function pmsg(t,err){const m=$('#pmsg');m.hidden=false;m.className='msg'+(err?' err':'');m.textContent=t}
@@ -346,7 +348,7 @@ async function readPhoto(file){
   const code=String(j.code||'').toUpperCase().replace(/\s/g,'');
   if(byCode[code]){choose(byCode[code].id);return}
   const inIdx=D.index.find(x=>x[1]===code);
-  if(inIdx){pmsg(`Achei: ${inIdx[2]} (${code}). Ele ainda não está na biblioteca deste app. Me peça para adicionar o time dele!`,true);return}
+  if(inIdx){pmsg(`Achei: ${inIdx[4]||inIdx[2]} (${code}). Ele ainda não está na biblioteca deste app. Me peça para adicionar o time dele!`,true);return}
   $('#q').value=String(j.name||'');if(j.element&&ELS.includes(j.element))elFilter=j.element;elfR();listPick();
   pmsg(j.name?`Não vi o código na foto. Procurei por "${j.name}": escolha o certo abaixo.`:'Não consegui ler a foto. Tente um print da tela do personagem, onde aparece o código (ex.: DBL56-01S).',!j.name);
  }catch(e){pmsg(e&&e.code==='not_granted'?'A leitura por foto não foi permitida. Busque pelo nome.':'Não consegui ler a foto agora. Busque pelo nome ou tente de novo.',true)}

@@ -1,15 +1,15 @@
 {
- "versao": "38ca5422471a",
- "gerado": "2026-12-11T22:54:38Z",
+ "versao": "8f9ccf126675",
+ "gerado": "2026-12-11T23:01:37Z",
  "data": "2026-12-11",
- "conteudo": "fd4c49926d6a03bfa144b7e4b10e091e23a9c1c45f663c97ebcf053e7012ceaa",
- "novidades": "Catálogo atualizado: tags, times e buffs com os termos do jogo em português (Ki Divino, Clã Vegeta, Ataque Físico, Tipo Energia...).",
+ "conteudo": "686ac2c1e1125e76c8e91d0208dc17b78b094986efa70814719ea002add314f3",
+ "novidades": "Catálogo atualizado: nomes dos personagens como no jogo em português (ex.: Super Saiyajin Blue Goku, Deus da Destruição Bills). A busca aceita o nome em português ou em inglês.",
  "exe": {
   "versao": 5,
   "sha256": "0f2ac11f6138cae2a42d50aa255f134c05de74f4ff0e42d28ef0c737281aba58"
  },
  "arquivos": {
-  "data.js": "5756fdca974afb924ac5759b3be994b4771a207f3aeff9461b19443be1e10ed7",
+  "data.js": "9323930967f9e95fcad156601c249f730fff8a16fbbcf76fc7a55a92ba54acd8",
   "img/EqIco_1068.webp": "6c8d43916a1fc822dcd6315e69fafa10d12b37cbed7cd1ea64431ff807460700",
   "img/EqIco_1089.webp": "35ce6d8be1ade0ff01886526b4dd3a749b6b1b9b8f396989690a9caac153a4f2",
   "img/EqIco_1136.webp": "264a93784836e33293a2222e05f7de4aad319dd68b5da9203c1f5320a735e086",
@@ -442,7 +442,7 @@
   "img/i_Cmn_icnPiece_RED1L.webp": "90e0bcc6782cc195a9a6f79f68196adec2022bc710d28419f6e8cfba78d481bf",
   "img/i_Cmn_icnPiece_YEL1L.webp": "819c4c91064e2aecb1864e401c38418c4220aebd372e6dacf5dbd20a9fbce8d4",
   "img/i_Cmn_icnZennyL.webp": "b5d8d856824a220725ec4e2803ec50e690696e0948af03bf4c13cd54304193f1",
-  "index.html": "6fe4e2437cf903e9c088f7a8150f8e7038c62a425dc2f2d6952fb3baee9be71f"
+  "index.html": "693ec263d44433bd9b163b55f047aaa9435dd3c7f0deb1271e308d2261de7512"
  },
  "personagens": {
   "DBL101-01L": "Super Saiyan 4 Goku & Vegeta",

@@ -62,7 +62,14 @@ for m in re.finditer(r'<a href="character/(\d+)" class="chara-list[^"]*"([^>]*)>
 print('characters', len(allc), 'tags', len(tagmap))
 # nomes das tags no jogo em português (Brasil), pelo mesmo número
 tpt = {}
-for m in re.finditer(r'\[(\d+),"((?:[^"\\]|\\.)*)","Tags"\]', get('https://pt-br.dblegends.net/characters') or ''):
+chpt = get('https://pt-br.dblegends.net/characters') or ''
+# nomes dos personagens no jogo em português (Brasil), pelo mesmo id
+npt = {}
+for m in re.finditer(r'<a href="character/(\d+)" class="chara-list[^"]*"([^>]*)>', chpt):
+    nome = html.unescape(dict(re.findall(r'data-([\w-]+)="([^"]*)"', m.group(2))).get('charaname', ''))
+    if nome: npt[int(m.group(1))] = nome
+if len(npt) < len(allc) * 0.9: FALHAS.append('nomes pt-br incompletos')
+for m in re.finditer(r'\[(\d+),"((?:[^"\\]|\\.)*)","Tags"\]', chpt):
     if int(m.group(1)) in tagmap: tpt[tagmap[int(m.group(1))]] = json.loads('"%s"' % m.group(2))
 if len(tpt) < len(tagmap) * 0.9: FALHAS.append('tags pt-br incompletas')
 
@@ -260,11 +267,11 @@ lib = dict(
     teams=[dict(s=slug, n=tagmap.get(tag, slug), tag=tagmap.get(tag, slug)) for slug, tag in TEAMS],
     updated=time.strftime('%Y-%m-%d'),
     tags={str(k): v for k, v in tagmap.items()},
-    chars=[dict(id=c['id'], code=c['code'], n=c['name'], f=c['form'], el=c['el'], r=c['rar'], ll=c['ll'], zk=c['zk'],
+    chars=[dict(id=c['id'], code=c['code'], n=c['name'], np=npt.get(c['id'], c['name']), f=c['form'], el=c['el'], r=c['rar'], ll=c['ll'], zk=c['zk'],
                 tags=c.get('tagn') or [tagmap.get(t, '') for t in c['tags'] if t in tagmap],
                 z=c.get('z'), zen=c.get('zen'), vt=vt.get(c['code'], {})) for c in want],
     eq=eqs,
-    index=[[c['id'], c['code'], c['name'], c['el']] for c in allc],
+    index=[[c['id'], c['code'], c['name'], c['el'], npt.get(c['id'], c['name'])] for c in allc],
 )
 open(os.path.join(OUT, 'data.json'), 'w', encoding='utf8').write(json.dumps(lib, ensure_ascii=False, separators=(',', ':')))
 print('wrote', len(lib['chars']), 'chars', len(eqs), 'equips', len(jobs), 'images')
