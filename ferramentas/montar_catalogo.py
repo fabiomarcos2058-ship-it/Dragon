@@ -28,7 +28,8 @@ sem_data = dict(dados); sem_data.pop('updated', None)
 conteudo = hashlib.sha256(json.dumps(sem_data, ensure_ascii=False, sort_keys=True).encode()).hexdigest()
 if velho.get('conteudo') == conteudo and velho.get('data'):
     dados['updated'] = velho['data']  # nada novo: mantém a data antiga
-txt = json.dumps(dados, ensure_ascii=False, separators=(',', ':'))
+# sort_keys: a ordem dos equipamentos muda a cada coleta; assim o arquivo só muda se o conteúdo mudar.
+txt = json.dumps(dados, ensure_ascii=False, separators=(',', ':'), sort_keys=True)
 escrever(os.path.join(CAT, 'data.json'), txt)
 escrever(os.path.join(CAT, 'data.js'), 'window.__DBL_DATA=' + txt.replace('</', '<\\/') + ';\n')
 
