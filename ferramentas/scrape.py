@@ -183,6 +183,14 @@ def eq_detail(e):
         tm = re.findall(r'<time[^>]*>(.*?)</time>', b, re.S)
         get_.append(dict(st=st[2:], k=html.unescape(kind), n=txt(nm.group(1)) if nm else '', ln=txt(ln[0]) if ln else '', t=txt(tm[-1]) if tm else ''))
     d['get'] = get_
+    # receita do despertar: Memória do equipamento + fragmentos + Zeni
+    aw = re.search(r'<article class="eqd-cc aw">(.*?)</article>', p, re.S)
+    if aw:
+        its = []
+        for it in re.finditer(r'class="eqd-it"[^>]*title="([^"]*)"[^>]*>\s*<img src="/assets/cmn_items/(\w+)\.webp"[^>]*>\s*<b>(.*?)</b>', aw.group(1), re.S):
+            its.append(dict(n=html.unescape(it.group(1)), ic=it.group(2), q=txt(it.group(3)).replace('×', '').strip()))
+        mem = re.search(r'<small>Memory</small><b>(.*?)</b>', aw.group(1), re.S)
+        d['awk'] = dict(mem=txt(mem.group(1)).replace('×', '').strip() if mem else '', its=its)
     return d
 
 eqs = {}
@@ -210,6 +218,9 @@ for c in want:
     if c.get('icon'): jobs.append(('https://dblegends.net/assets/card_icons/' + c['icon'], os.path.join(IMG, 'c%d.webp' % c['id'])))
 for d in list(eqs.values()) + [d['base'] for d in eqs.values() if 'base' in d]:
     jobs.append(('https://dblegends.net/assets/equips/%s.webp' % d['icon'], os.path.join(IMG, '%s.webp' % d['icon'])))
+for d in eqs.values():
+    for it in d.get('awk', {}).get('its', []):
+        jobs.append(('https://dblegends.net/assets/cmn_items/%s.webp' % it['ic'], os.path.join(IMG, 'i_%s.webp' % it['ic'])))
 def dl(j):
     if os.path.exists(j[1]): return
     b = get(j[0], True)

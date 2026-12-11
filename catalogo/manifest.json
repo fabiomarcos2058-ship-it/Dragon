@@ -1,15 +1,15 @@
 {
- "versao": "6bdfab4eef7c",
- "gerado": "2026-12-11T22:18:21Z",
+ "versao": "6a6dc2d7f23d",
+ "gerado": "2026-12-11T22:21:59Z",
  "data": "2026-12-11",
- "conteudo": "b1bd30dfea0e869d3992700ae19c162e0e071f90f1d33183ce2f582f7835fcf8",
- "novidades": "Catálogo atualizado: cada equipamento mostra quem pode usar, e avisa quando a versão Ouro não serve para o personagem (só depois de despertar).",
+ "conteudo": "c4769c8939c99588ce77b66fc0c7f5200a127d93d97ab46e5d9052ed1fc2382b",
+ "novidades": "Catálogo atualizado: receita de despertar em cada equipamento (Memória verde, fragmentos e Zeni) e um tutorial \"Como despertar um equipamento\".",
  "exe": {
   "versao": 5,
   "sha256": "0f2ac11f6138cae2a42d50aa255f134c05de74f4ff0e42d28ef0c737281aba58"
  },
  "arquivos": {
-  "data.js": "0faf60d8e059bf12a7c1334543210c099483c4f6045875a1be275550e53eed49",
+  "data.js": "e77d02612e31888b669240bb8b72469c571cdc50fdec03bd49a08ac18eea21d9",
   "img/EqIco_1068.webp": "6c8d43916a1fc822dcd6315e69fafa10d12b37cbed7cd1ea64431ff807460700",
   "img/EqIco_1089.webp": "35ce6d8be1ade0ff01886526b4dd3a749b6b1b9b8f396989690a9caac153a4f2",
   "img/EqIco_1136.webp": "264a93784836e33293a2222e05f7de4aad319dd68b5da9203c1f5320a735e086",
@@ -431,7 +431,18 @@
   "img/c83.webp": "ff3e273fec0940d0229371eaff7bbe24dd96bee569bb4f59823599ace1b41388",
   "img/c85.webp": "9197242e4e248ac1e6c1b68b0374d994cd6e1d13ada80e74370378ed1515a616",
   "img/c9000.webp": "f9d82fe3f762ff187999077f134c9211bda6c893d05a88dbdb02b17836346f43",
-  "index.html": "34a0af16019c01dd1c76a3dfc0c450904b495d7266f6a0d4fe52171952f50005"
+  "img/i_Cmn_icnPiece2_BLU1L.webp": "b264f39fbe0d05490d65a694eaafa9c380b9ab1c857b7bae5dc2d64349087796",
+  "img/i_Cmn_icnPiece2_GRN1L.webp": "d824adcfd3b23ba524d2d09de11de8da2b33fed3936a9094ad021c04e6b79f04",
+  "img/i_Cmn_icnPiece2_PUR1L.webp": "bc4c695149c8fed5140afecf06268be2ae4328b8b9e78f5eac9f5497e19e77a9",
+  "img/i_Cmn_icnPiece2_RED1L.webp": "13b69722df9d4062fa2e5c94ead966ad881878f5b0ef17838eb47b61fd6a2e00",
+  "img/i_Cmn_icnPiece2_YEL1L.webp": "2a889c0da1da88ca1abb657eee2239caf943a68d96d08f4db77eedc131d4a3f0",
+  "img/i_Cmn_icnPiece_BLU1L.webp": "4b18eedefdebf56922a2b53ff096f01c4a3cd7754f3931dca662cb60d1086475",
+  "img/i_Cmn_icnPiece_GRN1L.webp": "2cca7fbb6313b6663ce585e9c1f9434d8e2d7f525cda8b56554f9a070eec6ac8",
+  "img/i_Cmn_icnPiece_PUR1L.webp": "f6d1b0fd02f400a3b1ed5258bdaa1858c5d1a5fd327d6f592abf084ac15ef86d",
+  "img/i_Cmn_icnPiece_RED1L.webp": "90e0bcc6782cc195a9a6f79f68196adec2022bc710d28419f6e8cfba78d481bf",
+  "img/i_Cmn_icnPiece_YEL1L.webp": "819c4c91064e2aecb1864e401c38418c4220aebd372e6dacf5dbd20a9fbce8d4",
+  "img/i_Cmn_icnZennyL.webp": "b5d8d856824a220725ec4e2803ec50e690696e0948af03bf4c13cd54304193f1",
+  "index.html": "92402722023fa7ebf6ed564ac94a29e71356028fe29760f334d2a415f539ab78"
  },
  "personagens": {
   "DBL101-01L": "Super Saiyan 4 Goku & Vegeta",
