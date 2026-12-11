@@ -1,0 +1,337 @@
+<!DOCTYPE html>
+<html lang="pt-BR">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Montador de times DBL</title>
+<meta name="claude:search" content="Montador de times de Dragon Ball Legends: monte um time de 6 personagens, veja quanto cada um recebe de buff das Habilidades Z e Zenkai e quais equipamentos usar, com a imagem de cada equipamento. Dá para adicionar personagem por foto da tela do jogo. Parece um painel de jogo com cartas de personagem coloridas por elemento.">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link href="https://fonts.googleapis.com/css2?family=Exo+2:ital,wght@1,800&family=Inter:wght@400;500;600;700&display=swap" rel="stylesheet">
+<style>
+:root{color-scheme:light dark;--bg:light-dark(#f3f5fa,#0c1020);--card:light-dark(#ffffff,#161b31);--ink:light-dark(#121629,#eef0f8);--soft:light-dark(#566079,#a4abc4);--line:light-dark(#dde2ee,#283052);--cob:#1d4fd8;--cob2:#2f6bff;--org:#ff5a1f;--RED:#e5483d;--YEL:#e8a500;--PUR:#9a4fd8;--GRN:#21a04a;--BLU:#2f7fe8;--LGT:#d9b24a;--DRK:#5b3f8c}
+:root[data-theme=light]{color-scheme:light}:root[data-theme=dark]{color-scheme:dark}
+*{box-sizing:border-box;min-width:0}
+body{margin:0;background:var(--bg);color:var(--ink);font:16px/1.5 Inter,system-ui,sans-serif;overflow-x:clip}
+h1,h2,h3{font-family:"Exo 2",Inter,sans-serif;font-style:italic;font-weight:800;line-height:1.05;margin:0}
+button,select,input{font:inherit;color:inherit}
+button{cursor:pointer}
+:focus-visible{outline:3px solid var(--org);outline-offset:2px}
+.wrap{max-width:1240px;margin:0 auto;padding:0 16px}
+header{background:linear-gradient(120deg,#163fb0,var(--cob) 45%,var(--cob2));color:#fff;padding:18px 0 22px}
+.hrow{display:flex;flex-wrap:wrap;gap:12px;align-items:center;justify-content:space-between}
+h1{font-size:clamp(28px,4.4vw,44px)}
+.sub{opacity:.9;font-size:14px;margin-top:4px}
+.ctrls{display:flex;flex-wrap:wrap;gap:8px;align-items:center;margin-top:16px}
+.ctrls select,.ctrls .btn{min-height:44px;border-radius:10px;border:1px solid rgba(255,255,255,.35);background:rgba(255,255,255,.12);color:#fff;padding:0 12px}
+.ctrls select option{color:#111}
+.seg{display:inline-flex;border-radius:10px;overflow:hidden;border:1px solid rgba(255,255,255,.35)}
+.seg button{min-height:44px;padding:0 14px;border:0;background:transparent;color:#fff;font-weight:600}
+.seg button[aria-pressed=true]{background:#fff;color:var(--cob)}
+.btn.hot{background:var(--org)!important;border-color:var(--org)!important;font-weight:700}
+.sync{font-size:13px;opacity:.85}
+main{padding:18px 0 40px}
+.team{display:grid;grid-template-columns:repeat(6,minmax(0,1fr));gap:10px}
+@media(max-width:900px){.team{grid-template-columns:repeat(3,minmax(0,1fr))}}
+.slot{position:relative;background:var(--card);border:1px solid var(--line);border-radius:14px;padding:8px;display:flex;flex-direction:column;gap:6px;min-height:190px}
+.slot .pos{font-size:12px;color:var(--soft);font-weight:600}
+.slot.empty{align-items:center;justify-content:center;border-style:dashed;color:var(--soft);font-weight:600}
+.slot.empty button{all:unset;cursor:pointer;text-align:center;padding:30px 6px;width:100%}
+.slot.empty b{display:block;font-size:30px;color:var(--cob2)}
+.cimg{width:100%;aspect-ratio:1;border-radius:10px;object-fit:cover;background:var(--el,#888);border:3px solid var(--el,#888)}
+.slot .nm{font-weight:700;font-size:13.5px;line-height:1.25}
+.chips{display:flex;flex-wrap:wrap;gap:4px}
+.chip{font-size:11.5px;font-weight:600;border-radius:6px;padding:1px 6px;background:var(--bg);border:1px solid var(--line)}
+.chip.el{color:#fff;border:0;background:var(--el)}
+.chip.ll{background:linear-gradient(90deg,#e7c24a,#f5e08b);color:#3b2a00;border:0}
+.slot .x{position:absolute;top:6px;right:6px;width:32px;height:32px;border-radius:50%;border:0;background:rgba(0,0,0,.55);color:#fff;font-size:16px}
+.zk{display:flex;align-items:center;gap:6px;font-size:12.5px;font-weight:600;min-height:32px}
+.zk input{width:18px;height:18px;accent-color:var(--org)}
+.note{font-size:13px;color:var(--soft)}
+section{margin-top:28px}
+h2{font-size:clamp(24px,3vw,32px);margin-bottom:4px}
+.lead{color:var(--soft);margin:0 0 14px;max-width:75ch;font-size:15px}
+.buffs{display:grid;grid-template-columns:repeat(auto-fit,minmax(min(100%,300px),1fr));gap:12px}
+.bcard,.ecard{background:var(--card);border:1px solid var(--line);border-radius:14px;padding:14px}
+.bhead{display:flex;gap:10px;align-items:center;margin-bottom:10px}
+.bhead img{width:46px;height:46px;border-radius:8px;border:2px solid var(--el);object-fit:cover}
+.bhead b{font-size:14.5px;line-height:1.2}
+.bar{display:grid;grid-template-columns:110px minmax(0,1fr) 48px;align-items:center;gap:8px;font-size:13.5px;margin:5px 0}
+.bar i{display:block;height:10px;border-radius:5px;background:var(--line);overflow:hidden}
+.bar i s{display:block;height:100%;background:var(--cob2);text-decoration:none}
+.bar.atk i s{background:var(--org)}
+.bar em{font-style:normal;font-weight:700;text-align:right}
+details.src{margin-top:8px;font-size:13px;color:var(--soft)}
+details.src summary{cursor:pointer;min-height:32px;display:flex;align-items:center}
+.ecards{display:grid;gap:14px}
+.ehead{display:flex;gap:12px;align-items:center;flex-wrap:wrap;margin-bottom:12px}
+.ehead img{width:56px;height:56px;border-radius:10px;border:3px solid var(--el);object-fit:cover}
+.ehead h3{font-size:20px}
+.grp{font-size:13px;font-weight:700;color:var(--soft);margin:12px 0 6px}
+.eqs{display:grid;grid-template-columns:repeat(auto-fill,minmax(min(100%,260px),1fr));gap:10px}
+.eq{border:1px solid var(--line);border-radius:12px;padding:10px;display:flex;flex-direction:column;gap:8px;background:var(--bg)}
+.eq.best{border-color:var(--org);box-shadow:0 0 0 1px var(--org)}
+.eqt{display:flex;gap:10px;align-items:center}
+.fr{flex:none;width:64px;height:64px;border-radius:10px;padding:3px;background:linear-gradient(135deg,#a8791d,#f6dc7c 45%,#b4842a)}
+.fr.aw{background:linear-gradient(135deg,#7b3fd1,#f6dc7c 40%,#e0a43a 60%,#7b3fd1)}
+.fr img{width:100%;height:100%;border-radius:7px;display:block;object-fit:cover}
+.eqn{font-weight:700;font-size:14px;line-height:1.25}
+.tag{display:inline-block;font-size:11.5px;font-weight:700;padding:1px 7px;border-radius:5px;background:var(--cob2);color:#fff;margin-right:4px}
+.tag.o{background:var(--org)}.tag.g{background:#6b7280}.tag.gd{background:#b4842a}.tag.aw{background:#7b3fd1}
+.sl{font-size:13px;display:grid;gap:4px}
+.sl div{padding:4px 8px;border-radius:7px;background:var(--card);border:1px solid var(--line)}
+.sl .pk{border-color:var(--org);box-shadow:inset 3px 0 0 var(--org)}
+.sl .no{opacity:.55}
+.sl small{color:var(--soft);font-weight:600}
+.tip{font-size:13px;background:color-mix(in srgb,var(--org) 13%,transparent);border-radius:8px;padding:6px 9px}
+.tip.ok{background:color-mix(in srgb,var(--GRN) 16%,transparent)}
+.get{font-size:12.5px;color:var(--soft)}
+dialog{border:0;border-radius:16px;padding:0;width:min(720px,96vw);max-height:90vh;background:var(--card);color:var(--ink)}
+dialog::backdrop{background:rgba(5,10,30,.6)}
+.dh{padding:14px 16px;border-bottom:1px solid var(--line);display:flex;gap:8px;flex-wrap:wrap;align-items:center}
+.dh input[type=search]{flex:1 1 220px;min-height:44px;border-radius:10px;border:1px solid var(--line);background:var(--bg);padding:0 12px;font-size:16px}
+.dh .b{min-height:44px;border-radius:10px;border:1px solid var(--line);background:var(--bg);padding:0 12px;font-weight:600}
+.dh .b.hot{background:var(--org);color:#fff;border-color:var(--org)}
+.elf{display:flex;gap:6px;flex-wrap:wrap;width:100%}
+.elf button{min-height:36px;min-width:44px;border-radius:8px;border:2px solid transparent;color:#fff;font-weight:700;font-size:12px;background:var(--el)}
+.elf button[aria-pressed=true]{border-color:var(--ink)}
+.plist{overflow:auto;max-height:58vh;padding:12px 16px;display:grid;grid-template-columns:repeat(auto-fill,minmax(110px,1fr));gap:10px}
+.pc{all:unset;cursor:pointer;display:flex;flex-direction:column;gap:4px;font-size:12.5px;font-weight:600;line-height:1.2;border-radius:10px;padding:4px}
+.pc:hover,.pc:focus-visible{background:var(--bg)}
+.pc img{width:100%;aspect-ratio:1;border-radius:8px;border:3px solid var(--el);object-fit:cover}
+.pc small{color:var(--soft);font-weight:500}
+.msg{padding:10px 16px;font-size:14px}
+.aviso{display:flex;align-items:center;gap:12px;flex-wrap:wrap;margin:14px 0 0;padding:10px 14px;border-radius:12px;background:linear-gradient(90deg,var(--cob),var(--cob2));color:#fff;font-weight:600;font-size:15px}
+.aviso[hidden]{display:none}.aviso span{flex:1 1 240px}.aviso button{min-height:36px;border-radius:9px;border:0;padding:0 16px;font-weight:700;background:#fff;color:var(--cob);cursor:pointer}
+.msg.err{color:var(--RED)}
+.empty-msg{color:var(--soft);padding:16px;background:var(--card);border-radius:12px;border:1px dashed var(--line)}
+footer{padding:20px 0 40px;font-size:13px;color:var(--soft)}
+footer a{color:inherit}
+@media(prefers-reduced-motion:reduce){*{transition:none!important}}
+</style>
+</head>
+<body>
+<header>
+ <div class="wrap">
+  <div class="hrow">
+   <div><h1>Montador de times DBL</h1><div class="sub">Monte seu time de 6, veja os buffs e os equipamentos de cada um.</div></div>
+   <div class="sync" id="sync">Salvo neste aparelho</div>
+  </div>
+  <div class="ctrls">
+   <select id="teamSel" aria-label="Time"></select>
+   <button class="btn" id="newT">+ Novo time</button>
+   <button class="btn" id="renT">Renomear</button>
+   <button class="btn" id="delT">Apagar</button>
+   <span class="seg" role="group" aria-label="Equipamentos">
+    <button id="gGold" aria-pressed="false">Só Ouro</button>
+    <button id="gAwk" aria-pressed="true">Ouro + Despertados</button>
+   </span>
+   <button class="btn hot" id="inst" hidden>Instalar no PC</button>
+  </div>
+ </div>
+</header>
+
+<main class="wrap">
+ <div class="aviso" id="aviso" role="status" hidden></div>
+ <div class="team" id="team"></div>
+ <p class="note" id="teamNote"></p>
+
+ <section>
+  <h2>Buffs do time</h2>
+  <p class="lead">Quanto cada personagem recebe das Habilidades Z (nível IV, 14★) de todo o time, mais o Zenkai de quem estiver marcado. Toque em "De onde vem" para ver quem dá cada buff.</p>
+  <div class="buffs" id="buffs"></div>
+ </section>
+
+ <section>
+  <h2>Equipamentos</h2>
+  <p class="lead" id="eqLead"></p>
+  <div class="ecards" id="eqs"></div>
+ </section>
+</main>
+
+<footer class="wrap" id="foot"></footer>
+
+<dialog id="pick">
+ <div class="dh">
+  <input type="search" id="q" placeholder="Buscar nome ou código (ex.: DBL56-01S)" autocomplete="off">
+  <label class="b hot" for="photo" style="display:inline-flex;align-items:center;cursor:pointer" id="photoL">📷 Pela foto</label>
+  <input type="file" id="photo" accept="image/*" hidden>
+  <button class="b" id="closeP">Fechar</button>
+  <div class="elf" id="elf"></div>
+ </div>
+ <div class="msg" id="pmsg" hidden></div>
+ <div class="plist" id="plist"></div>
+</dialog>
+
+<script>
+{
+const $=s=>document.querySelector(s);
+const esc=s=>String(s??'').replace(/[&<>"']/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c]));
+const ELS=['RED','YEL','PUR','GRN','BLU','LGT','DRK'];
+const ELN={RED:'Vermelho',YEL:'Amarelo',PUR:'Roxo',GRN:'Verde',BLU:'Azul',LGT:'Luz',DRK:'Trevas'};
+const ST=[['sa','Ataque Strike','atk'],['ba','Ataque Blast','atk'],['sd','Defesa Strike',''],['bd','Defesa Blast',''],['hp','Vida','']];
+const ROLE={'CORE':'Núcleo do time','ZENKAI BENCH - FROM BEST TO WORST':'Banco Zenkai','SUB':'Reserva recomendado','OTHER GENERAL BENCHES':'Banco','ESCOLHAS':'Opção do guia'};
+const DEFAULT=['DBL56-01S','DBL97-02L','DBL15-08S','DBL98-01L','DBL59-04S','DBL59-05S'];
+let D,byId={},byCode={},S={teams:[],cur:null,gear:'awk'},db=null,uid=null,saving=Promise.resolve(),lastEdit=0,pickSlot=0,elFilter=null;
+
+const TR=[[/Base Strike Attack/g,'Ataque Strike base'],[/Base Blast Attack/g,'Ataque Blast base'],[/Base Strike Defense/g,'Defesa Strike base'],[/Base Blast Defense/g,'Defesa Blast base'],[/Base Health/g,'Vida base'],[/Base Ki Recovery/g,'Recuperação de Ki base'],[/Special Move Damage/g,'Dano de Especial'],[/Ultimate Damage/g,'Dano de Ultimate'],[/Health Restoration/g,'Recuperação de vida'],[/Damage Inflicted/gi,'Dano causado'],[/Damage Received/gi,'Dano recebido'],[/ to Strike & Blast Attack/g,' de Ataque Strike e Blast'],[/ to own Strike Attack/g,' de Ataque Strike próprio'],[/ to Strike Attack/g,' de Ataque Strike'],[/ to Blast Attack/g,' de Ataque Blast'],[/ to Strike Defense/g,' de Defesa Strike'],[/ to Blast Defense/g,' de Defesa Blast'],[/ if this character is /g,' se ele for '],[/ when /g,' quando '],[/ if a /g,' se um '],[/ if /g,' se '],[/ is a battle member/g,' estiver no time'],[/ are battle members/g,' estiverem no time'],[/ other than this character/g,' (além dele)'],[/"Tag: ([^"]+)"/g,'$1'],[/"Battle Style: Melee Type"/g,'um personagem Melee'],[/"Battle Style: Ranged Type"/g,'um personagem Ranged'],[/"Element: (\w+)"/g,'Elemento $1'],[/"Episode: ([^"]+)"/g,'Episódio $1'],[/ or /g,' ou '],[/ ~ /g,' a ']];
+const tr=s=>TR.reduce((a,[r,t])=>a.replace(r,t),String(s));
+const NT=[[/\(Section 1\)/g,'Troca um dos obrigatórios.'],[/\(Section 2\)/g,'Opção para o 3º equipamento.'],[/Full uni[- ]rep team/gi,'Time todo de Universe Rep'],[/When using (\d) other melee battle members/gi,'Com mais $1 personagens Melee no time'],[/When using (?:a|an|another) /gi,'Com um '],[/When using /gi,'Com '],[/When paired with an? /gi,'Junto com um '],[/Next to (?:a|an|another) /gi,'Junto com um '],[/Best when running a /gi,'Melhor com um '],[/ battle member/gi,' no time'],[/Roll for (strike|blast) (attack )?slots?/gi,(m,a)=>'Sorteie os slots de '+(a.toLowerCase()=='strike'?'Strike':'Blast')],[/For Ranged setup roll for the blast attack slot/gi,'Time de longa distância: fique com Ataque Blast'],[/For Strike setup roll for the strike attack slot/gi,'Time de golpes físicos: fique com Ataque Strike'],[/If on a heavy Ranged setup/gi,'Se o time for quase todo Ranged'],[/Replace Beerus equip/gi,'Use no lugar do equipamento do Beerus ("Show us what you can do.")'],[/Back up equip/gi,'Equipamento reserva'],[/If you have nothing else/gi,'Se não tiver outro'],[/LR 17&Frieza/gi,'LR 17 & Golden Frieza'],[/uni rep/gi,'Universe Rep'],[/god-ki/gi,'God Ki'],[/Son-Family/gi,'Son Family'],[/ - /g,' · ']];
+const ntr=s=>NT.reduce((a,[r,t])=>a.replace(r,t),String(s)).split('\n').map(x=>x.replace(/^-\s*/,'').trim()).filter(Boolean).join(' · ');
+const GK={Missions:'Missões',Exchange:'Troca','Blueprint exchange':'Troca de planta (blueprint)',Awakening:'Despertar',Event:'Evento',Summon:'Invocação',Shop:'Loja'};
+
+const team=()=>S.teams.find(t=>t.id===S.cur)||S.teams[0];
+const members=()=>team().m.map(x=>x&&byId[x.id]?{...byId[x.id],zkOn:!!x.zk}:null);
+const has=(c,[k,v])=>k==='el'?c.el===v:c.tags.includes(v)||c.n===v;
+const match=(c,rule)=>rule.c.some(g=>g.every(a=>has(c,a)));
+
+function buffsFor(t,all){
+ const tot={},src=[];
+ all.forEach(s=>{if(!s)return;const rules=[...(s.zr||[]),...(s.zkOn?s.zenr||[]:[])];const got={};
+  rules.forEach(r=>{if(match(t,r))for(const k in r.s){got[k]=(got[k]||0)+r.s[k];tot[k]=(tot[k]||0)+r.s[k]}});
+  if(Object.keys(got).length)src.push([s,got])});
+ return {tot,src};
+}
+
+function eligible(c,who){if(!who||!who.length)return true;const style=c.tags.find(x=>/Type$/.test(x));
+ return who.some(g=>!g.length||g.every(x=>c.tags.includes(x)||c.n===x||c.el===x||style===x||c.f===x))}
+
+function optScore(c,all,txt){let s=0;const ranged=c.tags.includes('Ranged Type'),melee=c.tags.includes('Melee Type');
+ if(/Blast/.test(txt)&&ranged)s+=2;if(/Strike/.test(txt)&&melee)s+=2;
+ const m=txt.match(/"(?:Tag|Element|Episode|Battle Style): ([^"]+)"/g)||[];
+ m.forEach(q=>{const v=q.replace(/"[^:]+: |"/g,'');const ok=all.some(o=>o&&(o.tags.includes(v)||o.el===v));s+=ok?3:-3});return s}
+
+function eqView(name,c,all,label,cls,note){
+ let e=D.eq[name];if(!e)return '';
+ let gold=false;
+ if(S.gear==='gold'&&/awaken/.test(e.fr)){if(e.base&&eligible(c,e.base.who)){e=e.base;gold=true}else return `<div class="eq"><div class="eqt"><div class="fr aw"><img src="img/${esc(e.icon)}.webp" alt=""></div><div><span class="tag ${cls}">${label}</span><div class="eqn">${esc(e.n)}</div></div></div><div class="tip">Só existe em versão Despertada para ele. Troque para "Ouro + Despertados" para ver.</div></div>`}
+ const aw=/awaken/.test(e.fr);
+ const slots=e.slots.map((opts,i)=>{
+  if(opts.length<2)return `<div><small>Slot ${i+1}</small> ${opts[0].map(x=>esc(tr(x))).join(' + ')}</div>`;
+  const sc=opts.map(o=>optScore(c,all,o.join(' ')));const best=Math.max(...sc);const uniq=sc.filter(x=>x===best).length===1;
+  return opts.map((o,j)=>`<div class="${uniq?(sc[j]===best?'pk':'no'):''}"><small>Slot ${i+1} · opção ${j+1}${uniq&&sc[j]===best?' ✔ fique com esta':''}</small><br>${o.map(x=>esc(tr(x))).join(' + ')}</div>`).join('')}).join('');
+ const gets=(e.get||[]).filter(g=>g.st!=='end').slice(0,3).map(g=>`${esc(GK[g.k]||g.k)}: ${esc(g.n)}${g.ln?' ('+esc(g.ln.replace('for the blueprint','pela planta').replace('Its blueprint','Planta'))+')':''}`).join(' · ');
+ let tip='';
+ if(note){const t=ntr(note);const tagsIn=(note.match(/(Lineage of Evil|Android|Son[- ]Family|God[- ]Ki|Fusion Warrior|Vegeta Clan|melee|ranged|17&Frieza)/gi)||[]);
+  const met=tagsIn.length&&tagsIn.every(k=>{k=k.toLowerCase().replace('-',' ');return all.some(o=>o&&o!==c&&(k==='melee'?o.tags.includes('Melee Type'):k==='ranged'?o.tags.includes('Ranged Type'):k==='17&frieza'?o.code==='DBL97-02L':o.tags.some(x=>x.toLowerCase()===k)))});
+  tip=`<div class="tip${met?' ok':''}">${met?'✔ Seu time atende: ':''}${esc(t)}</div>`}
+ return `<div class="eq${cls==='o'?' best':''}"><div class="eqt"><div class="fr${aw?' aw':''}"><img src="img/${esc(e.icon)}.webp" alt="${esc(e.n)}" loading="lazy"></div><div><span class="tag ${cls}">${label}</span><span class="tag ${aw?'aw':'gd'}">${aw?'Despertado':'Ouro'}</span><div class="eqn">${esc(e.n)}</div></div></div>${gold?'<div class="tip">Versão Ouro: mais fraca que a Despertada.</div>':''}<div class="sl">${slots}</div>${tip}${gets?`<div class="get">Onde conseguir: ${gets}</div>`:''}</div>`;
+}
+
+function render(){
+ const t=team(),all=members();
+ $('#teamSel').innerHTML=S.teams.map(x=>`<option value="${esc(x.id)}"${x.id===t.id?' selected':''}>${esc(x.name)}</option>`).join('');
+ $('#gGold').setAttribute('aria-pressed',S.gear==='gold');$('#gAwk').setAttribute('aria-pressed',S.gear==='awk');
+ $('#team').innerHTML=all.map((c,i)=>c?`<div class="slot" style="--el:var(--${esc(c.el)})"><span class="pos">${i<3?'Batalha':'Reserva'} ${i+1}</span><button class="x" data-rm="${i}" aria-label="Remover ${esc(c.n)}">✕</button><img class="cimg" src="img/c${c.id}.webp" alt="" data-pk="${i}" style="cursor:pointer"><div class="nm">${esc(c.n)}</div><div class="chips"><span class="chip el">${esc(ELN[c.el]||c.el)}</span>${c.ll?'<span class="chip ll">LL</span>':''}${c.role?`<span class="chip">${esc(ROLE[c.role.toUpperCase()]||c.role)}</span>`:''}</div>${c.zk&&c.zenr.length?`<label class="zk"><input type="checkbox" data-zk="${i}"${c.zkOn?' checked':''}> Tem Zenkai</label>`:''}</div>`:`<div class="slot empty"><button data-pk="${i}"><b>+</b>Adicionar personagem ${i+1}</button></div>`).join('');
+ $('#teamNote').textContent=t.sample?'Time de exemplo com personagens do guia Universe Rep. Toque num personagem para trocar.':'';
+ const filled=all.filter(Boolean);
+ $('#buffs').innerHTML=filled.length?filled.map(c=>{const {tot,src}=buffsFor(c,all);
+  return `<div class="bcard" style="--el:var(--${esc(c.el)})"><div class="bhead"><img src="img/c${c.id}.webp" alt=""><b>${esc(c.n)}</b></div>${ST.map(([k,l,cl])=>`<div class="bar ${cl}"><span>${l}</span><i><s style="width:${Math.min(100,(tot[k]||0)/3)}%"></s></i><em>+${tot[k]||0}%</em></div>`).join('')}<details class="src"><summary>De onde vem (${src.length})</summary>${src.length?src.map(([s,g])=>`<div>${esc(s.n)}${s===c?' (ele mesmo)':''}: ${ST.filter(([k])=>g[k]).map(([k,l])=>l+' +'+g[k]+'%').join(', ')}</div>`).join(''):'Ninguém do time dá buff para ele.'}</details></div>`}).join(''):'<div class="empty-msg">Adicione personagens ao time para ver os buffs.</div>';
+ $('#eqLead').textContent=S.gear==='gold'?'Mostrando só equipamentos Ouro. Os Despertados aparecem na versão Ouro quando ela existe para o personagem.':'Mostrando Ouro e Despertados. Use 3 equipamentos: os obrigatórios e mais 1 dos que vêm depois. A barrinha laranja nos slots indica a opção para manter quando você sortear.';
+ $('#eqs').innerHTML=filled.length?filled.map(c=>{const r=c.rec;
+  const body=r&&(r.must.length||r.pick.length)?`<div class="grp">Obrigatórios</div><div class="eqs">${r.must.map(e=>eqView(e.n,c,all,'Obrigatório','',e.note)).join('')}</div><div class="grp">3º equipamento: escolha 1 (do melhor para o pior)</div><div class="eqs">${r.pick.map((e,i)=>eqView(e.n,c,all,i?'Opção '+(i+1):'Melhor escolha',i?'g':'o',e.note)).join('')}</div>${r.extra.length?`<div class="grp">Outras boas opções, dependendo do time</div><div class="eqs">${r.extra.map(e=>eqView(e.n,c,all,'Alternativa','g',e.note)).join('')}</div>`:''}`
+   :`<div class="empty-msg">${c.role?'O guia usa este personagem no banco, pelo Zenkai, então não indica equipamentos para ele.':'Ainda não tenho as recomendações de equipamento para este personagem. Me peça para adicionar!'}</div>`;
+  return `<div class="ecard" style="--el:var(--${esc(c.el)})"><div class="ehead"><img src="img/c${c.id}.webp" alt=""><div><h3>${esc(c.n)}</h3><div class="note">${esc(c.code)} · ${esc(c.tags.filter(x=>/Type$/.test(x)).join(''))}</div></div></div>${body}</div>`}).join(''):'';
+}
+
+function save(){lastEdit=Date.now();
+ try{localStorage.setItem('dblTeams',JSON.stringify(S))}catch(e){}
+ if(!db||!uid)return;const t=team();
+ $('#sync').textContent='Salvando…';
+ saving=saving.then(()=>db.doc('data/users/'+uid+'/'+t.id).set({kind:'team',name:t.name,m:t.m,at:Date.now()})).then(()=>{$('#sync').textContent='Salvo na sua conta (celular e PC)'},()=>{$('#sync').textContent='Não consegui salvar na conta. Está salvo neste aparelho.'});
+}
+const edit=f=>{const t=team();f(t);delete t.sample;render();save()};
+
+function openPick(i){pickSlot=i;$('#q').value='';$('#pmsg').hidden=true;listPick();$('#pick').showModal();setTimeout(()=>$('#q').focus(),30)}
+function listPick(){const q=$('#q').value.trim().toLowerCase();
+ const res=D.chars.filter(c=>(!elFilter||c.el===elFilter)&&(!q||c.n.toLowerCase().includes(q)||c.code.toLowerCase().includes(q)||(c.f||'').toLowerCase().includes(q)));
+ res.sort((a,b)=>(!!b.rec?.must.length-!!a.rec?.must.length)||(!!b.role-!!a.role)||b.id-a.id);
+ $('#plist').innerHTML=res.map(c=>`<button class="pc" data-c="${c.id}" style="--el:var(--${esc(c.el)})"><img src="img/c${c.id}.webp" alt="" loading="lazy">${esc(c.n)}<small>${esc(c.code)}${c.ll?' · LL':''}</small></button>`).join('')||'<div class="note">Nenhum personagem encontrado na biblioteca.</div>';
+}
+function choose(id){const c=byId[id];edit(t=>{t.m[pickSlot]={id,zk:c.zk}});$('#pick').close()}
+function pmsg(t,err){const m=$('#pmsg');m.hidden=false;m.className='msg'+(err?' err':'');m.textContent=t}
+
+async function readPhoto(file){
+ const sample=await claude.use('sample');
+ if(!sample){pmsg('A leitura por foto só funciona aberta no Claude. Busque pelo nome ou pelo código no canto da carta.',true);return}
+ pmsg('Lendo a foto…');
+ try{
+  const prompt='This is a screenshot from the mobile game Dragon Ball Legends showing one character. Read it and answer ONLY with JSON: {"code": the card code printed on the screen like "DBL56-01S" or null if not visible, "name": the character name as printed, "element": one of RED,YEL,PUR,GRN,BLU,LGT,DRK or null}.';
+  const out=await sample(prompt,{images:[file],modelTier:'quick'});
+  const m=(out.text||'').match(/\{[\s\S]*\}/);const j=m?JSON.parse(m[0]):{};
+  const code=String(j.code||'').toUpperCase().replace(/\s/g,'');
+  if(byCode[code]){choose(byCode[code].id);return}
+  const inIdx=D.index.find(x=>x[1]===code);
+  if(inIdx){pmsg(`Achei: ${inIdx[2]} (${code}). Ele ainda não está na biblioteca deste app. Me peça para adicionar o time dele!`,true);return}
+  $('#q').value=String(j.name||'');if(j.element&&ELS.includes(j.element))elFilter=j.element;elfR();listPick();
+  pmsg(j.name?`Não vi o código na foto. Procurei por "${j.name}": escolha o certo abaixo.`:'Não consegui ler a foto. Tente um print da tela do personagem, onde aparece o código (ex.: DBL56-01S).',!j.name);
+ }catch(e){pmsg(e&&e.code==='not_granted'?'A leitura por foto não foi permitida. Busque pelo nome.':'Não consegui ler a foto agora. Busque pelo nome ou tente de novo.',true)}
+}
+function elfR(){$('#elf').innerHTML=ELS.map(e=>`<button data-el="${e}" style="--el:var(--${e})" aria-pressed="${elFilter===e}">${ELN[e]}</button>`).join('')}
+
+function newTeam(name,ids,sample){return {id:'t'+Date.now().toString(36)+Math.random().toString(36).slice(2,5),name,m:Array.from({length:6},(_,i)=>{const c=ids&&byCode[ids[i]];return c?{id:c.id,zk:c.zk}:null}),...(sample?{sample:true}:{})}}
+
+async function connect(){
+ try{
+  db=await claude.use('db');const user=await claude.use('user');if(!db||!user){db=null;return}
+  uid=await user.id();if(!uid){db=null;return}
+  $('#sync').textContent='Carregando sua conta…';
+  const timer=setTimeout(()=>{$('#sync').textContent='Salvo neste aparelho'},10000);
+  db.collection('data/users/'+uid).onSnapshot(snap=>{clearTimeout(timer);
+   const docs=snap.docs.map(d=>({id:d.id,...d.data()})).filter(d=>d.kind==='team');
+   if(!docs.length){$('#sync').textContent=snap.metadata&&snap.metadata.fromCache?'Carregando…':'Monte um time: ele fica salvo na sua conta';return}
+   if(Date.now()-lastEdit<2500)return;
+   docs.sort((a,b)=>b.at-a.at);
+   const cur=S.cur;S.teams=docs.map(d=>({id:d.id,name:d.name,m:d.m}));
+   S.cur=S.teams.some(t=>t.id===cur)?cur:S.teams[0].id;
+   $('#sync').textContent='Salvo na sua conta (celular e PC)';render();
+  },()=>{clearTimeout(timer);$('#sync').textContent='Salvo neste aparelho'});
+ }catch(e){db=null}
+}
+// Só no app do PC: novidades do catálogo (aviso.js é escrito pelo lançador).
+function avisos(){if(!window.__DBL_LOCAL)return;const a=window.__DBL_AVISO||{};const el=$('#aviso');
+ const show=(t,key)=>{el.innerHTML=`<span>${esc(t)}</span><button type="button">OK</button>`;el.hidden=false;
+  el.querySelector('button').onclick=()=>{el.hidden=true;if(key)try{localStorage.setItem('dblAvisoVisto',key)}catch(e){}}};
+ let visto=null;try{visto=localStorage.getItem('dblAvisoVisto')}catch(e){}
+ if(a.texto&&a.versao&&!(visto&&(visto===a.versao||visto.startsWith(a.versao+'+')||a.versao.startsWith(visto+'+'))))show('✨ '+a.texto,a.versao);
+ let avisado=false;
+ const check=()=>{if(!a.remoto||!a.versao||avisado)return;
+  fetch(a.remoto+'?t='+Date.now(),{cache:'no-store'}).then(r=>r.json()).then(m=>{
+   if(m&&m.versao&&m.versao!==(a.base||a.versao)){avisado=true;show('🔄 Saiu atualização do catálogo. Feche e abra o app para receber.',null)}}).catch(()=>{})};
+ setTimeout(check,60000);setInterval(check,30*60000)}
+async function installBtn(){try{const d=await claude.use('desktop');const st=await d?.install?.state();const b=$('#inst');
+ if(st==='available'){b.hidden=false;b.onclick=()=>d.install.request().catch(()=>{})}
+ else if(st==='installed'&&d.install.open){b.hidden=false;b.textContent='Abrir no PC';b.onclick=()=>d.install.open()}}catch(e){}}
+
+document.addEventListener('click',e=>{const t=e.target.closest('[data-pk],[data-rm],[data-c],[data-el]');if(!t)return;
+ if(t.dataset.pk!=null)openPick(+t.dataset.pk);
+ else if(t.dataset.rm!=null)edit(x=>{x.m[+t.dataset.rm]=null});
+ else if(t.dataset.c)choose(+t.dataset.c);
+ else if(t.dataset.el){elFilter=elFilter===t.dataset.el?null:t.dataset.el;elfR();listPick()}});
+document.addEventListener('change',e=>{const t=e.target;
+ if(t.dataset.zk!=null)edit(x=>{x.m[+t.dataset.zk].zk=t.checked});
+ if(t.id==='photo'&&t.files[0]){readPhoto(t.files[0]);t.value=''}
+ if(t.id==='teamSel'){S.cur=t.value;render();try{localStorage.setItem('dblTeams',JSON.stringify(S))}catch(e){}}});
+$('#q').addEventListener('input',listPick);
+$('#closeP').onclick=()=>$('#pick').close();
+$('#gGold').onclick=()=>{S.gear='gold';render();try{localStorage.setItem('dblTeams',JSON.stringify(S))}catch(e){}};
+$('#gAwk').onclick=()=>{S.gear='awk';render();try{localStorage.setItem('dblTeams',JSON.stringify(S))}catch(e){}};
+$('#newT').onclick=()=>{const t=newTeam('Time '+(S.teams.length+1));S.teams.push(t);S.cur=t.id;render();save()};
+$('#renT').onclick=()=>{const sel=$('#teamSel');const inp=document.createElement('input');inp.value=team().name;inp.style.cssText='min-height:44px;border-radius:10px;border:0;padding:0 10px;color:#111;font-size:16px';sel.replaceWith(inp);inp.focus();inp.select();
+ const done=()=>{const v=inp.value.trim();inp.replaceWith(sel);if(v)edit(t=>{t.name=v});else render()};inp.onblur=done;inp.onkeydown=e=>{if(e.key==='Enter')inp.blur();if(e.key==='Escape'){inp.value='';inp.blur()}}};
+$('#delT').onclick=async()=>{const t=team();const b=$('#delT');if(b.dataset.sure!=='1'){b.dataset.sure='1';b.textContent='Confirmar?';setTimeout(()=>{b.dataset.sure='';b.textContent='Apagar'},3000);return}
+ b.dataset.sure='';b.textContent='Apagar';S.teams=S.teams.filter(x=>x!==t);if(!S.teams.length)S.teams.push(newTeam('Meu time'));S.cur=S.teams[0].id;lastEdit=Date.now();render();
+ try{localStorage.setItem('dblTeams',JSON.stringify(S))}catch(e){}if(db&&uid)db.doc('data/users/'+uid+'/'+t.id).delete().catch(()=>{})};
+
+fetch('data.json').then(r=>r.json()).then(d=>{D=d;
+ D.chars.forEach(c=>{byId[c.id]=c;byCode[c.code]=c});
+ let saved=null;try{saved=JSON.parse(localStorage.getItem('dblTeams'))}catch(e){}
+ if(saved&&saved.teams&&saved.teams.length){S=saved;S.teams.forEach(t=>t.m=t.m.map(x=>x&&byId[x.id]?x:null))}
+ else{const t=newTeam('Universe Rep (exemplo)',DEFAULT,true);S.teams=[t];S.cur=t.id}
+ elfR();render();
+ $('#foot').innerHTML=`Biblioteca: ${D.chars.length} personagens com a tag Universe Rep (de ${D.index.length} no jogo), atualizada em ${esc(D.updated.split('-').reverse().join('/'))}. Recomendações de equipamento do <a href="https://dblvault.com/teams/universe-rep">dblvault.com</a>; habilidades, imagens e formas de obter do <a href="https://dblegends.net">dblegends.net</a>. Site de fã, não oficial. Confira os números no jogo.`;
+ connect();installBtn();avisos();
+}).catch(()=>{$('#team').innerHTML='<div class="empty-msg">Não consegui carregar a biblioteca. Recarregue a página.</div>'});
+}
+</script>
+</body>
+</html>

@@ -1,0 +1,4 @@
+pc/build/
+ferramentas/cache/
+__pycache__/
+catalogo/aviso.js
