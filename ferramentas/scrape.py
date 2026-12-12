@@ -43,7 +43,7 @@ def jscript(page, sid):
     return json.loads(m.group(1)) if m else None
 
 # Times do catálogo: slug no dblvault, id da tag no dblegends. Para adicionar um time, inclua aqui.
-TIMES_PADRAO = 'universe-rep:56,god-ki:40,gt:32,hybrid-saiyan:8'
+TIMES_PADRAO = 'universe-rep:56,god-ki:40,gt:32,hybrid-saiyan:8,son-family:1,vegeta-clan:2'
 TEAMS = [(t.split(':')[0], int(t.split(':')[1])) for t in (sys.argv[2] if len(sys.argv) > 2 else TIMES_PADRAO).split(',')]
 
 # ---------- all characters ----------
