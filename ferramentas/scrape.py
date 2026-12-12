@@ -192,6 +192,10 @@ def obter(p, txt):
         if ev: g['ev'] = int(ev.group(1))
         sh = re.search(r'class="obt-nm" href="/shops/(\d+)"', b)
         if sh: g['sh'] = int(sh.group(1))
+        ms = re.search(r'class="obt-nm" href="/mission/(\d+)"', b)
+        if ms: g['ms'] = int(ms.group(1))
+        fim = re.search(r'data-e="([1-9]\d*)"', b)  # quando acaba (epoch): o app confere na hora
+        if fim: g['e'] = int(fim.group(1))
         # fases onde cai e a chance de cair em cada uma
         stg = re.findall(r'<li><span>(.*?)</span><span><b>(.*?)</b>', b, re.S)
         if stg: g['stg'] = [[txt(a), txt(c)] for a, c in stg]
@@ -309,6 +313,40 @@ for d in list(eqs.values()) + [d['base'] for d in eqs.values() if 'base' in d]:
     for g in d.get('get', []):
         if g.get('sh') and moeda(g['sh']): g['mi'] = moeda(g['sh'])[1]
 print('moedas de lojas', len(MOEDAS), sum(1 for v in MOEDAS.values() if v))
+
+# ---------- banners (só do que ainda dá para pegar) ----------
+def banner(cam):
+    """Baixa o banner e devolve o nome dele; se o site não tiver, devolve None sem derrubar a coleta."""
+    nome = cam.split('/')[-1]
+    arq = os.path.join(IMG, 'b_%s.webp' % nome)
+    if os.path.exists(arq): return nome
+    for i in range(3):
+        try:
+            b = urllib.request.urlopen(urllib.request.Request('https://dblegends.net/assets/%s.webp' % cam, headers=UA), timeout=40).read()
+            if b[:4] != b'RIFF': return None
+            open(arq, 'wb').write(b)
+            return nome
+        except Exception as e:
+            if getattr(e, 'code', None) == 404: return None
+            time.sleep(2 + i * 2)
+    return None
+BANNERS = {}
+def banner_de(g):
+    if g.get('ev'): ch = 'events/story_event_%d' % g['ev']
+    elif g.get('ms'): ch = 'missions/mission_elist_%d' % g['ms']
+    elif g.get('sh'): ch = 'shop:%d' % g['sh']
+    else: return None
+    if ch not in BANNERS:
+        if g.get('sh'):  # a loja tem o banner em português
+            p = get('https://pt-br.dblegends.net/shops/%d' % g['sh']) or ''
+            m = re.search(r'<img src="/assets/(shop/\w+)\.webp"', p)
+            BANNERS[ch] = banner(m.group(1)) if m else None
+        else: BANNERS[ch] = banner(ch)
+    return BANNERS[ch]
+for d in list(eqs.values()) + [d['base'] for d in eqs.values() if 'base' in d]:
+    for g in d.get('get', []):
+        if g['st'] != 'end' and banner_de(g): g['bn'] = banner_de(g)
+print('banners', len(BANNERS), 'sem imagem:', [k for k, v in BANNERS.items() if not v])
 
 # ---------- images ----------
 jobs = []

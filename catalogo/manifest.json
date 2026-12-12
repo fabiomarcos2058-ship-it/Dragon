@@ -1,9 +1,9 @@
 {
- "versao": "6066dd16550b",
- "gerado": "2026-12-12T04:29:40Z",
+ "versao": "69202c650073",
+ "gerado": "2026-12-12T22:32:13Z",
  "data": "2026-12-12",
- "conteudo": "2a629fe7439e096383d5f4118e4dc53c66eda063ee8d8ac4a465c55a6d190b58",
- "novidades": "Agora aparece a miniatura da moeda ou medalha de cada Loja de troca no \"Onde pegar\".",
+ "conteudo": "86e1106a88a54502a3a06ecde15982ce1cddd1fab489f34194a3fc84a76fc6aa",
+ "novidades": "Banners dos eventos, missões e lojas em \"Onde pegar\", prazo para acabar e sugestões de quem combina com o seu time.",
  "exe": {
   "versao": 5,
   "sha256": "0f2ac11f6138cae2a42d50aa255f134c05de74f4ff0e42d28ef0c737281aba58"
@@ -13,7 +13,7 @@
   "sha256": "1cea20da246a01e0717873a8396559c5167d2d6829b6edcf41d666e890ecf376"
  },
  "arquivos": {
-  "data.js": "8945442182433528f4289d61c473d1d36eaf2f6d5de078fa3f14115d9393fd32",
+  "data.js": "b66a4f43e131e7f0c23d1d663689ea561d08e919138c76bb269fba30c360a8f4",
   "img/EqIco_1015.webp": "58c6c9bd8d9d2ed7c4cdc745952a68cf32e13c7c83d124acfc61bae8a65db0bb",
   "img/EqIco_1068.webp": "6c8d43916a1fc822dcd6315e69fafa10d12b37cbed7cd1ea64431ff807460700",
   "img/EqIco_1089.webp": "35ce6d8be1ade0ff01886526b4dd3a749b6b1b9b8f396989690a9caac153a4f2",
@@ -170,6 +170,31 @@
   "img/EqIco_32010.webp": "27cf5c3d9d033078b173f7caa0c31b4b7953cf5439d0dc4d9ee45ee1de6c0fe9",
   "img/EqIco_32012.webp": "4b78f78abc3c7fd20783688720086feae4226048a10df714242ebdb07cd5e252",
   "img/EqIco_32014.webp": "40339a2cc92da5ac9d816f63e64b7cd24e0cd039fb3827053289d7b331d14524",
+  "img/b_medal_list_22_ptbr.webp": "aa1ab1622e3fedcae65ae5975988cfd3a643cf40fedcd9eaea1bac55fe8e7a2f",
+  "img/b_medal_list_40182_ptbr.webp": "7501c81a3c06f3c4a960ef9dc11a05f2f58493c4e21f89def331054013776f0e",
+  "img/b_medal_list_61321_ptbr.webp": "08624f8daa7735b48e85be09723d4bb6f0e174016f7098bd73525b538cfe5823",
+  "img/b_medal_list_61324_ptbr.webp": "06208462eee629cd26ab0af1fa812984d864cce3ff29a8823cf0d44247eaf83b",
+  "img/b_medal_list_70002_ptbr.webp": "9fcc133b578eda1365bc451ae1f12100863d4558f2f717f7b117ae54c211ed46",
+  "img/b_mission_elist_2025121001.webp": "a244b25c0cca1c80b91b44cec88cc86f2daeaabd56e5ffd69f6b25f272bdb628",
+  "img/b_mission_elist_2025121002.webp": "f0481e9420bab9da341195dc1062d9de9173767414f1e1a279811d27cf901042",
+  "img/b_mission_elist_2025122401.webp": "667b1bba0116f5133f1a90e9a0c70ce15f320d6ffa5929bd26c607a9bddd33c2",
+  "img/b_mission_elist_2026052301.webp": "d18f209e0ca860e47517aa97f0ddc8e3d96c6685122ee4a63d8e8d10129fe3fd",
+  "img/b_mission_elist_2026052302.webp": "d822f0f886ff0d1131ae5c41e25b592bf9a36a4651eb329db351dcc5c4efe700",
+  "img/b_mission_elist_2026061701.webp": "6f69bdb6ce9278216b0e1099b8590a89761885977d984e6849764c316e4b73c6",
+  "img/b_mission_elist_2026061702.webp": "b5719ce5448fbc5e924a73b2595d410e872a23056ce31938f416dadc4bc72ce9",
+  "img/b_mission_elist_2026070801.webp": "afe94c67bd8d2a7711bd82a7367735331b421f293736448c7249bf89a260db1d",
+  "img/b_mission_elist_2026072901.webp": "61973ea10f741414486d85ae1b452f5a84348b9f668ad68918718dc825c95421",
+  "img/b_mission_elist_2026112101.webp": "91e21b8c9cf40a3eb23684812ddc349055c467fdc480b1dca4ad0f4c80305f13",
+  "img/b_mission_elist_2026112102.webp": "6f038373bafd9263bd1417cd542ddf0a4295876747cc85f41830197ae1b0e05f",
+  "img/b_mission_elist_2026120901.webp": "11cb36f84f8ae51cf1441c04dcb27678a7dadea12f4e3f736913751a04428748",
+  "img/b_mission_elist_2026120902.webp": "5f7b1df3b26876c4a7688d3f818ea9f0881fc65953052cb1102f6034657fae85",
+  "img/b_mission_elist_2406263.webp": "10d43954ebbdabdaea3e598366712f1c6fcd9b40a38cacd755b661cc01bbcd6e",
+  "img/b_mission_elist_5000.webp": "90e35c8b4e3c6dbcec6cda360f4acd0d48e3ae6af88d3b4ea3773587c9bfde96",
+  "img/b_story_event_15001.webp": "11443bba4c99f29bec74f9c4254679717e4014110153868e40504b0ef495b98c",
+  "img/b_story_event_200146.webp": "9be5433600dc68c1cfa90a89d0dbe7f21c422768a026c8856eda68035f030cd1",
+  "img/b_story_event_22200.webp": "e308dc6d2da9573bb94102c54a4f98dad9d952bdd7c5768ba9ba07341b4ef574",
+  "img/b_story_event_8002.webp": "d96b9bb58d54a87086b7b1107968f53239369197b2459a78206d598b5b139d0e",
+  "img/b_story_event_8005.webp": "d0fcaaa33d95fb2f5976ea05e4aac47d5f616c173299c602b1fa60df11fcf3b4",
   "img/c0.webp": "f4517c793313ef4a926bb6211c1b050e5b1a73cda915f12bf1fe149db5aad497",
   "img/c1.webp": "4b8f97ee9f2e7ff88241884b67b38a2cabb23f86836172ab405db3e41c571c9a",
   "img/c101.webp": "76a3c8fe1327b527a087c060b946ed85fe35c66122c62cf7a02992ddd6280a71",
@@ -579,7 +604,7 @@
   "img/m_Cmn_icnEMedal_Flagment_1L.webp": "e8f82a3317ab3c0eff353be369753bdc7636f768588549cb5014ba985817368a",
   "img/m_Cmn_icnMedal_KizunaL.webp": "ec8f894378242022ed136aa7ba7055bce1ca96ccb493847633b74c3012b62350",
   "img/m_Cmn_icnMedal_RushL.webp": "08ee92fcf4bef0ae834125d3342440f5c372684b8c28c12f5dc0e16858f1aa77",
-  "index.html": "abc2e598f38f9de1b0049b14c321be6d0ee7c4f9f971936ed37e563e1b6f3f60"
+  "index.html": "270198123395aff7327a18181af1e19b623c1a19bb41aa7c13ccd731d4d1e2f5"
  },
  "personagens": {
   "DBL102-02L": "Majin Vegeta",

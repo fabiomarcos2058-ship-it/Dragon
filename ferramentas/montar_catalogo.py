@@ -42,6 +42,7 @@ for e in dados['eq'].values():
     for x in [e] + ([e['base']] if e.get('base') else []):
         for g in x.get('get', []):
             if g.get('mi'): usadas.add('m_%s.webp' % g['mi'])  # moeda da loja de troca
+            if g.get('bn'): usadas.add('b_%s.webp' % g['bn'])  # banner do evento, missão ou loja
 pasta_img = os.path.join(CAT, 'img')
 for f in os.listdir(pasta_img):
     if f not in usadas: os.remove(os.path.join(pasta_img, f))

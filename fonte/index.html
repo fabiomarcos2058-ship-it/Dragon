@@ -217,6 +217,19 @@ dialog{border:2px solid #8f96a1;border-radius:6px;background:#eef0f3}
 .pc:hover,.pc:focus-visible{background:#fff}
 .empty-msg{background:#fff;border-color:#9aa1ab}
 footer{color:#aeb4c2}
+.sug,.sugt{grid-column:1/-1;margin:0}
+.sug h3,.sugt{background:linear-gradient(90deg,#1f2229 80%,transparent);color:#fff;font-size:14px;padding:5px 10px;border-radius:2px;margin:0}
+.sug p{margin:6px 0 8px;font-size:12.5px;color:var(--soft)}
+.sgs{display:grid;grid-template-columns:repeat(auto-fill,minmax(min(100%,270px),1fr));gap:8px;margin-bottom:6px}
+.sg{display:flex;gap:10px;align-items:flex-start;text-align:left;font:inherit;color:var(--ink);background:#fff;border:2px solid var(--line);border-left:5px solid var(--el);border-radius:6px;padding:8px;cursor:pointer;min-width:0}
+.sg:hover,.sg:focus-visible{border-color:var(--gold2);border-left-color:var(--el);background:#fff8e6}
+.sg img{width:64px;height:64px;flex:none;object-fit:cover;border-radius:4px;border:2px solid var(--el)}
+.sg>span{min-width:0}.sg b{display:block;font-size:13.5px;line-height:1.2}.sg small{color:var(--soft);font-size:11.5px}
+.sg .pq{display:block;font-size:12px;line-height:1.3;margin-top:3px;padding-left:10px;position:relative}
+.sg .pq:before{content:'';position:absolute;left:0;top:.45em;width:5px;height:5px;background:var(--gold2)}
+.bn{display:block;width:100%;max-width:420px;height:auto;margin:5px 0 4px;border-radius:4px;border:1px solid #1f2229}
+.wr>div{min-width:0;flex:1}
+.wr .perm{background:#e4f3e8;color:#1c6b34;border-color:#9fd0ad}.wr .end{background:#6b7280;color:#fff;border-color:#6b7280}
 .fr.un,.esr .ic span.un{background:linear-gradient(135deg,#0d0d10,#5b5f6b 45%,#16171c)}
 .fr.pl,.esr .ic span.pl{background:linear-gradient(135deg,#8e9aa8,#f2f6fb 45%,#9aa6b4)}
 .tag.gd{background:#b4842a}.tag.un{background:#16171c}.tag.pl{background:#7d8896}.tag.aw{background:#7b3fd1}
@@ -399,11 +412,10 @@ const dt=s=>String(s||'').replace(/(\w{3}) (\d{1,2}), (\d{4})/g,(m,a,b,c)=>MES[a
 const lnTr=s=>String(s||'').replace(/for the blueprint/,'pela planta').replace(/Its blueprint/,'Planta').replace(/Match drop/,'drop na partida').replace(/ for ×(\d+)/,' (leva ×$1)').replace(/(\d),(\d{3})/g,'$1.$2');
 function wRow(g){const [ic,nm,ab]=WK[g.k]||['•',g.k,''];
  let n=g.np||g.n;if(g.k==='Awakening'){const m=/Blueprint first given out in (.+)$/.exec(n);n=m?'A planta saiu primeiro em: '+m[1]:''}
- const live=g.st==='live';
  // Miniatura da moeda/medalha da loja de troca, ao lado do preço.
  const moeda=g.mi&&(g.lp||g.ln)?`<span class="mo"><img src="img/m_${esc(g.mi)}.webp" alt="" loading="lazy">${esc(lnTr(g.lp||g.ln))}</span>`:'';
  const linha=[n&&esc(n),!moeda&&(g.lp||g.ln)&&esc(lnTr(g.lp||g.ln))].filter(Boolean).join(' · ')+moeda;
- return `<div class="wr"><span class="wi">${ic}</span><div><span class="wt">${esc(nm)}</span>${ab?`<span class="ab">${esc(ab)}</span>`:''}${live?'<span class="ab now">rolando agora</span>':''}${linha?'<br>'+linha:''}${fases(g)}${g.t&&g.k!=='Awakening'?`<br><small>${esc(dt(g.t))}</small>`:''}</div></div>`}
+ return `<div class="wr"><span class="wi">${ic}</span><div><span class="wt">${esc(nm)}</span>${ab?`<span class="ab">${esc(ab)}</span>`:''}${prazo(g)}${g.bn&&!acabou(g)?`<img class="bn" src="img/b_${esc(g.bn)}.webp" alt="Banner: ${esc(n)}" loading="lazy">`:'<br>'}${linha}${fases(g)}${g.t&&g.k!=='Awakening'?`<br><small>${esc(dt(g.t))}</small>`:''}</div></div>`}
 // Em qual fase do evento ele cai: número, nome, chefe e chance por vitória (a melhor primeiro).
 function fases(g){const f=g.fs;if(!f||!f.length)return '';
  const pc=x=>parseFloat(x.p)||0;const o=[...f].sort((a,b)=>pc(b)-pc(a)||(a.n||0)-(b.n||0));
@@ -412,8 +424,13 @@ function fases(g){const f=g.fs;if(!f||!f.length)return '';
 const ptx=t=>t.replace(/"Tag: ([^"]+)"/g,'$1').replace(/"(?:Elemento|Element): (\w+)"/g,'Elemento $1').replace(/"(?:Episódio|Episode): ([^"]+)"/g,'Episódio $1').replace(/"(?:Personagem|Character): ([^"]+)"/g,'$1').replace(/"(?:Estilo de Batalha|Battle Style): ([^"]+)"/g,'$1').replace(/ ~ /g,' a ').replace(/(\d+)\.(\d+)%/g,'$1,$2%');
 const efx=(e,i,j,k,x)=>{const p=e.slotspt?.[i]?.[j]?.[k];return p?ptx(p):tr(x)};
 const whoTxt=w=>(w||[]).map(g=>g.map(x=>x.replace(/ Type$/,'')).join(' + ')).join(' ou ');
+// Já saiu do jogo? Vale a data de fim, mesmo que o catálogo seja de antes dela.
+const acabou=g=>g.st==='end'||!!(g.e&&g.e*1000<Date.now());
+const prazo=g=>{if(g.st==='aw'||g.k==='Awakening')return '';if(acabou(g))return '<span class="ab end">encerrado</span>';
+ if(!g.e)return '<span class="ab perm">sem data para acabar</span>';
+ const d=Math.ceil((g.e*1000-Date.now())/864e5);return `<span class="ab now">${d<=1?'acaba hoje ou amanhã':`acaba em ${d} dias`}</span>`};
 function whereView(e,ouro,c){
- const vale=g=>(g.n||g.ln)&&!(g.k==='Awakening'&&e.awk);const ok=(e.get||[]).filter(g=>g.st!=='end'&&vale(g)),fim=(e.get||[]).filter(g=>g.st==='end'&&vale(g));
+ const vale=g=>(g.n||g.ln)&&!(g.k==='Awakening'&&e.awk);const ok=(e.get||[]).filter(g=>!acabou(g)&&vale(g)),fim=(e.get||[]).filter(g=>acabou(g)&&vale(g));
  ok.sort((a,b)=>(b.st==='live')-(a.st==='live'));
  let h=ok.length?ok.map(wRow).join(''):'<div class="none">No momento não dá para pegar. Ele costuma voltar em eventos e trocas.</div>';
  if(/awaken/.test(e.fr)){
@@ -423,7 +440,7 @@ function whereView(e,ouro,c){
   if(R)h+=`<div class="sub2">Como despertar (Personagens → Equipamento → botão de despertar no topo):</div><div class="awr"><span class="awi"><span class="mem"><img src="img/${esc(e.icon)}.webp" alt=""></span><b>×${esc(R.mem||'1')}</b><small>Memória (item verde) deste equipamento</small></span>${R.its.map(it=>`<span class="awi"><img src="img/i_${esc(it.ic)}.webp" alt=""><b>${it.n==='Zeni'?'':'×'}${esc(it.q.replace(/,/g,'.'))}</b><small>${esc(it.np||itn(it.n))}</small></span>`).join('')}</div><div class="get">Também precisa: <b>a versão normal (${bn}) deste equipamento em Rank A ou mais</b> (é gasta) e <b>mais 4 equipamentos Ouro</b> de material. A Memória sai na troca de planta acima. <a href="#" data-go="tuto">Como funciona?</a></div>`;
   if(ouro){const pode=!c||eligible(c,ouro.who);
    h+=(pode?'':`<div class="tip">⚠️ Ele não pode usar a versão ${bn}${ouro.who&&ouro.who.length?` (só ${esc(whoTxt(ouro.whopt||ouro.who))})`:''}, mas você precisa dela como material para despertar.</div>`);
-   const ob=(ouro.get||[]).filter(g=>g.st!=='end'&&vale(g));if(ob.length)h+=`<details><summary>Onde pegar a versão ${bn} (material)</summary>${ob.map(wRow).join('')}</details>`}
+   const ob=(ouro.get||[]).filter(g=>!acabou(g)&&vale(g));if(ob.length)h+=`<details><summary>Onde pegar a versão ${bn} (material)</summary>${ob.map(wRow).join('')}</details>`}
  }
  if(fim.length)h+=`<details><summary>Já saiu em ${fim.length} evento${fim.length>1?'s':''} que acabou (pode voltar)</summary>${fim.map(wRow).join('')}</details>`;
  const f=ok[0],[fi,fn,fa]=f?(WK[f.k]||['•',f.k,'']):['⏳','Indisponível agora',''];
@@ -522,12 +539,37 @@ function save(){lastEdit=Date.now();
 const edit=f=>{const t=team();f(t);delete t.sample;render();save()};
 
 function openPick(i){pickSlot=i;$('#q').value='';$('#pmsg').hidden=true;listPick();$('#pick').showModal();setTimeout(()=>$('#q').focus(),30)}
+// ---- Sugestões: quem combina com quem já está no time ----
+// Pontos: papel nos guias que o time segue + buffs que ele dá ao time + buffs que recebe + cor que falta.
+const PAPEL={CORE:34,SUB:24,ESCOLHAS:16,'ZENKAI BENCH - FROM BEST TO WORST':18,'OTHER GENERAL BENCHES':14};
+const soma=o=>Object.values(o).reduce((a,b)=>a+b,0);
+function buffDe(de,para){const o={};(de.zr||[]).forEach(r=>{if(match(para,r))for(const k in r.s)o[k]=(o[k]||0)+r.s[k]});return o}
+function sugere(slot,filtro){
+ const t=team(),eu=members(),outros=eu.filter((c,i)=>c&&i!==slot);if(!outros.length)return [];
+ const reserva=slot>2,luta=eu.filter((c,i)=>c&&i<3&&i!==slot),alvo=luta.length?luta:outros,ids=new Set(outros.map(c=>c.id));
+ // Quanto o time já segue cada guia (1 = todos os personagens são dele)
+ const peso={};D.teams.forEach(x=>{const n=outros.reduce((a,c)=>a+(c.vt[x.s]?1:c.tags.includes(x.tag)?.7:0),0)/outros.length;peso[x.s]=t.g===x.s?Math.max(n,.6)*1.2:n});
+ return D.chars.filter(c=>!ids.has(c.id)&&filtro(c)).map(c=>{
+  let pts=0,por=[];
+  let g=null,gp=0;D.teams.forEach(x=>{const r=c.vt[x.s]?.role;if(!c.vt[x.s])return;const R=(r||'').toUpperCase();let v=(PAPEL[R]||12)*peso[x.s];
+   if(reserva&&/BENCH/.test(R))v*=1.5;if(!reserva&&/BENCH/.test(R))v*=.6;if(v>gp){gp=v;g=x.s}});
+  if(g){pts+=gp;const r=c.vt[g].role;por.push(`${r?(ROLE[r.toUpperCase()]||r).replace('Opção do guia','Opção'):'Está'} no guia ${tName(g)}`)}
+  const dá=alvo.map(m=>buffDe(c,m)),nd=dá.filter(o=>soma(o)).length;pts+=dá.reduce((a,o)=>a+Math.min(soma(o),160),0)/alvo.length*(reserva?.3:.18);
+  if(nd){const m=dá.reduce((a,o)=>soma(o)>soma(a)?o:a,{});const top=ST.filter(x=>m[x[0]]).sort((a,b)=>m[b[0]]-m[a[0]]).slice(0,2);
+   por.push(`Dá buff ${alvo.length>1?`em ${nd} de ${alvo.length}`:'a ele'}: ${top.map(x=>`+${m[x[0]]}% ${x[1]}`).join(', ')}`)}
+  if(!reserva){const rec=outros.map(m=>buffDe(m,c)),nr=rec.filter(o=>soma(o)).length;pts+=rec.reduce((a,o)=>a+Math.min(soma(o),160),0)/outros.length*.12;
+   if(nr)por.push(outros.length>1?`Recebe buff de ${nr} de ${outros.length}`:'Também recebe buff dele');
+   if(luta.length&&!luta.some(m=>m.el===c.el)){pts+=6;por.push('Cor que falta na batalha')}else if(luta.length)pts-=5}
+  return {c,pts:pts+c.id/1e4,por,ok:g||nd}}).filter(x=>x.ok&&x.por.length>1).sort((a,b)=>b.pts-a.pts).slice(0,6)}
+function sugView(filtro){const l=sugere(pickSlot,filtro);if(!l.length)return '';
+ return `<section class="sug"><h3>Combinam com o seu time</h3><p>${pickSlot>2?'Para a reserva: quem mais fortalece os de batalha. Buffs sem contar o Zenkai.':'Para a batalha: papel no guia, buffs trocados com o time e cor diferente. Buffs sem contar o Zenkai.'}</p><div class="sgs">${l.map((x,i)=>`<button class="sg" data-c="${x.c.id}" style="--el:var(--${esc(x.c.el)})"><img src="img/c${x.c.id}.webp" alt=""><span><b>${i+1}. ${esc(cn(x.c))}</b><small>${esc(x.c.code)}${x.c.ll?' · LL':''}</small>${x.por.map(p=>`<span class="pq">${esc(p)}</span>`).join('')}</span></button>`).join('')}</div></section><h3 class="sugt">Todos os personagens</h3>`}
 function listPick(){const q=$('#q').value.trim().toLowerCase();
  const tf=tmFilter&&D.teams.find(x=>x.s===tmFilter);const g=guideOf(team(),members());
  const res=D.chars.filter(c=>(!elFilter||c.el===elFilter)&&(!tf||c.tags.includes(tf.tag)||c.vt[tf.s])&&(!q||c.n.toLowerCase().includes(q)||(c.np||'').toLowerCase().includes(q)||c.code.toLowerCase().includes(q)||(c.f||'').toLowerCase().includes(q)));
  const sc=c=>(filled3(c.vt[g]?.rec)?4:0)+(c.vt[g]?2:0)+(Object.keys(c.vt).length?1:0);
  res.sort((a,b)=>sc(b)-sc(a)||b.id-a.id);
- $('#plist').innerHTML=res.map(c=>`<button class="pc" data-c="${c.id}" style="--el:var(--${esc(c.el)})"><img src="img/c${c.id}.webp" alt="" loading="lazy">${esc(cn(c))}<small>${esc(c.code)}${c.ll?' · LL':''}</small></button>`).join('')||'<div class="note">Nenhum personagem encontrado na biblioteca.</div>';
+ const sug=q?'':sugView(c=>(!elFilter||c.el===elFilter)&&(!tf||c.tags.includes(tf.tag)||c.vt[tf.s]));
+ $('#plist').innerHTML=sug+res.map(c=>`<button class="pc" data-c="${c.id}" style="--el:var(--${esc(c.el)})"><img src="img/c${c.id}.webp" alt="" loading="lazy">${esc(cn(c))}<small>${esc(c.code)}${c.ll?' · LL':''}</small></button>`).join('')||'<div class="note">Nenhum personagem encontrado na biblioteca.</div>';
 }
 function choose(id){const c=byId[id];edit(t=>{t.m[pickSlot]={id,zk:c.zk}});$('#pick').close()}
 function pmsg(t,err){const m=$('#pmsg');m.hidden=false;m.className='msg'+(err?' err':'');m.textContent=t}
