@@ -208,11 +208,13 @@ details.where>summary span{font-weight:600}
   <ol>
    <li><b>Pegue a Memória do equipamento.</b> É o item verde próprio de cada equipamento despertado, e não serve para outro. Geralmente sai na <b>troca de planta</b> (Loja de troca, por exemplo com Medalhas Rush do Rush do Super Espaço-Tempo) ou num evento. O quadro "Onde pegar" de cada equipamento mostra a fonte.</li>
    <li><b>Junte Peças da cor pedida</b>, normais e raras (ex.: "Peça 1 [Vermelha]" e "Peça Rara 1 [Vermelha]"): Vermelha, Amarela, Roxa, Verde ou Azul. Elas saem na troca com <b>Medalha de Fragmento</b> e na do <b>Rush do Super Espaço-Tempo</b> (Loja de troca), e nas caixas de prêmio de eventos de aventura e do Hoi-Poi.</li>
+   <li><b>Tenha a versão Ouro do mesmo equipamento, em Rank A ou mais.</b> Ela é <b>gasta</b> no despertar. Pegue a Ouro (na fase ou na Loja de troca, com Medalha de Equipamento) e suba de nível até chegar no Rank A.</li>
+   <li><b>Separe mais 4 equipamentos Ouro para servir de material.</b> No vídeo de referência foram usados equipamentos em Rank A; o botão "Auto Select" do jogo escolhe sozinho.</li>
    <li><b>Tenha o Zeni</b> pedido. Normalmente é de 15.000 a 60.000.</li>
-   <li>No jogo, abra <b>Personagens → Equipamento → Despertar</b>, escolha o equipamento e confirme. O <b>Slot 1 é sorteado</b> na hora em que ele é criado. Os Slots 2 e 3 são liberados depois, com Almas de Impulso e Zeni, como num equipamento comum.</li>
+   <li>No jogo, abra <b>Personagens → Equipamento</b> e toque no botão de <b>despertar</b> no topo da tela (fica ao lado do botão do Arquivo). Escolha a Memória do equipamento, use "Auto Select" para os materiais e confirme. O botão "How to Get"/"Onde obter" dessa tela mostra onde pegar cada item que falta. O <b>Slot 1 é sorteado</b> na hora em que ele é criado; por isso vale despertar durante uma <b>Bonanza</b> de equipamento, que dá status melhores. Os Slots 2 e 3 são liberados depois, com Almas de Impulso e Zeni, como num equipamento comum.</li>
   </ol>
   <p class="lead">Dica: no jogo, a aba <b>"Onde obter"</b> nos detalhes do equipamento também mostra de onde ele vem.</p>
-  <p class="lead">A versão Ouro com o mesmo nome é <b>outro equipamento</b>: não é gasta no despertar e pode ter outros requisitos. Exemplo: a Ouro de "Poder máximo!" é só para Futuro + Tipo Físico, e a Despertada é para Super Saiyajin Blue. Confira sempre a linha "Equipável" no card.</p>
+  <p class="lead">A versão Ouro e a Despertada podem ter <b>requisitos diferentes</b>. Exemplo: a Ouro de "Poder máximo!" é só para Futuro + Tipo Físico, e a Despertada é para Super Saiyajin Blue. Mesmo que o seu personagem não possa usar a Ouro, você precisa dela como material. Confira sempre a linha "Equipável" no card.</p>
  </section>
 </main>
 
@@ -250,7 +252,7 @@ const eqName=e=>e.pt&&e.pt!==e.n?`${esc(e.pt)}<small class="en">${esc(e.n)}</sma
 let PTN=null;const ptOf=n=>{if(!PTN){PTN={};Object.values(D.eq).forEach(e=>{if(e.pt){PTN[e.n]=e.pt;if(e.base&&e.base.pt)PTN[e.base.n]=e.base.pt}})}return PTN[n]};
 const qPT=s=>s.replace(/["“�]([^"”�\n]+?)["”�]/g,(m,x)=>{const p=ptOf(x.trim());return p?`"${p}"`:m});
 const ntr=s=>tgTxt(qPT(NT.reduce((a,[r,t])=>a.replace(r,t),qPT(String(s))))).replace(/\bRanged\b/g,'Tipo Energia').replace(/\bMelee\b/g,'Tipo Físico').replace(/\bno times\b/g,'no time').split('\n').map(x=>x.replace(/^-\s*/,'').trim()).filter(Boolean).join(' · ');
-const WK={Event:['📅','Evento','Eventos (barra de baixo)'],PvP:['⚔️','PvP','botão PvP · cai nas partidas'],Exchange:['🛒','Troca','Loja de troca'],'Blueprint exchange':['📜','Troca de planta','Loja de troca'],Missions:['✅','Missões','Missões (barra de baixo)'],Awakening:['✨','Despertar','Personagens → Equipamento → Despertar'],Summon:['🎲','Invocação','Invocar'],Shop:['🛒','Loja','Loja']};
+const WK={Event:['📅','Evento','Eventos (barra de baixo)'],PvP:['⚔️','PvP','botão PvP · cai nas partidas'],Exchange:['🛒','Troca','Loja de troca'],'Blueprint exchange':['📜','Troca de planta','Loja de troca'],Missions:['✅','Missões','Missões (barra de baixo)'],Awakening:['✨','Despertar','Personagens → Equipamento → botão de despertar'],Summon:['🎲','Invocação','Invocar'],Shop:['🛒','Loja','Loja']};
 const MES={Jan:'01',Feb:'02',Mar:'03',Apr:'04',May:'05',Jun:'06',Jul:'07',Aug:'08',Sep:'09',Oct:'10',Nov:'11',Dec:'12'};
 const dt=s=>String(s||'').replace(/(\w{3}) (\d{1,2}), (\d{4})/g,(m,a,b,c)=>MES[a]?`${b.padStart(2,'0')}/${MES[a]}/${c}`:m).replace(/^Since /,'desde ').replace(/ – /g,' até ');
 const lnTr=s=>String(s||'').replace(/for the blueprint/,'pela planta').replace(/Its blueprint/,'Planta').replace(/Match drop/,'drop na partida').replace(/ for ×(\d+)/,' (leva ×$1)').replace(/(\d),(\d{3})/g,'$1.$2');
@@ -271,10 +273,10 @@ function whereView(e,ouro,c){
   // Despertar: o vale (planta/Memória) acima + fragmentos da cor + Zeni.
   const R=e.awk;const PT={Red:'Vermelho',Yellow:'Amarelo',Purple:'Roxo',Green:'Verde',Blue:'Azul'};
   const itn=n=>n==='Zeni'?'Zeni':n.replace(/^(Rare )?Fragment\b/,(m,r)=>r?'Fragmento Raro':'Fragmento').replace(/\[(\w+)\]/,(m,c)=>'['+(PT[c]||c)+']');
-  if(R)h+=`<div class="sub2">Como despertar (Personagens → Equipamento → Despertar):</div><div class="awr"><span class="awi"><span class="mem"><img src="img/${esc(e.icon)}.webp" alt=""></span><b>×${esc(R.mem||'1')}</b><small>Memória (item verde) deste equipamento</small></span>${R.its.map(it=>`<span class="awi"><img src="img/i_${esc(it.ic)}.webp" alt=""><b>${it.n==='Zeni'?'':'×'}${esc(it.q.replace(/,/g,'.'))}</b><small>${esc(it.np||itn(it.n))}</small></span>`).join('')}</div><div class="get">A Memória sai na troca de planta acima. <a href="#" data-go="tuto">Como funciona?</a></div>`;
+  if(R)h+=`<div class="sub2">Como despertar (Personagens → Equipamento → botão de despertar no topo):</div><div class="awr"><span class="awi"><span class="mem"><img src="img/${esc(e.icon)}.webp" alt=""></span><b>×${esc(R.mem||'1')}</b><small>Memória (item verde) deste equipamento</small></span>${R.its.map(it=>`<span class="awi"><img src="img/i_${esc(it.ic)}.webp" alt=""><b>${it.n==='Zeni'?'':'×'}${esc(it.q.replace(/,/g,'.'))}</b><small>${esc(it.np||itn(it.n))}</small></span>`).join('')}</div><div class="get">Também precisa: <b>a versão Ouro deste equipamento em Rank A ou mais</b> (é gasta) e <b>mais 4 equipamentos Ouro</b> de material. A Memória sai na troca de planta acima. <a href="#" data-go="tuto">Como funciona?</a></div>`;
   if(ouro){const pode=!c||eligible(c,ouro.who);
-   h+=`<div class="get">Existe também uma versão Ouro${ouro.who&&ouro.who.length?`, que só pode ser usada por ${esc(whoTxt(ouro.whopt||ouro.who))}`:''}. Ela é outro equipamento e não entra no despertar.</div>`+(pode?'':`<div class="tip">⚠️ Ele não consegue usar a versão Ouro: use só a Despertada (equipável por ${esc(whoTxt(e.whopt||e.who))}).</div>`);
-   const ob=(ouro.get||[]).filter(g=>g.st!=='end'&&vale(g));if(pode&&ob.length)h+=`<details><summary>Onde pegar a versão Ouro</summary>${ob.map(wRow).join('')}</details>`}
+   h+=(pode?'':`<div class="tip">⚠️ Ele não pode usar a versão Ouro${ouro.who&&ouro.who.length?` (só ${esc(whoTxt(ouro.whopt||ouro.who))})`:''}, mas você precisa dela como material para despertar.</div>`);
+   const ob=(ouro.get||[]).filter(g=>g.st!=='end'&&vale(g));if(ob.length)h+=`<details><summary>Onde pegar a versão Ouro (material)</summary>${ob.map(wRow).join('')}</details>`}
  }
  if(fim.length)h+=`<details><summary>Já saiu em ${fim.length} evento${fim.length>1?'s':''} que acabou (pode voltar)</summary>${fim.map(wRow).join('')}</details>`;
  const f=ok[0],[fi,fn,fa]=f?(WK[f.k]||['•',f.k,'']):['⏳','Indisponível agora',''];
