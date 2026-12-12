@@ -164,6 +164,61 @@ details.where>summary span{font-weight:600}
 .crow input{min-height:44px;border-radius:10px;border:1px solid var(--line);background:var(--bg);padding:0 12px;font-size:16px}
 .cres{margin-top:12px;font-size:15px;line-height:1.5}
 .cres .pc2{font-size:26px;font-weight:800;font-family:"Exo 2",Inter,sans-serif;font-style:italic}
+/* ===== Visual no estilo das janelas do jogo =====
+   Fundo escuro de fibra, janelas cinza-claras com barra de título laranja,
+   sub-barras pretas, abas e botões amarelo-laranja com texto escuro. */
+:root,:root[data-theme]{color-scheme:light;--bg:#e6e9ee;--card:#f7f8fa;--ink:#1d2230;--soft:#5b6273;--line:#c4c9d2;--cob:#1d2230;--cob2:#2f6bff;--org:#f39200;--gold1:#ffd34d;--gold2:#f39200}
+body{background:#14161d repeating-linear-gradient(45deg,rgba(255,255,255,.025) 0 6px,transparent 6px 12px) fixed;color:var(--ink)}
+header{background:linear-gradient(180deg,#23262f,#15171e);border-bottom:3px solid var(--gold2);box-shadow:0 2px 0 #000}
+h1{background:linear-gradient(180deg,#fff6c2,var(--gold1) 45%,var(--gold2));-webkit-background-clip:text;background-clip:text;color:transparent;filter:drop-shadow(0 2px 0 #7a3c00)}
+.sub,.sync{color:#d8dce6}
+.ctrls select,.ctrls .btn{background:#fff;color:#1d2230;border:2px solid #9aa1ab;border-radius:6px;font-weight:600}
+.ctrls .btn,.ctrls .btn.hot{background:linear-gradient(180deg,var(--gold1),var(--gold2))!important;border-color:#b06a00!important;color:#2a1a00;font-weight:800;box-shadow:inset 0 -3px 0 rgba(0,0,0,.15)}
+.ctrls label.gsel{color:#fff}
+.seg{border:2px solid #9aa1ab;border-radius:6px;background:#fff}
+.seg button{color:#1d2230;min-height:40px}
+.seg button[aria-pressed=true]{background:linear-gradient(180deg,var(--gold1),var(--gold2));color:#2a1a00;font-weight:800}
+/* Janelas */
+.panel,.pane{background:linear-gradient(180deg,#eef0f3,#dfe3e8);border:2px solid #8f96a1;border-radius:6px;padding:0 14px 16px;box-shadow:0 4px 0 rgba(0,0,0,.35);margin-top:16px}
+.panel>h2,.pane>h2{margin:0 -14px 12px;padding:9px 16px;font-size:20px;color:#fff;text-align:center;letter-spacing:.02em;text-shadow:0 1px 0 #7a3c00;background:linear-gradient(180deg,#ffb733,var(--gold2) 60%,#e07f00);border-bottom:2px solid #b06a00;border-radius:4px 4px 0 0}
+.pane>.lead,.panel .note{color:var(--soft)}
+/* Sub-barras pretas, como "Onde obter" e "Loja de troca" no jogo */
+.grp,.where .sub2{background:linear-gradient(90deg,#1f2229 80%,transparent);color:#fff;padding:4px 10px;border-radius:2px;font-size:12.5px;letter-spacing:.03em}
+.grp{margin:14px 0 8px}
+/* Cartões internos */
+.bcard,.ecard,.uc,.calc{background:var(--card);border:2px solid var(--line);border-radius:6px;box-shadow:0 2px 0 rgba(0,0,0,.08)}
+.eq{background:#fff;border:2px solid var(--line);border-radius:6px}
+.eq.best{border-color:var(--gold2);box-shadow:0 0 0 2px var(--gold1)}
+.sl div{background:#f1f3f6;border-color:var(--line);border-radius:4px}
+.sl .pk{border-color:var(--gold2);box-shadow:inset 4px 0 0 var(--gold2);background:#fff6e0}
+.tag{border-radius:3px}.tag{background:#3b5bdb}.tag.o{background:var(--gold2)}
+.calc{border-color:var(--gold2)}
+/* Formação de Grupo: cartas com a cor do elemento */
+.slot{background:linear-gradient(180deg,#fff,#eef0f3);border:3px solid var(--el,#9aa1ab);border-radius:6px;box-shadow:0 3px 0 rgba(0,0,0,.2)}
+.slot.empty{border:3px dashed #9aa1ab;background:#e9ecf0}
+.slot .pos{background:#1f2229;color:#fff;margin:-8px -8px 0;padding:2px 8px;border-radius:2px 2px 0 0;font-size:11.5px;letter-spacing:.03em}
+.cimg{border-radius:4px;border:0}
+.slot .x{top:2px;right:2px;width:28px;height:28px;background:#1f2229;border:2px solid #fff}
+/* Abas como os botões inclinados da barra do jogo */
+.tabs{background:#14161d;border-bottom:3px solid var(--gold2);gap:4px;padding:10px 0 8px;margin-top:16px}
+.tabs button{border:0;border-radius:0;background:#fff;color:#1d2230;font-weight:800;padding:0 22px;clip-path:polygon(12px 0,100% 0,calc(100% - 12px) 100%,0 100%);min-height:42px}
+.tabs button[aria-selected=true]{background:linear-gradient(180deg,var(--gold1),var(--gold2));color:#2a1a00;border:0}
+.tabs button:hover{filter:brightness(.95)}
+/* Resumo e diálogo */
+.esr{background:#fff;border:2px solid var(--line);border-radius:6px}
+.esr[aria-pressed=true]{border-color:var(--gold2);box-shadow:0 0 0 2px var(--gold1);background:#fff8e6}
+dialog{border:2px solid #8f96a1;border-radius:6px;background:#eef0f3}
+.dh{background:linear-gradient(180deg,#ffb733,var(--gold2));border-bottom:2px solid #b06a00}
+.dh .b{background:#fff;border:2px solid #9aa1ab;border-radius:6px}
+.dh .b.hot{background:#1f2229;color:#fff;border-color:#1f2229}
+.dh input[type=search]{background:#fff;border:2px solid #9aa1ab;border-radius:6px}
+.tmf button{background:#fff;border:2px solid #9aa1ab;border-radius:4px}
+.tmf button[aria-pressed=true]{background:#1f2229;color:#fff;border-color:#1f2229}
+.pc:hover,.pc:focus-visible{background:#fff}
+.empty-msg{background:#fff;border-color:#9aa1ab}
+footer{color:#aeb4c2}
+.slot .pos{padding-right:30px;white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
+.elf button{border:2px solid rgba(0,0,0,.35)}.elf button[aria-pressed=true]{border-color:#1f2229;box-shadow:0 0 0 2px #fff}
 @media(prefers-reduced-motion:reduce){*{transition:none!important}}
 </style>
 </head>
@@ -191,14 +246,17 @@ details.where>summary span{font-weight:600}
 
 <main class="wrap">
  <div class="aviso" id="aviso" role="status" hidden></div>
- <div class="team" id="team"></div>
- <p class="note" id="teamNote"></p>
+ <section class="panel" id="pane-team" aria-labelledby="h-team">
+  <h2 id="h-team">Formação de Grupo</h2>
+  <div class="team" id="team"></div>
+  <p class="note" id="teamNote"></p>
+ </section>
 
  <nav class="tabs" role="tablist" aria-label="Partes do app">
   <button role="tab" data-tab="eq" id="tab-eq">🛡️ Equipamentos</button>
   <button role="tab" data-tab="buffs" id="tab-buffs">📊 Buffs do time</button>
-  <button role="tab" data-tab="tuto" id="tab-tuto">✨ Como despertar</button>
-  <button role="tab" data-tab="up" id="tab-up">📈 Como subir equipamento</button>
+  <button role="tab" data-tab="tuto" id="tab-tuto">✨ Despertar</button>
+  <button role="tab" data-tab="up" id="tab-up">📈 Subir equipamento</button>
  </nav>
 
  <section class="pane" id="pane-buffs" role="tabpanel" aria-labelledby="tab-buffs">
