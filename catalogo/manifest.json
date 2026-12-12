@@ -1,9 +1,9 @@
 {
- "versao": "42064f9acbdc",
- "gerado": "2026-12-12T02:28:11Z",
+ "versao": "63e5831aeb99",
+ "gerado": "2026-12-12T02:33:29Z",
  "data": "2026-12-11",
  "conteudo": "4aa805982e128614ecce207901a4190496e55eeb7ca5772aceef2a2cac47f2d5",
- "novidades": "Corrigido: caminhos dos menus como no jogo (Personagens → Equipamento, Eventos e Missões na barra de baixo).",
+ "novidades": "App reorganizado: abas (Equipamentos, Buffs, Como despertar), resumo com os 3 equipamentos de cada personagem e \"Onde pegar\" recolhido. A página ficou bem mais curta.",
  "exe": {
   "versao": 5,
   "sha256": "0f2ac11f6138cae2a42d50aa255f134c05de74f4ff0e42d28ef0c737281aba58"
@@ -442,7 +442,7 @@
   "img/i_Cmn_icnPiece_RED1L.webp": "90e0bcc6782cc195a9a6f79f68196adec2022bc710d28419f6e8cfba78d481bf",
   "img/i_Cmn_icnPiece_YEL1L.webp": "819c4c91064e2aecb1864e401c38418c4220aebd372e6dacf5dbd20a9fbce8d4",
   "img/i_Cmn_icnZennyL.webp": "b5d8d856824a220725ec4e2803ec50e690696e0948af03bf4c13cd54304193f1",
-  "index.html": "f5060df40eb94a92b931d80cdd6758d0051cea7df0737f17cb74074b77373da6"
+  "index.html": "7b3c69059d8b2fde8c8e854b983e87d71e3af51f0de33668691f603f4e52a62c"
  },
  "personagens": {
   "DBL101-01L": "Super Saiyan 4 Goku & Vegeta",

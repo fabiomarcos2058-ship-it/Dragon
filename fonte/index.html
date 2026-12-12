@@ -17,11 +17,11 @@ button,select,input{font:inherit;color:inherit}
 button{cursor:pointer}
 :focus-visible{outline:3px solid var(--org);outline-offset:2px}
 .wrap{max-width:1240px;margin:0 auto;padding:0 16px}
-header{background:linear-gradient(120deg,#163fb0,var(--cob) 45%,var(--cob2));color:#fff;padding:18px 0 22px}
+header{background:linear-gradient(120deg,#163fb0,var(--cob) 45%,var(--cob2));color:#fff;padding:14px 0 16px}
 .hrow{display:flex;flex-wrap:wrap;gap:12px;align-items:center;justify-content:space-between}
-h1{font-size:clamp(28px,4.4vw,44px)}
+h1{font-size:clamp(26px,3.6vw,38px)}
 .sub{opacity:.9;font-size:14px;margin-top:4px}
-.ctrls{display:flex;flex-wrap:wrap;gap:8px;align-items:center;margin-top:16px}
+.ctrls{display:flex;flex-wrap:wrap;gap:8px;align-items:center;margin-top:12px}
 .ctrls select,.ctrls .btn{min-height:44px;border-radius:10px;border:1px solid rgba(255,255,255,.35);background:rgba(255,255,255,.12);color:#fff;padding:0 12px}
 .ctrls select option{color:#111}
 .seg{display:inline-flex;border-radius:10px;overflow:hidden;border:1px solid rgba(255,255,255,.35)}
@@ -37,7 +37,7 @@ main{padding:18px 0 40px}
 .slot.empty{align-items:center;justify-content:center;border-style:dashed;color:var(--soft);font-weight:600}
 .slot.empty button{all:unset;cursor:pointer;text-align:center;padding:30px 6px;width:100%}
 .slot.empty b{display:block;font-size:30px;color:var(--cob2)}
-.cimg{width:100%;aspect-ratio:1;border-radius:10px;object-fit:cover;background:var(--el,#888);border:3px solid var(--el,#888)}
+.cimg{width:100%;aspect-ratio:4/3;object-position:50% 20%;border-radius:10px;object-fit:cover;background:var(--el,#888);border:3px solid var(--el,#888)}
 .slot .nm{font-weight:700;font-size:13.5px;line-height:1.25}
 .chips{display:flex;flex-wrap:wrap;gap:4px}
 .chip{font-size:11.5px;font-weight:600;border-radius:6px;padding:1px 6px;background:var(--bg);border:1px solid var(--line)}
@@ -62,7 +62,7 @@ h2{font-size:clamp(24px,3vw,32px);margin-bottom:4px}
 .bar em{font-style:normal;font-weight:700;text-align:right}
 details.src{margin-top:8px;font-size:13px;color:var(--soft)}
 details.src summary{cursor:pointer;min-height:32px;display:flex;align-items:center}
-.ecards{display:grid;gap:14px}
+.ecards{display:grid;gap:14px;scroll-margin-top:80px}
 .ehead{display:flex;gap:12px;align-items:center;flex-wrap:wrap;margin-bottom:12px}
 .ehead img{width:56px;height:56px;border-radius:10px;border:3px solid var(--el);object-fit:cover}
 .ehead h3{font-size:20px}
@@ -130,6 +130,30 @@ dialog::backdrop{background:rgba(5,10,30,.6)}
 .empty-msg{color:var(--soft);padding:16px;background:var(--card);border-radius:12px;border:1px dashed var(--line)}
 footer{padding:20px 0 40px;font-size:13px;color:var(--soft)}
 footer a{color:inherit}
+/* Abas: uma parte do app por vez, em vez de uma página enorme */
+.tabs{position:sticky;top:0;z-index:5;display:flex;gap:6px;flex-wrap:wrap;margin:18px 0 0;padding:10px 0;background:var(--bg);border-bottom:1px solid var(--line)}
+.tabs button{min-height:44px;padding:0 16px;border-radius:10px;border:1px solid var(--line);background:var(--card);font-weight:700;font-size:15px}
+.tabs button[aria-selected=true]{background:var(--cob);border-color:var(--cob);color:#fff}
+.pane{margin-top:16px}.pane[hidden]{display:none}
+/* Resumo de equipamentos: um personagem por linha, com os 3 equipamentos indicados */
+.esum{display:grid;grid-template-columns:repeat(auto-fill,minmax(min(100%,360px),1fr));gap:8px;margin-bottom:16px}
+.esr{all:unset;box-sizing:border-box;cursor:pointer;display:flex;gap:10px;align-items:center;padding:8px;border-radius:12px;background:var(--card);border:1px solid var(--line)}
+.esr:hover{border-color:var(--cob2)}
+.esr[aria-pressed=true]{border-color:var(--org);box-shadow:0 0 0 2px var(--org)}
+.esr>img{flex:none;width:48px;height:48px;border-radius:9px;border:3px solid var(--el);object-fit:cover}
+.esr .t{flex:1;display:grid;gap:4px}
+.esr .t b{font-size:14px;line-height:1.2}
+.esr .ic{display:flex;gap:5px}
+.esr .ic span{width:34px;height:34px;border-radius:7px;padding:2px;background:linear-gradient(135deg,#a8791d,#f6dc7c 45%,#b4842a)}
+.esr .ic span.aw{background:linear-gradient(135deg,#7b3fd1,#f6dc7c 40%,#e0a43a 60%,#7b3fd1)}
+.esr .ic img{width:100%;height:100%;border-radius:5px;display:block;object-fit:cover}
+.esr .ic em{font-style:normal;font-size:12px;color:var(--soft);align-self:center}
+details.where>summary{cursor:pointer;min-height:36px;display:flex;align-items:center;gap:6px;flex-wrap:wrap;list-style:none}
+details.where>summary::-webkit-details-marker{display:none}
+details.where>summary::before{content:'▸';color:var(--soft)}
+details.where[open]>summary::before{content:'▾'}
+details.where>summary b{font-size:12px;text-transform:uppercase;letter-spacing:.04em;color:var(--soft)}
+details.where>summary span{font-weight:600}
 @media(prefers-reduced-motion:reduce){*{transition:none!important}}
 </style>
 </head>
@@ -160,18 +184,25 @@ footer a{color:inherit}
  <div class="team" id="team"></div>
  <p class="note" id="teamNote"></p>
 
- <section>
+ <nav class="tabs" role="tablist" aria-label="Partes do app">
+  <button role="tab" data-tab="eq" id="tab-eq">🛡️ Equipamentos</button>
+  <button role="tab" data-tab="buffs" id="tab-buffs">📊 Buffs do time</button>
+  <button role="tab" data-tab="tuto" id="tab-tuto">✨ Como despertar</button>
+ </nav>
+
+ <section class="pane" id="pane-buffs" role="tabpanel" aria-labelledby="tab-buffs">
   <h2>Buffs do time</h2>
   <p class="lead">Quanto cada personagem recebe das Habilidades Z (nível IV, 14★) de todo o time, mais o Zenkai de quem estiver marcado. Toque em "De onde vem" para ver quem dá cada buff.</p>
   <div class="buffs" id="buffs"></div>
  </section>
 
- <section>
+ <section class="pane" id="pane-eq" role="tabpanel" aria-labelledby="tab-eq">
   <h2>Equipamentos</h2>
   <p class="lead" id="eqLead"></p>
+  <div class="esum" id="esum"></div>
   <div class="ecards" id="eqs"></div>
  </section>
- <section class="tuto" id="despertar">
+ <section class="pane tuto" id="pane-tuto" role="tabpanel" aria-labelledby="tab-tuto">
   <h2>Como despertar um equipamento</h2>
   <p class="lead">O despertar cria a versão <b>Despertada</b> (moldura roxa e dourada) de um equipamento. Ela é mais forte e às vezes pode ser usada por outros personagens.</p>
   <ol>
@@ -209,7 +240,7 @@ const ELN={RED:'Vermelho',YEL:'Amarelo',PUR:'Roxo',GRN:'Verde',BLU:'Azul',LGT:'L
 const ST=[['sa','Ataque Físico','atk'],['ba','Ataque de Energia','atk'],['sd','Defesa Física',''],['bd','Defesa de Energia',''],['hp','Vida','']];
 const ROLE={'CORE':'Núcleo do time','ZENKAI BENCH - FROM BEST TO WORST':'Banco Zenkai','SUB':'Reserva recomendado','OTHER GENERAL BENCHES':'Banco','ESCOLHAS':'Opção do guia'};
 const DEFAULT=['DBL56-01S','DBL97-02L','DBL15-08S','DBL98-01L','DBL59-04S','DBL59-05S'];
-let D,byId={},byCode={},S={teams:[],cur:null,gear:'awk'},db=null,uid=null,saving=Promise.resolve(),lastEdit=0,pickSlot=0,elFilter=null,tmFilter=null;
+let D,byId={},byCode={},S={teams:[],cur:null,gear:'awk'},db=null,uid=null,saving=Promise.resolve(),lastEdit=0,pickSlot=0,eqSel=0,tab='eq',elFilter=null,tmFilter=null;
 
 const TR=[[/ when 3 battle members are any combination of(?: the following:)? /g,' quando 3 do time forem qualquer mistura de '],[/ when 3 battle members are /g,' quando 3 do time forem '],[/" and "(?=[^"]+" (?:is|are) a battle member)/g,'" e também "'],[/ when this character enters the battlefield/g,' quando ele entra em campo'],[/ when the Switch Ability is activated/g,' quando a habilidade de troca é ativada'],[/ to own Strike & Blast Defense/g,' de Defesa Física e de Energia própria'],[/ to own Strike & Blast Attack/g,' de Ataque Físico e de Energia próprio'],[/ to own Blast Defense/g,' de Defesa de Energia própria'],[/ to own Strike Defense/g,' de Defesa Física própria'],[/ to own Blast Attack/g,' de Ataque de Energia próprio'],[/"Character: ([^"]+)"/g,'$1'],[/"Battle Style: (\w+) Type"/g,'tipo $1'],[/ character is a battle member/g,' estiver no time'],[/Base Strike Attack/g,'Ataque Físico Base'],[/Base Blast Attack/g,'Ataque de Energia Base'],[/Base Strike Defense/g,'Defesa Física Base'],[/Base Blast Defense/g,'Defesa de Energia Base'],[/Base Health/g,'Vida base'],[/Base Ki Recovery/g,'Recuperação de Ki base'],[/Special Move Damage/g,'Dano de Especial'],[/Ultimate Damage/g,'Dano de Ultimate'],[/Health Restoration/g,'Recuperação de vida'],[/Damage Inflicted/gi,'Dano causado'],[/Damage Received/gi,'Dano recebido'],[/ to Strike & Blast Attack/g,' de Ataque Físico e de Energia'],[/ to own Strike Attack/g,' de Ataque Físico próprio'],[/ to Strike Attack/g,' de Ataque Físico'],[/ to Blast Attack/g,' de Ataque de Energia'],[/ to Strike Defense/g,' de Defesa Física'],[/ to Blast Defense/g,' de Defesa de Energia'],[/ if this character is /g,' se ele for '],[/ when /g,' quando '],[/ if a /g,' se um '],[/ if /g,' se '],[/ is a battle member/g,' estiver no time'],[/ are battle members/g,' estiverem no time'],[/ other than this character/g,' (além dele)'],[/"Tag: ([^"]+)"/g,'$1'],[/"Battle Style: Melee Type"/g,'um personagem Melee'],[/"Battle Style: Ranged Type"/g,'um personagem Ranged'],[/"Element: (\w+)"/g,'Elemento $1'],[/"Episode: ([^"]+)"/g,'Episódio $1'],[/ or /g,' ou '],[/ and /g,' e '],[/ ~ /g,' a ']];
 const tr=s=>tgTxt(TR.reduce((a,[r,t])=>a.replace(r,t),String(s)));
@@ -240,13 +271,16 @@ function whereView(e,ouro,c){
   // Despertar: o vale (planta/Memória) acima + fragmentos da cor + Zeni.
   const R=e.awk;const PT={Red:'Vermelho',Yellow:'Amarelo',Purple:'Roxo',Green:'Verde',Blue:'Azul'};
   const itn=n=>n==='Zeni'?'Zeni':n.replace(/^(Rare )?Fragment\b/,(m,r)=>r?'Fragmento Raro':'Fragmento').replace(/\[(\w+)\]/,(m,c)=>'['+(PT[c]||c)+']');
-  if(R)h+=`<div class="sub2">Como despertar (Personagens → Equipamento → Despertar):</div><div class="awr"><span class="awi"><span class="mem"><img src="img/${esc(e.icon)}.webp" alt=""></span><b>×${esc(R.mem||'1')}</b><small>Memória (item verde) deste equipamento</small></span>${R.its.map(it=>`<span class="awi"><img src="img/i_${esc(it.ic)}.webp" alt=""><b>${it.n==='Zeni'?'':'×'}${esc(it.q.replace(/,/g,'.'))}</b><small>${esc(it.np||itn(it.n))}</small></span>`).join('')}</div><div class="get">A Memória sai na troca de planta acima. <a href="#despertar">Como funciona?</a></div>`;
+  if(R)h+=`<div class="sub2">Como despertar (Personagens → Equipamento → Despertar):</div><div class="awr"><span class="awi"><span class="mem"><img src="img/${esc(e.icon)}.webp" alt=""></span><b>×${esc(R.mem||'1')}</b><small>Memória (item verde) deste equipamento</small></span>${R.its.map(it=>`<span class="awi"><img src="img/i_${esc(it.ic)}.webp" alt=""><b>${it.n==='Zeni'?'':'×'}${esc(it.q.replace(/,/g,'.'))}</b><small>${esc(it.np||itn(it.n))}</small></span>`).join('')}</div><div class="get">A Memória sai na troca de planta acima. <a href="#" data-go="tuto">Como funciona?</a></div>`;
   if(ouro){const pode=!c||eligible(c,ouro.who);
    h+=`<div class="get">Existe também uma versão Ouro${ouro.who&&ouro.who.length?`, que só pode ser usada por ${esc(whoTxt(ouro.whopt||ouro.who))}`:''}. Ela é outro equipamento e não entra no despertar.</div>`+(pode?'':`<div class="tip">⚠️ Ele não consegue usar a versão Ouro: use só a Despertada (equipável por ${esc(whoTxt(e.whopt||e.who))}).</div>`);
    const ob=(ouro.get||[]).filter(g=>g.st!=='end'&&vale(g));if(pode&&ob.length)h+=`<details><summary>Onde pegar a versão Ouro</summary>${ob.map(wRow).join('')}</details>`}
  }
  if(fim.length)h+=`<details><summary>Já saiu em ${fim.length} evento${fim.length>1?'s':''} que acabou (pode voltar)</summary>${fim.map(wRow).join('')}</details>`;
- return `<div class="where"><b>Onde pegar</b>${h}</div>`}
+ const f=ok[0],[fi,fn,fa]=f?(WK[f.k]||['•',f.k,'']):['⏳','Indisponível agora',''];
+ const lb=fa&&!fa.startsWith(fn)?`${esc(fn)} <small class="get">· ${esc(fa)}</small>`:esc(fa||fn);
+ const resumo=`${fi} ${lb}${ok.length>1?` <small class="get">+${ok.length-1}</small>`:''}${e.awk?' <small class="get">· receita do despertar</small>':''}`;
+ return `<details class="where"><summary><b>Onde pegar</b><span>${resumo}</span></summary>${h}</details>`}
 
 // Guias (times do dblvault): qual guia usar para as recomendações.
 // Nome do personagem como no jogo em português (a lógica usa c.n, em inglês).
@@ -283,6 +317,9 @@ function optScore(c,all,txt){let s=0;const ranged=c.tags.includes('Ranged Type')
  const m=txt.match(/"(?:Tag|Element|Episode|Battle Style): ([^"]+)"/g)||[];
  m.forEach(q=>{const v=q.replace(/"[^:]+: |"/g,'');const ok=all.some(o=>o&&(o.tags.includes(v)||o.el===v));s+=ok?3:-3});return s}
 
+function shown(name,c){const e=D.eq[name];if(!e)return null;
+ if(S.gear==='gold'&&/awaken/.test(e.fr))return e.base&&eligible(c,e.base.who)?e.base:null;return e}
+const top3=r=>r?[...r.must,...r.pick].slice(0,3):[];
 function eqView(name,c,all,label,cls,note){
  let e=D.eq[name];if(!e)return '';
  let gold=false;const ouro=e.base||null;
@@ -311,14 +348,20 @@ function render(){
  const filled=all.filter(Boolean);
  $('#buffs').innerHTML=filled.length?filled.map(c=>{const {tot,src}=buffsFor(c,all);
   return `<div class="bcard" style="--el:var(--${esc(c.el)})"><div class="bhead"><img src="img/c${c.id}.webp" alt=""><b>${esc(cn(c))}</b></div>${ST.map(([k,l,cl])=>`<div class="bar ${cl}"><span>${l}</span><i><s style="width:${Math.min(100,(tot[k]||0)/3)}%"></s></i><em>+${tot[k]||0}%</em></div>`).join('')}<details class="src"><summary>De onde vem (${src.length})</summary>${src.length?src.map(([s,g])=>`<div>${esc(cn(s))}${s===c?' (ele mesmo)':''}: ${ST.filter(([k])=>g[k]).map(([k,l])=>l+' +'+g[k]+'%').join(', ')}</div>`).join(''):'Ninguém do time dá buff para ele.'}</details></div>`}).join(''):'<div class="empty-msg">Adicione personagens ao time para ver os buffs.</div>';
- $('#eqLead').textContent=S.gear==='gold'?'Mostrando só equipamentos Ouro. Os Despertados aparecem na versão Ouro quando ela existe para o personagem.':'Mostrando Ouro e Despertados. Use 3 equipamentos: os obrigatórios e mais 1 dos que vêm depois. A barrinha laranja nos slots indica a opção para manter quando você sortear.';
- $('#eqs').innerHTML=filled.length?filled.map(c=>{const {r,from}=recOf(c,g);
+ $('#eqLead').textContent=S.gear==='gold'?'Mostrando só equipamentos Ouro. Toque num personagem para ver os detalhes. Os Despertados aparecem na versão Ouro quando ela existe para ele.':'Cada linha mostra os 3 equipamentos indicados para o personagem. Toque num personagem para ver os detalhes, os slots e onde pegar. A barrinha laranja nos slots indica a opção para manter quando você sortear.';
+ if(eqSel>=filled.length)eqSel=0;
+ $('#esum').innerHTML=filled.map((c,i)=>{const {r}=recOf(c,g);const l=top3(r);
+  return `<button class="esr" data-es="${i}" aria-pressed="${i===eqSel}" style="--el:var(--${esc(c.el)})"><img src="img/c${c.id}.webp" alt=""><span class="t"><b>${esc(cn(c))}</b><span class="ic">${l.length?l.map(x=>{const e=shown(x.n,c);return e?`<span class="${/awaken/.test(e.fr)?'aw':''}" title="${esc(e.pt||e.n)}"><img src="img/${esc(e.icon)}.webp" alt="${esc(e.pt||e.n)}" loading="lazy"></span>`:''}).join(''):`<em>${roleOf(c,g)?'Banco (Zenkai): sem equipamento indicado':'Sem indicação nos guias'}</em>`}</span></span></button>`}).join('');
+ $('#eqs').innerHTML=filled.length?[filled[eqSel]].map(c=>{const {r,from}=recOf(c,g);
   const body=r&&(r.must.length||r.pick.length)?`<div class="grp">Obrigatórios</div><div class="eqs">${r.must.map(e=>eqView(e.n,c,all,'Obrigatório','',e.note)).join('')}</div><div class="grp">3º equipamento: escolha 1 (do melhor para o pior)</div><div class="eqs">${r.pick.map((e,i)=>eqView(e.n,c,all,i?'Opção '+(i+1):'Melhor escolha',i?'g':'o',e.note)).join('')}</div>${r.extra.length?`<div class="grp">Outras boas opções, dependendo do time</div><div class="eqs">${r.extra.map(e=>eqView(e.n,c,all,'Alternativa','g',e.note)).join('')}</div>`:''}`
    :`<div class="empty-msg">${roleOf(c,g)?'O guia usa este personagem no banco, pelo Zenkai, então não indica equipamentos para ele.':'Os guias ainda não indicam equipamentos para este personagem.'}</div>`;
   const outro=r&&from!==g?`<div class="tip">Ele não está no guia ${esc(tName(g))}: recomendações do guia ${esc(tName(from))}.</div>`:'';
   return `<div class="ecard" style="--el:var(--${esc(c.el)})"><div class="ehead"><img src="img/c${c.id}.webp" alt=""><div><h3>${esc(cn(c))}</h3><div class="note">${esc(c.code)} · ${esc(c.tags.filter(x=>/Type$/.test(x)).map(tg).join(''))}</div></div></div>${outro}${body}</div>`}).join(''):'';
 }
 
+function showTab(x,scroll){tab=x;['eq','buffs','tuto'].forEach(k=>{$('#pane-'+k).hidden=k!==x;$('#tab-'+k).setAttribute('aria-selected',k===x)});
+ try{localStorage.setItem('dblTab',x)}catch(e){}
+ if(scroll){const n=$('.tabs');if(n.getBoundingClientRect().top<0)n.scrollIntoView()}}
 function save(){lastEdit=Date.now();
  try{localStorage.setItem('dblTeams',JSON.stringify(S))}catch(e){}
  if(!db||!uid)return;const t=team();
@@ -391,7 +434,10 @@ async function installBtn(){try{const d=await claude.use('desktop');const st=awa
  if(st==='available'){b.hidden=false;b.onclick=()=>d.install.request().catch(()=>{})}
  else if(st==='installed'&&d.install.open){b.hidden=false;b.textContent='Abrir no PC';b.onclick=()=>d.install.open()}}catch(e){}}
 
-document.addEventListener('click',e=>{const t=e.target.closest('[data-pk],[data-rm],[data-c],[data-el],[data-tm]');if(!t)return;
+document.addEventListener('click',e=>{const t=e.target.closest('[data-pk],[data-rm],[data-c],[data-el],[data-tm],[data-tab],[data-go],[data-es]');if(!t)return;
+ if(t.dataset.tab){showTab(t.dataset.tab,true);return}
+ if(t.dataset.go){e.preventDefault();showTab(t.dataset.go,true);return}
+ if(t.dataset.es!=null){eqSel=+t.dataset.es;render();const d=$('#eqs');if(d.getBoundingClientRect().top>innerHeight*.6)d.scrollIntoView({block:'start'});return}
  if(t.dataset.tm!=null){tmFilter=t.dataset.tm||null;tmfR();listPick();return}
  if(t.dataset.pk!=null)openPick(+t.dataset.pk);
  else if(t.dataset.rm!=null)edit(x=>{x.m[+t.dataset.rm]=null});
@@ -418,7 +464,7 @@ fetch('data.json').then(r=>r.json()).then(d=>{D=d;
  let saved=null;try{saved=JSON.parse(localStorage.getItem('dblTeams'))}catch(e){}
  if(saved&&saved.teams&&saved.teams.length){S=saved;S.teams.forEach(t=>t.m=t.m.map(x=>x&&byId[x.id]?x:null))}
  else{const t=newTeam('Representante do Universo (exemplo)',DEFAULT,true);S.teams=[t];S.cur=t.id}
- elfR();tmfR();render();
+ elfR();tmfR();let tb=null;try{tb=localStorage.getItem('dblTab')}catch(e){}showTab(['eq','buffs','tuto'].includes(tb)?tb:'eq');render();
  $('#foot').innerHTML=`Biblioteca: ${D.chars.length} personagens dos times ${D.teams.map(x=>esc(tg(x.n))).join(', ')} (de ${D.index.length} no jogo), atualizada em ${esc(D.updated.split('-').reverse().join('/'))}. Recomendações de equipamento dos guias do <a href="https://dblvault.com/teams">dblvault.com</a>; habilidades, imagens e onde pegar do <a href="https://dblegends.net">dblegends.net</a>. Site de fã, não oficial. Confira os números no jogo.`;
  connect();installBtn();avisos();
 }).catch(()=>{$('#team').innerHTML='<div class="empty-msg">Não consegui carregar a biblioteca. Recarregue a página.</div>'});
