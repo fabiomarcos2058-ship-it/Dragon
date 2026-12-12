@@ -1,9 +1,9 @@
 {
- "versao": "1d8198f61a97",
- "gerado": "2026-12-12T04:27:18Z",
+ "versao": "6066dd16550b",
+ "gerado": "2026-12-12T04:29:40Z",
  "data": "2026-12-12",
- "conteudo": "220af14380ac7f05c37dcd9786388da64bbd4d01554524c3c55f42d9ef7c14f8",
- "novidades": "\"Onde pegar\" agora mostra a fase do evento onde o equipamento cai, o chefe e a chance. Equipamentos Únicos (moldura preta) e Platina aparecem com o tipo certo.",
+ "conteudo": "2a629fe7439e096383d5f4118e4dc53c66eda063ee8d8ac4a465c55a6d190b58",
+ "novidades": "Agora aparece a miniatura da moeda ou medalha de cada Loja de troca no \"Onde pegar\".",
  "exe": {
   "versao": 5,
   "sha256": "0f2ac11f6138cae2a42d50aa255f134c05de74f4ff0e42d28ef0c737281aba58"
@@ -13,7 +13,7 @@
   "sha256": "1cea20da246a01e0717873a8396559c5167d2d6829b6edcf41d666e890ecf376"
  },
  "arquivos": {
-  "data.js": "869f2189ac762de8e188aa41a59aba34e7f8aa6dcd716e72d5f22605850e2378",
+  "data.js": "8945442182433528f4289d61c473d1d36eaf2f6d5de078fa3f14115d9393fd32",
   "img/EqIco_1015.webp": "58c6c9bd8d9d2ed7c4cdc745952a68cf32e13c7c83d124acfc61bae8a65db0bb",
   "img/EqIco_1068.webp": "6c8d43916a1fc822dcd6315e69fafa10d12b37cbed7cd1ea64431ff807460700",
   "img/EqIco_1089.webp": "35ce6d8be1ade0ff01886526b4dd3a749b6b1b9b8f396989690a9caac153a4f2",
@@ -558,7 +558,28 @@
   "img/i_Cmn_icnPiece_RED1L.webp": "90e0bcc6782cc195a9a6f79f68196adec2022bc710d28419f6e8cfba78d481bf",
   "img/i_Cmn_icnPiece_YEL1L.webp": "819c4c91064e2aecb1864e401c38418c4220aebd372e6dacf5dbd20a9fbce8d4",
   "img/i_Cmn_icnZennyL.webp": "b5d8d856824a220725ec4e2803ec50e690696e0948af03bf4c13cd54304193f1",
-  "index.html": "ffe588dd470a5ceeacb38196b83f24daa53f67445384485f1958a9904837047e"
+  "img/m_Cmn_icnEMedal_100073L.webp": "d68c036c2ad77358872231c6dcc9e3b88ae51fd3bfa320be83f6fcbcd63171c6",
+  "img/m_Cmn_icnEMedal_100095L.webp": "c3961296a76b8217c2a8b40433c6482098135fc3607c4d40c1be3f1f24fae1e2",
+  "img/m_Cmn_icnEMedal_22L.webp": "d9dad7661f44d73e59107ea0736eb7d9965dfbb35f09a537efe9309f917c8381",
+  "img/m_Cmn_icnEMedal_61216L.webp": "ba19ae8fb5a83f3cb8b2e7d4db57205d372a4f6246a92854c946b5cc01086812",
+  "img/m_Cmn_icnEMedal_61277L.webp": "7c47e71f145eb482d9f33bec96fa28089494d9fb0681aab84c50525b3e6e894b",
+  "img/m_Cmn_icnEMedal_61278L.webp": "36f5f7a14caeff11a33cbb697f400adbfb5f8abfaf0376bfdb40b9439d717619",
+  "img/m_Cmn_icnEMedal_61280L.webp": "51fa1dac93a0a79c2832f7a78874820fef9382aee7a28c0408d7ba407378cf1d",
+  "img/m_Cmn_icnEMedal_612891L.webp": "3b76f49e015930f6c28f4bc84666994cd8cf7bd03617a7dd509cb4cf9e70430e",
+  "img/m_Cmn_icnEMedal_61300L.webp": "357bdfce17ea8f74addb9155e4c5fc11eefabf25ecae0849c190872ffb15b656",
+  "img/m_Cmn_icnEMedal_61301L.webp": "4bd62023fd18cf62ad75ce95f440e6ccd14babcd0db352b19877133b77b51749",
+  "img/m_Cmn_icnEMedal_61304L.webp": "c82f4c33368b62671f8ed31ec95b604c0fa2f7179a3e0c51e3d5958f79c45f49",
+  "img/m_Cmn_icnEMedal_61309L.webp": "9bf9a54a964525748ca6ee65d5336db123ba488de8b795b0ead11ae54abf54f6",
+  "img/m_Cmn_icnEMedal_61313L.webp": "c785cd24f8175f1684ac183bbdf3d1e4c1d56d1dd2110839e4e01afd9284b500",
+  "img/m_Cmn_icnEMedal_61315L.webp": "75ad4f13cb01f884286a8eb717beea4cb348dc6f7d7233f2c2044ca0ea33cb5e",
+  "img/m_Cmn_icnEMedal_61317L.webp": "228081bb0cd12db73f327db9b1bd5a0a0aa40230d178330ac4ded98f8023fb37",
+  "img/m_Cmn_icnEMedal_61321L.webp": "f699dd61e132b76c6851830edea28c0860ca3939da8eafd7a9ff0bdb05720340",
+  "img/m_Cmn_icnEMedal_61324L.webp": "b011b3c0b03b9ad10fb12a3bb40c215f6a4dc36347a176b4b43004995db520f6",
+  "img/m_Cmn_icnEMedal_8006L.webp": "0f435eb73ca3e8adf36699c3c8b18c9ba8443adb557807829bce7d951d27be3d",
+  "img/m_Cmn_icnEMedal_Flagment_1L.webp": "e8f82a3317ab3c0eff353be369753bdc7636f768588549cb5014ba985817368a",
+  "img/m_Cmn_icnMedal_KizunaL.webp": "ec8f894378242022ed136aa7ba7055bce1ca96ccb493847633b74c3012b62350",
+  "img/m_Cmn_icnMedal_RushL.webp": "08ee92fcf4bef0ae834125d3342440f5c372684b8c28c12f5dc0e16858f1aa77",
+  "index.html": "abc2e598f38f9de1b0049b14c321be6d0ee7c4f9f971936ed37e563e1b6f3f60"
  },
  "personagens": {
   "DBL102-02L": "Majin Vegeta",

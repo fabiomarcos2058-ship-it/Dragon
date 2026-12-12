@@ -190,6 +190,8 @@ def obter(p, txt):
         g = dict(st=st[2:], k=html.unescape(kind), n=txt(nm.group(1)) if nm else '', ln=txt(ln[0]) if ln else '', t=txt(tm[-1]) if tm else '')
         ev = re.search(r'class="obt-nm" href="/event/(\d+)"', b)
         if ev: g['ev'] = int(ev.group(1))
+        sh = re.search(r'class="obt-nm" href="/shops/(\d+)"', b)
+        if sh: g['sh'] = int(sh.group(1))
         # fases onde cai e a chance de cair em cada uma
         stg = re.findall(r'<li><span>(.*?)</span><span><b>(.*?)</b>', b, re.S)
         if stg: g['stg'] = [[txt(a), txt(c)] for a, c in stg]
@@ -295,6 +297,19 @@ for d in eqs.values():
     if 'base' in d: com_fases(d['base'])
 print('fases de eventos', len(FASES), sum(len(v) for v in FASES.values()))
 
+# ---------- moeda de cada loja de troca (miniatura no "Onde pegar") ----------
+MOEDAS = {}
+def moeda(sh):
+    if sh not in MOEDAS:
+        p = get('https://dblegends.net/shops/%d' % sh) or ''
+        m = re.search(r'<img src="/assets/(medals|cmn_items)/(\w+)\.webp"[^>]*title="[^"]*"', p)
+        MOEDAS[sh] = m.groups() if m else None
+    return MOEDAS[sh]
+for d in list(eqs.values()) + [d['base'] for d in eqs.values() if 'base' in d]:
+    for g in d.get('get', []):
+        if g.get('sh') and moeda(g['sh']): g['mi'] = moeda(g['sh'])[1]
+print('moedas de lojas', len(MOEDAS), sum(1 for v in MOEDAS.values() if v))
+
 # ---------- images ----------
 jobs = []
 for c in want:
@@ -304,6 +319,8 @@ for d in list(eqs.values()) + [d['base'] for d in eqs.values() if 'base' in d]:
 for d in eqs.values():
     for it in d.get('awk', {}).get('its', []):
         jobs.append(('https://dblegends.net/assets/cmn_items/%s.webp' % it['ic'], os.path.join(IMG, 'i_%s.webp' % it['ic'])))
+for pasta, nome in [v for v in MOEDAS.values() if v]:
+    jobs.append(('https://dblegends.net/assets/%s/%s.webp' % (pasta, nome), os.path.join(IMG, 'm_%s.webp' % nome)))
 def dl(j):
     if os.path.exists(j[1]): return
     b = get(j[0], True)

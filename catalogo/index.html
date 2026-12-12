@@ -223,6 +223,8 @@ footer{color:#aeb4c2}
 .fs{margin:4px 0 2px;padding:6px 8px;background:#fff;border:1px solid var(--line);border-left:4px solid var(--gold2);border-radius:4px;font-size:13px;display:grid;gap:3px}
 .fs .fn{display:inline-block;background:#1f2229;color:#fff;font-weight:800;font-size:11.5px;padding:0 6px;border-radius:3px}
 .fs .fp{float:right;color:#1f7a3a}
+.mo{display:flex;align-items:center;gap:6px;margin-top:3px;font-weight:600}
+.mo img{width:34px;height:34px;object-fit:contain;flex:none;background:#fff;border:1px solid var(--line);border-radius:6px;padding:2px}
 @media(max-width:600px){.tabs{flex-wrap:nowrap;overflow-x:auto;scrollbar-width:none}.tabs button{flex:none;padding:0 16px;font-size:14px}}
 .slot .pos{padding-right:30px;white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
 .elf button{border:2px solid rgba(0,0,0,.35)}.elf button[aria-pressed=true]{border-color:#1f2229;box-shadow:0 0 0 2px #fff}
@@ -402,7 +404,9 @@ const lnTr=s=>String(s||'').replace(/for the blueprint/,'pela planta').replace(/
 function wRow(g){const [ic,nm,ab]=WK[g.k]||['•',g.k,''];
  let n=g.np||g.n;if(g.k==='Awakening'){const m=/Blueprint first given out in (.+)$/.exec(n);n=m?'A planta saiu primeiro em: '+m[1]:''}
  const live=g.st==='live';
- const linha=[n&&esc(n),(g.lp||g.ln)&&esc(lnTr(g.lp||g.ln))].filter(Boolean).join(' · ');
+ // Miniatura da moeda/medalha da loja de troca, ao lado do preço.
+ const moeda=g.mi&&(g.lp||g.ln)?`<span class="mo"><img src="img/m_${esc(g.mi)}.webp" alt="" loading="lazy">${esc(lnTr(g.lp||g.ln))}</span>`:'';
+ const linha=[n&&esc(n),!moeda&&(g.lp||g.ln)&&esc(lnTr(g.lp||g.ln))].filter(Boolean).join(' · ')+moeda;
  return `<div class="wr"><span class="wi">${ic}</span><div><span class="wt">${esc(nm)}</span>${ab?`<span class="ab">${esc(ab)}</span>`:''}${live?'<span class="ab now">rolando agora</span>':''}${linha?'<br>'+linha:''}${fases(g)}${g.t&&g.k!=='Awakening'?`<br><small>${esc(dt(g.t))}</small>`:''}</div></div>`}
 // Em qual fase do evento ele cai: número, nome, chefe e chance por vitória (a melhor primeiro).
 function fases(g){const f=g.fs;if(!f||!f.length)return '';

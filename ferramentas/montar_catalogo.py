@@ -39,6 +39,9 @@ for e in dados['eq'].values():
     usadas.add(e['icon'] + '.webp')
     if e.get('base'): usadas.add(e['base']['icon'] + '.webp')
     for it in e.get('awk', {}).get('its', []): usadas.add('i_%s.webp' % it['ic'])
+    for x in [e] + ([e['base']] if e.get('base') else []):
+        for g in x.get('get', []):
+            if g.get('mi'): usadas.add('m_%s.webp' % g['mi'])  # moeda da loja de troca
 pasta_img = os.path.join(CAT, 'img')
 for f in os.listdir(pasta_img):
     if f not in usadas: os.remove(os.path.join(pasta_img, f))
