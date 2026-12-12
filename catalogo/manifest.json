@@ -1,9 +1,9 @@
 {
- "versao": "eb1f829dd8e4",
- "gerado": "2026-12-12T03:31:26Z",
+ "versao": "1d8198f61a97",
+ "gerado": "2026-12-12T04:27:18Z",
  "data": "2026-12-12",
- "conteudo": "e56d284f59357ae9b15a522dd60f5276e1efd41ed9d553a92bd1bf61dded2e6f",
- "novidades": "Novos times: Família Son e Clã Vegeta, com guia de papéis e equipamentos de cada personagem.",
+ "conteudo": "220af14380ac7f05c37dcd9786388da64bbd4d01554524c3c55f42d9ef7c14f8",
+ "novidades": "\"Onde pegar\" agora mostra a fase do evento onde o equipamento cai, o chefe e a chance. Equipamentos Únicos (moldura preta) e Platina aparecem com o tipo certo.",
  "exe": {
   "versao": 5,
   "sha256": "0f2ac11f6138cae2a42d50aa255f134c05de74f4ff0e42d28ef0c737281aba58"
@@ -13,7 +13,7 @@
   "sha256": "1cea20da246a01e0717873a8396559c5167d2d6829b6edcf41d666e890ecf376"
  },
  "arquivos": {
-  "data.js": "0940663fe3db15b4b48ecfaedb97e4b89c7b7a066ed7c28a56f2d9cd0fa28467",
+  "data.js": "869f2189ac762de8e188aa41a59aba34e7f8aa6dcd716e72d5f22605850e2378",
   "img/EqIco_1015.webp": "58c6c9bd8d9d2ed7c4cdc745952a68cf32e13c7c83d124acfc61bae8a65db0bb",
   "img/EqIco_1068.webp": "6c8d43916a1fc822dcd6315e69fafa10d12b37cbed7cd1ea64431ff807460700",
   "img/EqIco_1089.webp": "35ce6d8be1ade0ff01886526b4dd3a749b6b1b9b8f396989690a9caac153a4f2",
@@ -558,7 +558,7 @@
   "img/i_Cmn_icnPiece_RED1L.webp": "90e0bcc6782cc195a9a6f79f68196adec2022bc710d28419f6e8cfba78d481bf",
   "img/i_Cmn_icnPiece_YEL1L.webp": "819c4c91064e2aecb1864e401c38418c4220aebd372e6dacf5dbd20a9fbce8d4",
   "img/i_Cmn_icnZennyL.webp": "b5d8d856824a220725ec4e2803ec50e690696e0948af03bf4c13cd54304193f1",
-  "index.html": "afb9cba8b98ac56d7d427377702411a1594952c90ba3c44d5ae1e24dc0d07968"
+  "index.html": "ffe588dd470a5ceeacb38196b83f24daa53f67445384485f1958a9904837047e"
  },
  "personagens": {
   "DBL102-02L": "Majin Vegeta",

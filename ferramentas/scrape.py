@@ -187,7 +187,13 @@ def obter(p, txt):
         nm = re.search(r'class="obt-nm"[^>]*>(.*?)</a>', b, re.S)
         ln = re.findall(r'<p class="obt-ln"[^>]*>(.*?)</p>', b, re.S)
         tm = re.findall(r'<time[^>]*>(.*?)</time>', b, re.S)
-        get_.append(dict(st=st[2:], k=html.unescape(kind), n=txt(nm.group(1)) if nm else '', ln=txt(ln[0]) if ln else '', t=txt(tm[-1]) if tm else ''))
+        g = dict(st=st[2:], k=html.unescape(kind), n=txt(nm.group(1)) if nm else '', ln=txt(ln[0]) if ln else '', t=txt(tm[-1]) if tm else '')
+        ev = re.search(r'class="obt-nm" href="/event/(\d+)"', b)
+        if ev: g['ev'] = int(ev.group(1))
+        # fases onde cai e a chance de cair em cada uma
+        stg = re.findall(r'<li><span>(.*?)</span><span><b>(.*?)</b>', b, re.S)
+        if stg: g['stg'] = [[txt(a), txt(c)] for a, c in stg]
+        get_.append(g)
     return get_
 
 def receita(p, txt):
@@ -235,6 +241,7 @@ def eq_detail(e):
             for g, gp in zip(d['get'], gpt):
                 if gp['n']: g['np'] = gp['n']
                 if gp['ln']: g['lp'] = gp['ln']
+                if gp.get('stg') and len(gp['stg']) == len(g.get('stg', [])): g['sp'] = gp['stg']
         rpt = receita(ppt, txt)
         if 'awk' in d and 'awk' in rpt and len(rpt['awk']['its']) == len(d['awk']['its']):
             for it, ip in zip(d['awk']['its'], rpt['awk']['its']): it['np'] = ip['n']
@@ -258,6 +265,35 @@ with ThreadPoolExecutor(4) as ex:
     bres = list(ex.map(eq_detail, base_ids.values()))
 for n, d in zip(base_ids, bres):
     eqs[n]['base'] = d
+
+# ---------- fases dos eventos: número da fase e chefe, para achar no jogo ----------
+FASES = {}
+def fases(ev):
+    """{nome da fase em PT: [número, chefe]} da página do evento."""
+    if ev not in FASES:
+        p = get('https://pt-br.dblegends.net/event/%d' % ev) or ''
+        m = {}
+        for st in re.finditer(r'<details class="stg"><summary><span class="stg-n">(\d+)</span><span class="stg-nm">(.*?)</span>(.*?)</details>', p, re.S):
+            nomes = re.findall(r'class="card-header name"[^>]*>(.*?)</div>', st.group(3), re.S)
+            nm = html.unescape(re.sub(r'<[^>]+>', '', st.group(2))).strip()
+            info = [int(st.group(1)), html.unescape(nomes[-1]).strip() if nomes else '', nm]
+            m.setdefault(nm, info)
+            m.setdefault('#' + st.group(1), info)  # quando o equipamento só diz "Stage 3"
+        FASES[ev] = m
+    return FASES[ev]
+def com_fases(d):
+    for g in d.get('get', []):
+        if g.get('ev') and g.get('sp'):
+            f = fases(g['ev'])
+            g['fs'] = []
+            for nm, pc in g['sp']:
+                num = re.fullmatch(r'Stage (\d+)', nm)
+                i = f.get(nm) or (f.get('#' + num.group(1)) if num else None)
+                g['fs'].append(dict(n=i[0], nm=i[2], boss=i[1], p=pc) if i else dict(n=None, nm=nm, boss='', p=pc))
+for d in eqs.values():
+    com_fases(d)
+    if 'base' in d: com_fases(d['base'])
+print('fases de eventos', len(FASES), sum(len(v) for v in FASES.values()))
 
 # ---------- images ----------
 jobs = []
