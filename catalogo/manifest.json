@@ -8,6 +8,10 @@
   "versao": 5,
   "sha256": "0f2ac11f6138cae2a42d50aa255f134c05de74f4ff0e42d28ef0c737281aba58"
  },
+ "apk": {
+  "versao": 1,
+  "sha256": "1cea20da246a01e0717873a8396559c5167d2d6829b6edcf41d666e890ecf376"
+ },
  "arquivos": {
   "data.js": "0940663fe3db15b4b48ecfaedb97e4b89c7b7a066ed7c28a56f2d9cd0fa28467",
   "img/EqIco_1015.webp": "58c6c9bd8d9d2ed7c4cdc745952a68cf32e13c7c83d124acfc61bae8a65db0bb",

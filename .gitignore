@@ -2,3 +2,5 @@ pc/build/
 ferramentas/cache/
 __pycache__/
 catalogo/aviso.js
+android/build/
+android/assinatura/

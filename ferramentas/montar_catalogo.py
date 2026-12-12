@@ -72,6 +72,11 @@ cs = open(os.path.join(RAIZ, 'pc', 'MontadorDBL.cs'), encoding='utf8').read()
 exe_path = os.path.join(RAIZ, 'pc', 'MontadorDBL.exe')
 if os.path.exists(exe_path):
     exe = {'versao': int(re.search(r'const string Versao = "(\d+)"', cs).group(1)), 'sha256': sha(exe_path)}
+apk = None  # app de celular: android/compilar.py diz a versão
+apk_path = os.path.join(RAIZ, 'android', 'MontadorDBL.apk')
+if os.path.exists(apk_path):
+    with open(os.path.join(RAIZ, 'android', 'compilar.py'), encoding='utf8') as f:
+        apk = {'versao': int(re.search(r'^VERSAO = (\d+)', f.read(), re.M).group(1)), 'sha256': sha(apk_path)}
 
 personagens = {c['code']: c['n'] for c in dados['chars']}
 equips = sorted(dados['eq'])
@@ -94,6 +99,6 @@ else:
     novidades, gerado = velho.get('novidades', ''), velho.get('gerado')
 
 man = dict(versao=versao, gerado=gerado, data=dados['updated'], conteudo=conteudo, novidades=novidades,
-           exe=exe, arquivos=arquivos, personagens=personagens, equips=equips)
+           exe=exe, apk=apk, arquivos=arquivos, personagens=personagens, equips=equips)
 escrever(MAN, json.dumps(man, ensure_ascii=False, indent=1))
 print('versao', versao, '(igual)' if versao == velho.get('versao') else '(nova)', '|', novidades, '|', len(arquivos), 'arquivos')
