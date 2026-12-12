@@ -1,9 +1,9 @@
 {
- "versao": "c411836490e5",
- "gerado": "2026-12-12T02:49:54Z",
+ "versao": "1d0014e8f74a",
+ "gerado": "2026-12-12T02:53:15Z",
  "data": "2026-12-11",
  "conteudo": "4aa805982e128614ecce207901a4190496e55eeb7ca5772aceef2a2cac47f2d5",
- "novidades": "Corrigido: o despertar GASTA a versão Ouro do equipamento (Rank A ou mais) e mais 4 equipamentos Ouro de material. O tutorial e os cards foram atualizados.",
+ "novidades": "Nova aba \"Como subir equipamento\": dicas de farm, Bonanza, sorteio de slot, ranks (S, Z, Z+, Godly) e calculadora para ver se um slot vale a pena.",
  "exe": {
   "versao": 5,
   "sha256": "0f2ac11f6138cae2a42d50aa255f134c05de74f4ff0e42d28ef0c737281aba58"
@@ -442,7 +442,7 @@
   "img/i_Cmn_icnPiece_RED1L.webp": "90e0bcc6782cc195a9a6f79f68196adec2022bc710d28419f6e8cfba78d481bf",
   "img/i_Cmn_icnPiece_YEL1L.webp": "819c4c91064e2aecb1864e401c38418c4220aebd372e6dacf5dbd20a9fbce8d4",
   "img/i_Cmn_icnZennyL.webp": "b5d8d856824a220725ec4e2803ec50e690696e0948af03bf4c13cd54304193f1",
-  "index.html": "c88484294feadee97fd49ab06cdf23f62e2953709caab8d80c385c98f6453ed0"
+  "index.html": "b19fefb75fbcea47a4ab3bdbc0b9945b4656b6eaa35bd520916f9f076d0862c6"
  },
  "personagens": {
   "DBL101-01L": "Super Saiyan 4 Goku & Vegeta",

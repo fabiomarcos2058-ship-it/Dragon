@@ -154,6 +154,16 @@ details.where>summary::before{content:'▸';color:var(--soft)}
 details.where[open]>summary::before{content:'▾'}
 details.where>summary b{font-size:12px;text-transform:uppercase;letter-spacing:.04em;color:var(--soft)}
 details.where>summary span{font-weight:600}
+.ucards{display:grid;grid-template-columns:repeat(auto-fill,minmax(min(100%,340px),1fr));gap:12px}
+.uc{background:var(--card);border:1px solid var(--line);border-radius:14px;padding:14px 16px}
+.uc h3,.calc h3{font-size:18px;margin-bottom:6px}
+.uc p,.uc ul{margin:6px 0;font-size:14.5px;line-height:1.5}.uc ul{padding-left:20px}
+.calc{margin-top:16px;background:var(--card);border:2px solid var(--cob2);border-radius:14px;padding:14px 16px;max-width:640px}
+.crow{display:flex;gap:12px;flex-wrap:wrap;margin-top:10px}
+.crow label{display:grid;gap:4px;font-size:13.5px;font-weight:600;flex:1 1 180px}
+.crow input{min-height:44px;border-radius:10px;border:1px solid var(--line);background:var(--bg);padding:0 12px;font-size:16px}
+.cres{margin-top:12px;font-size:15px;line-height:1.5}
+.cres .pc2{font-size:26px;font-weight:800;font-family:"Exo 2",Inter,sans-serif;font-style:italic}
 @media(prefers-reduced-motion:reduce){*{transition:none!important}}
 </style>
 </head>
@@ -188,6 +198,7 @@ details.where>summary span{font-weight:600}
   <button role="tab" data-tab="eq" id="tab-eq">🛡️ Equipamentos</button>
   <button role="tab" data-tab="buffs" id="tab-buffs">📊 Buffs do time</button>
   <button role="tab" data-tab="tuto" id="tab-tuto">✨ Como despertar</button>
+  <button role="tab" data-tab="up" id="tab-up">📈 Como subir equipamento</button>
  </nav>
 
  <section class="pane" id="pane-buffs" role="tabpanel" aria-labelledby="tab-buffs">
@@ -215,6 +226,69 @@ details.where>summary span{font-weight:600}
   </ol>
   <p class="lead">Dica: no jogo, a aba <b>"Onde obter"</b> nos detalhes do equipamento também mostra de onde ele vem.</p>
   <p class="lead">A versão Ouro e a Despertada podem ter <b>requisitos diferentes</b>. Exemplo: a Ouro de "Poder máximo!" é só para Futuro + Tipo Físico, e a Despertada é para Super Saiyajin Blue. Mesmo que o seu personagem não possa usar a Ouro, você precisa dela como material. Confira sempre a linha "Equipável" no card.</p>
+ </section>
+
+ <section class="pane tuto up" id="pane-up" role="tabpanel" aria-labelledby="tab-up">
+  <h2>Como subir equipamento</h2>
+  <p class="lead">Dicas para gastar menos Zeni e Almas de Impulso e ainda ter equipamentos bons.</p>
+
+  <div class="ucards">
+   <div class="uc"><h3>1. Status Base x status puro</h3>
+    <p>Efeitos com <b>"Base"</b> no nome (ex.: Ataque Físico Base) aumentam o status base do personagem. Efeitos <b>sem "Base"</b> (ex.: só "Ataque Físico") são o <b>status puro</b>: eles multiplicam em cima da base.</p>
+    <p>Misture os dois. Um bom ponto de partida é <b>2 equipamentos com status Base + 1 com status puro</b>.</p></div>
+
+   <div class="uc"><h3>2. Leia as condições dos slots</h3>
+    <p>Alguns slots só funcionam se o personagem tiver uma tag (ex.: "se ele for Universo 6"). Se ele não tiver, aquele slot não dá nada, mesmo no nível máximo.</p>
+    <p>Slots do tipo "por membro do time com a tag X" <b>contam o próprio personagem</b>. Num time cheio da tag, ele ganha o bônus várias vezes.</p>
+    <p>O equipamento também tem <b>requisito para equipar</b> (linha "Equipável" nos cards deste app). Se o personagem não atende, o equipamento nem aparece na lista dele no jogo.</p></div>
+
+   <div class="uc"><h3>3. Onde farmar</h3>
+    <ul>
+     <li><b>Loja de troca</b>, com Medalha de Equipamento (tem abas de PvP, eventos e recomendados).</li>
+     <li><b>Eventos → aba Fortalecer</b>: batalhas e coleções de equipamentos, por tag e por personagem.</li>
+     <li>Use os <b>tickets de pular fase</b> (Skip Ticket). A fase precisa ser vencida uma vez antes. Com poucos recursos, use uns 40 a 50 por vez.</li>
+     <li>Equipamentos únicos saem no Co-op e nas missões de equipamento. Os de <b>Platina</b> (4 slots, sempre Godly) saem em missões especiais e pedem personagens Ultra; o último slot só funciona com o Ultra em 7★.</li>
+    </ul></div>
+
+   <div class="uc"><h3>4. Espere a Bonanza</h3>
+    <p>Durante uma <b>Bonanza de equipamento</b> (Mega, Ultra ou Ultimate), os status que saem ganham bônus. O aviso aparece no topo da tela de Eventos e de Equipamento, e o slot com bônus vem com uma tarja laranja.</p>
+    <p>É a melhor hora para farmar, subir, sortear slots de novo e <b>despertar</b>.</p></div>
+
+   <div class="uc"><h3>5. Só suba os bons</h3>
+    <p>Olhe o <b>Slot 1</b> do equipamento que caiu. Ele <b>não pode ser sorteado de novo</b> (só com item pago), então ele decide se vale a pena.</p>
+    <ul>
+     <li>Bolinha <b>amarela</b>: muito bom. Bolinha <b>vermelha</b>: excelente ou no máximo.</li>
+     <li>Regra simples: suba só se o Slot 1 tiver <b>80% do máximo ou mais</b> (use a calculadora abaixo).</li>
+     <li><b>Tranque</b> (cadeado) os bons para não vender sem querer, e venda o resto.</li>
+    </ul></div>
+
+   <div class="uc"><h3>6. Sortear slot de novo</h3>
+    <p>Os Slots 2 e 3 podem ser <b>sorteados de novo</b> com Almas de Impulso e borrachas (as borrachas saem em quase todos os eventos).</p>
+    <ul>
+     <li>Dá para mandar o jogo <b>parar sozinho</b> quando sair uma bolinha laranja ou vermelha.</li>
+     <li>O sorteio <b>em lote</b> economiza tempo, mas gasta recursos muito rápido. Para iniciante, sorteie um por vez e pare quando gostar.</li>
+     <li>O <b>upgrade garantido</b> sempre melhora o slot, mas é caro. Pague com <b>borrachas</b>, não com cristais, e só no fim.</li>
+    </ul></div>
+
+   <div class="uc"><h3>7. Ranks: S, Z, Z+ e Godly</h3>
+    <p>O rank depende de quanto cada slot chegou perto do máximo.</p>
+    <ul>
+     <li>Com uns <b>80% do máximo</b> em todos os slots, o equipamento já fica <b>S</b>: bom para usar.</li>
+     <li>Slots um pouco acima do dourado levam a <b>Z</b> e <b>Z+</b>.</li>
+     <li><b>Godly</b> pede <b>93% do máximo</b> em cada slot e gasta muito Zeni e Almas.</li>
+    </ul>
+    <p>No PvP, a diferença entre um equipamento de 80% e um Godly é pequena. Só corra atrás do Godly no seu time principal.</p></div>
+  </div>
+
+  <div class="calc" id="calc">
+   <h3>Calculadora: esse slot vale a pena?</h3>
+   <p class="note">Use o máximo do slot (o card do equipamento mostra o intervalo, ex.: "5,00% a <b>15,00%</b>") e o valor que saiu no jogo.</p>
+   <div class="crow">
+    <label>Máximo do slot (%)<input id="cMax" type="number" inputmode="decimal" min="0" step="0.01" value="10"></label>
+    <label>Valor que saiu (%)<input id="cVal" type="number" inputmode="decimal" min="0" step="0.01" value="9.5"></label>
+   </div>
+   <div class="cres" id="cRes" role="status"></div>
+  </div>
  </section>
 </main>
 
@@ -361,7 +435,7 @@ function render(){
   return `<div class="ecard" style="--el:var(--${esc(c.el)})"><div class="ehead"><img src="img/c${c.id}.webp" alt=""><div><h3>${esc(cn(c))}</h3><div class="note">${esc(c.code)} · ${esc(c.tags.filter(x=>/Type$/.test(x)).map(tg).join(''))}</div></div></div>${outro}${body}</div>`}).join(''):'';
 }
 
-function showTab(x,scroll){tab=x;['eq','buffs','tuto'].forEach(k=>{$('#pane-'+k).hidden=k!==x;$('#tab-'+k).setAttribute('aria-selected',k===x)});
+function showTab(x,scroll){tab=x;['eq','buffs','tuto','up'].forEach(k=>{$('#pane-'+k).hidden=k!==x;$('#tab-'+k).setAttribute('aria-selected',k===x)});
  try{localStorage.setItem('dblTab',x)}catch(e){}
  if(scroll){const n=$('.tabs');if(n.getBoundingClientRect().top<0)n.scrollIntoView()}}
 function save(){lastEdit=Date.now();
@@ -451,6 +525,13 @@ document.addEventListener('change',e=>{const t=e.target;
  if(t.id==='guideSel'){edit(x=>{x.g=t.value});return}
  if(t.id==='teamSel'){S.cur=t.value;render();try{localStorage.setItem('dblTeams',JSON.stringify(S))}catch(e){}}});
 $('#q').addEventListener('input',listPick);
+// Calculadora do slot: quantos % do máximo saiu e o que isso significa.
+function calc(){const n=x=>parseFloat(String(x).replace(',','.'));const mx=n($('#cMax').value),v=n($('#cVal').value);const r=$('#cRes');
+ if(!(mx>0)||!(v>=0)){r.textContent='Preencha o máximo do slot e o valor que saiu.';return}
+ const p=v/mx*100,f=x=>x.toLocaleString('pt-BR',{maximumFractionDigits:2});
+ const msg=p>=100?'No máximo! 🔥':p>=93?'Dá Godly neste slot (93% ou mais). 💎':p>=80?'Bom! Vale subir (80% ou mais). ✔':'Abaixo de 80%: no Slot 1, melhor vender ou guardar como material. Nos Slots 2 e 3, dá para sortear de novo.';
+ r.innerHTML=`<span class="pc2">${f(p)}%</span> do máximo · ${msg}<br><span class="note">Precisa de ${f(mx*.8)}% para 80% e ${f(mx*.93)}% para Godly (93%).</span>`}
+$('#cMax').addEventListener('input',calc);$('#cVal').addEventListener('input',calc);
 $('#closeP').onclick=()=>$('#pick').close();
 $('#gGold').onclick=()=>{S.gear='gold';render();try{localStorage.setItem('dblTeams',JSON.stringify(S))}catch(e){}};
 $('#gAwk').onclick=()=>{S.gear='awk';render();try{localStorage.setItem('dblTeams',JSON.stringify(S))}catch(e){}};
@@ -466,7 +547,7 @@ fetch('data.json').then(r=>r.json()).then(d=>{D=d;
  let saved=null;try{saved=JSON.parse(localStorage.getItem('dblTeams'))}catch(e){}
  if(saved&&saved.teams&&saved.teams.length){S=saved;S.teams.forEach(t=>t.m=t.m.map(x=>x&&byId[x.id]?x:null))}
  else{const t=newTeam('Representante do Universo (exemplo)',DEFAULT,true);S.teams=[t];S.cur=t.id}
- elfR();tmfR();let tb=null;try{tb=localStorage.getItem('dblTab')}catch(e){}showTab(['eq','buffs','tuto'].includes(tb)?tb:'eq');render();
+ elfR();tmfR();let tb=null;try{tb=localStorage.getItem('dblTab')}catch(e){}showTab(['eq','buffs','tuto','up'].includes(tb)?tb:'eq');calc();render();
  $('#foot').innerHTML=`Biblioteca: ${D.chars.length} personagens dos times ${D.teams.map(x=>esc(tg(x.n))).join(', ')} (de ${D.index.length} no jogo), atualizada em ${esc(D.updated.split('-').reverse().join('/'))}. Recomendações de equipamento dos guias do <a href="https://dblvault.com/teams">dblvault.com</a>; habilidades, imagens e onde pegar do <a href="https://dblegends.net">dblegends.net</a>. Site de fã, não oficial. Confira os números no jogo.`;
  connect();installBtn();avisos();
 }).catch(()=>{$('#team').innerHTML='<div class="empty-msg">Não consegui carregar a biblioteca. Recarregue a página.</div>'});
