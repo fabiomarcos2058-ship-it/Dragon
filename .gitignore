@@ -4,3 +4,4 @@ __pycache__/
 catalogo/aviso.js
 android/build/
 android/assinatura/
+*.idsig
