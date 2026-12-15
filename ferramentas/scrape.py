@@ -144,10 +144,31 @@ def detail(c):
     ppt = get('https://pt-br.dblegends.net/character/%d' % c['id'])
     trpt = (jscript(ppt, 'tr') or {}) if ppt else {}
     c['_tpt'] = {v[0]: trpt[k][0] for k, v in tr.items() if v[0] and k in trpt and trpt[k][0]}
+    # equipamentos que ele pode usar (o site confere as condições de cada um)
+    m = re.search(r'<script id="eq"[^>]*>(.*?)</script>', p, re.S)
+    try: c['_usa'] = {e[0] for e in json.loads(m.group(1))} if m else set()
+    except ValueError: c['_usa'] = set()
     return c
 
 with ThreadPoolExecutor(4) as ex:
     want = list(ex.map(detail, want))
+
+# ---------- guias de outros times do dblvault: só para quem não está nos guias acima ----------
+GUIAS_EXTRA = ('fusion-warrior,saiyan,sagas-from-the-movies,future,lineage-of-evil,majin-buu-saga-z,powerful-opponent,'
+               'regeneration,frieza-force,android,saiyan-saga-z,daima,dragon-ball,game-originals,super-warrior').split(',')
+slug_tag = {re.sub(r'[^a-z0-9]+', '-', v.lower()).strip('-'): v for v in tagmap.values()}
+semguia = {c['code'] for c in want} - set(vt)
+xg, jobs_x = {}, []
+for slug in GUIAS_EXTRA:
+    if slug in dict(TEAMS): continue
+    for sec, vid, code in vault_team(slug):
+        if code in semguia and code not in xg:
+            xg[code] = {'t': slug_tag.get(slug, slug), 'role': 'Escolhas' if sec.upper().startswith('NOTES') else sec}
+            jobs_x.append((slug, code, vid))
+with ThreadPoolExecutor(1) as ex:
+    for (slug, code, _), rec in zip(jobs_x, ex.map(lambda j: vault_char(j[0], j[2]), jobs_x)):
+        xg[code]['rec'] = rec
+print('guias extra', len(xg))
 
 # ---------- equipment ----------
 eqh = get('https://dblegends.net/equipment')
@@ -178,6 +199,9 @@ for por_time in vt.values():
     for v in por_time.values():
         for k in ('must', 'pick', 'extra'):
             for e in v['rec'][k]: names.add(e['n'])
+for v in xg.values():
+    for k in ('must', 'pick', 'extra'):
+        for e in v['rec'][k]: names.add(e['n'])
 
 def obter(p, txt):
     """Onde obter: fontes do equipamento (troca, evento, PvP...)."""
@@ -271,6 +295,33 @@ with ThreadPoolExecutor(4) as ex:
     bres = list(ex.map(eq_detail, base_ids.values()))
 for n, d in zip(base_ids, bres):
     eqs[n]['base'] = d
+
+# ---------- sugestão do app para quem nenhum guia usa ----------
+# Entre os equipamentos que ele pode usar, os que os guias mais indicam para os personagens mais parecidos com ele.
+GEN = {'Male', 'Female', 'Other', 'SPARKING', 'EXTREME', 'ULTRA', 'HERO', 'LEGENDS LIMITED', 'RED', 'YEL', 'PUR', 'GRN', 'BLU', 'LGT', 'DRK'}
+def estilo(c): return next((t for t in c.get('tagn', []) if t.endswith('Type')), '')
+guiados = []
+for c in want:
+    for r in [v['rec'] for v in vt.get(c['code'], {}).values() if 'rec' in v] + ([xg[c['code']]['rec']] if c['code'] in xg else []):
+        if r['must'] or r['pick']: guiados.append((c, r))
+eid = {n: f['id'] for n, f in found.items() if f}
+for c in want:
+    if c['code'] in vt or c['code'] in xg or not c.get('_usa'): continue
+    meus = set(c.get('tagn', [])) - GEN
+    def sim(g): return len(meus & (set(g.get('tagn', [])) - GEN)) + (3 if estilo(g) == estilo(c) else 0)
+    perto = sorted(guiados, key=lambda x: -sim(x[0]))[:12]
+    pts, quem = {}, {}
+    for g, r in perto:
+        lst = [(e, 3) for e in r['must']] + [(e, 2.5 - i * .4) for i, e in enumerate(r['pick'])] + [(e, .8) for e in r['extra']]
+        for e, w in lst:
+            n = e['n']
+            if n in eqs and eid.get(n) in c['_usa']:
+                pts[n] = pts.get(n, 0) + max(w, .5) * sim(g)
+                quem.setdefault(n, [])
+                if g['id'] not in quem[n]: quem[n].append(g['id'])
+    top = sorted(pts, key=lambda n: -pts[n])[:5]
+    if top: c['ra'] = [{'n': n, 'q': len(quem[n]), 'ex': quem[n][0]} for n in top]
+print('sugestões do app', sum(1 for c in want if c.get('ra')))
 
 # ---------- fases dos eventos: número da fase e chefe, para achar no jogo ----------
 FASES = {}
@@ -368,7 +419,7 @@ with ThreadPoolExecutor(4) as ex: list(ex.map(dl, jobs))
 # ---------- write ----------
 if FALHAS or len(allc) < 500 or not eqlist:
     sys.exit('Coleta incompleta (%d falhas, %d personagens): nada foi escrito.' % (len(FALHAS), len(allc)))
-for c in want: tpt.update(c.pop('_tpt', {}))
+for c in want: tpt.update(c.pop('_tpt', {})); c.pop('_usa', None)
 lib = dict(
     tpt=tpt,
     teams=[dict(s=slug, n=tagmap.get(tag, slug), tag=tagmap.get(tag, slug)) for slug, tag in TEAMS],
@@ -376,7 +427,8 @@ lib = dict(
     tags={str(k): v for k, v in tagmap.items()},
     chars=[dict(id=c['id'], code=c['code'], n=c['name'], np=npt.get(c['id'], c['name']), f=c['form'], el=c['el'], r=c['rar'], ll=c['ll'], zk=c['zk'],
                 tags=c.get('tagn') or [tagmap.get(t, '') for t in c['tags'] if t in tagmap],
-                z=c.get('z'), zen=c.get('zen'), vt=vt.get(c['code'], {})) for c in want],
+                z=c.get('z'), zen=c.get('zen'), vt=vt.get(c['code'], {}),
+                **({'vx': xg[c['code']]} if c['code'] in xg else {}), **({'ra': c['ra']} if c.get('ra') else {})) for c in want],
     eq=eqs,
     index=[[c['id'], c['code'], c['name'], c['el'], npt.get(c['id'], c['name'])] for c in allc],
 )

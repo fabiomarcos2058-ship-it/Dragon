@@ -227,6 +227,9 @@ footer{color:#aeb4c2}
 .sg>span{min-width:0}.sg b{display:block;font-size:13.5px;line-height:1.2}.sg small{color:var(--soft);font-size:11.5px}
 .sg .pq{display:block;font-size:12px;line-height:1.3;margin-top:3px;padding-left:10px;position:relative}
 .sg .pq:before{content:'';position:absolute;left:0;top:.45em;width:5px;height:5px;background:var(--gold2)}
+.aviso-auto{background:#fff8e6;border:2px solid var(--gold2);border-radius:6px;padding:8px 10px;font-size:13px;line-height:1.4;margin:8px 0}
+.aviso-auto b{display:block;font-size:14px;margin-bottom:2px}
+.esr .sa{display:block;font-size:11px;color:#9a5b00;font-weight:600}
 .bn{display:block;width:100%;max-width:420px;height:auto;margin:5px 0 4px;border-radius:4px;border:1px solid #1f2229}
 .wr>div{min-width:0;flex:1}
 .wr .perm{background:#e4f3e8;color:#1c6b34;border-color:#9fd0ad}.wr .end{background:#6b7280;color:#fff;border-color:#6b7280}
@@ -463,7 +466,10 @@ function guideOf(t,all){if(t.g&&D.teams.some(x=>x.s===t.g))return t.g;
  let best=D.teams[0].s,bn=-1;D.teams.forEach(x=>{const n=all.filter(c=>c&&(c.tags.includes(x.tag)||c.vt[x.s])).length;if(n>bn){bn=n;best=x.s}});return best}
 const filled3=r=>r&&(r.must.length||r.pick.length);
 function recOf(c,g){if(filled3(c.vt[g]?.rec))return {r:c.vt[g].rec,from:g};
- const o=D.teams.find(x=>filled3(c.vt[x.s]?.rec));return o?{r:c.vt[o.s].rec,from:o.s}:{r:null,from:null}}
+ const o=D.teams.find(x=>filled3(c.vt[x.s]?.rec));if(o)return {r:c.vt[o.s].rec,from:o.s};
+ if(filled3(c.vx?.rec))return {r:c.vx.rec,from:'vx'};   // guia de outro time do dblvault
+ if(c.ra?.length)return {r:{must:[],pick:c.ra,extra:[]},from:'auto'};  // sugestão do app
+ return {r:null,from:null}}
 const roleOf=(c,g)=>c.vt[g]?.role||null;
 
 const team=()=>S.teams.find(t=>t.id===S.cur)||S.teams[0];
@@ -492,7 +498,7 @@ function shown(name,c){const e=D.eq[name];if(!e)return null;
 const top3=r=>r?[...r.must,...r.pick].slice(0,3):[];
 // Tipo de equipamento: Ouro, Único (moldura preta, melhor que Ouro), Platina ou Despertado.
 const FR=e=>/awaken/.test(e.fr)?['aw','Despertado']:e.fr==='unique'?['un','Único']:e.fr==='platinum'?['pl','Platina']:['gd','Ouro'];
-function eqView(name,c,all,label,cls,note){
+function eqView(name,c,all,label,cls,note,why){
  let e=D.eq[name];if(!e)return '';
  let gold=false;const ouro=e.base||null;
  if(S.gear==='gold'&&/awaken/.test(e.fr)){if(e.base&&eligible(c,e.base.who)){e=e.base;gold=true}else return `<div class="eq"><div class="eqt"><div class="fr aw"><img src="img/${esc(e.icon)}.webp" alt=""></div><div><span class="tag ${cls}">${label}</span><div class="eqn">${eqName(e)}</div></div></div><div class="tip">Só existe em versão Despertada para ele. Troque para "Com despertados" para ver.</div></div>`}
@@ -507,6 +513,7 @@ function eqView(name,c,all,label,cls,note){
   if(/\bmelee\b/.test(nn))tagsIn.push('Melee Type');if(/\branged\b/.test(nn))tagsIn.push('Ranged Type');if(/17&frieza/.test(nn))tagsIn.push('17&F');
   const met=tagsIn.length&&tagsIn.every(k=>all.some(o=>o&&o!==c&&(k==='17&F'?o.code==='DBL97-02L':o.tags.includes(k))));
   tip=`<div class="tip${met?' ok':''}">${met?'✔ Seu time atende: ':''}${esc(t)}</div>`}
+ if(why)tip+=`<div class="tip">${esc(why)}</div>`;
  return `<div class="eq${cls==='o'?' best':''}"><div class="eqt"><div class="fr ${FR(e)[0]}"><img src="img/${esc(e.icon)}.webp" alt="${esc(e.pt||e.n)}" loading="lazy"></div><div><span class="tag ${cls}">${label}</span><span class="tag ${FR(e)[0]}">${FR(e)[1]}</span><div class="eqn">${eqName(e)}</div>${e.who&&e.who.length?`<div class="get">Equipável: ${esc(whoTxt(e.whopt||e.who))}</div>`:''}</div></div>${gold?`<div class="tip">Versão ${FR(e)[1]} (sem despertar): mais fraca que a Despertada.</div>`:''}<div class="sl">${slots}</div>${tip}${whereView(e,gold?null:ouro,c)}</div>`;
 }
 
@@ -523,11 +530,12 @@ function render(){
  $('#eqLead').textContent=S.gear==='gold'?'Mostrando só equipamentos sem despertar. Toque num personagem para ver os detalhes. Os Despertados aparecem na versão normal quando ela existe para ele.':'Cada linha mostra os 3 equipamentos indicados para o personagem. Toque num personagem para ver os detalhes, os slots e onde pegar. A barrinha laranja nos slots indica a opção para manter quando você sortear.';
  if(eqSel>=filled.length)eqSel=0;
  $('#esum').innerHTML=filled.map((c,i)=>{const {r}=recOf(c,g);const l=top3(r);
-  return `<button class="esr" data-es="${i}" aria-pressed="${i===eqSel}" style="--el:var(--${esc(c.el)})"><img src="img/c${c.id}.webp" alt=""><span class="t"><b>${esc(cn(c))}</b><span class="ic">${l.length?l.map(x=>{const e=shown(x.n,c);return e?`<span class="${FR(e)[0]}" title="${esc(e.pt||e.n)}"><img src="img/${esc(e.icon)}.webp" alt="${esc(e.pt||e.n)}" loading="lazy"></span>`:''}).join(''):`<em>${roleOf(c,g)?'Banco (Zenkai): sem equipamento indicado':'Sem indicação nos guias'}</em>`}</span></span></button>`}).join('');
+  return `<button class="esr" data-es="${i}" aria-pressed="${i===eqSel}" style="--el:var(--${esc(c.el)})"><img src="img/c${c.id}.webp" alt=""><span class="t"><b>${esc(cn(c))}</b>${recOf(c,g).from==='auto'?'<small class="sa">Sugestão do app</small>':''}<span class="ic">${l.length?l.map(x=>{const e=shown(x.n,c);return e?`<span class="${FR(e)[0]}" title="${esc(e.pt||e.n)}"><img src="img/${esc(e.icon)}.webp" alt="${esc(e.pt||e.n)}" loading="lazy"></span>`:''}).join(''):`<em>${roleOf(c,g)?'Banco (Zenkai): sem equipamento indicado':'Sem indicação nos guias'}</em>`}</span></span></button>`}).join('');
  $('#eqs').innerHTML=filled.length?[filled[eqSel]].map(c=>{const {r,from}=recOf(c,g);
-  const body=r&&(r.must.length||r.pick.length)?`<div class="grp">Obrigatórios</div><div class="eqs">${r.must.map(e=>eqView(e.n,c,all,'Obrigatório','',e.note)).join('')}</div><div class="grp">3º equipamento: escolha 1 (do melhor para o pior)</div><div class="eqs">${r.pick.map((e,i)=>eqView(e.n,c,all,i?'Opção '+(i+1):'Melhor escolha',i?'g':'o',e.note)).join('')}</div>${r.extra.length?`<div class="grp">Outras boas opções, dependendo do time</div><div class="eqs">${r.extra.map(e=>eqView(e.n,c,all,'Alternativa','g',e.note)).join('')}</div>`:''}`
+  const body=from==='auto'?`<div class="aviso-auto"><b>Sugestão do app</b>Nenhum guia usa este personagem. Estes são os equipamentos que os guias mais indicam para personagens parecidos com ele (mesmas tags e mesmo tipo), e ele pode usar todos. Use como ponto de partida.</div><div class="eqs">${r.pick.map((e,i)=>{const ex=byId[e.ex];return eqView(e.n,c,all,'Sugestão '+(i+1),i?'g':'o','',`Indicado pelos guias para ${e.q>1?e.q+' personagens parecidos':'1 personagem parecido'}${ex?`, como ${cn(ex)} (${ex.code})`:''}.`)}).join('')}</div>`
+   :r&&(r.must.length||r.pick.length)?`<div class="grp">Obrigatórios</div><div class="eqs">${r.must.map(e=>eqView(e.n,c,all,'Obrigatório','',e.note)).join('')}</div><div class="grp">3º equipamento: escolha 1 (do melhor para o pior)</div><div class="eqs">${r.pick.map((e,i)=>eqView(e.n,c,all,i?'Opção '+(i+1):'Melhor escolha',i?'g':'o',e.note)).join('')}</div>${r.extra.length?`<div class="grp">Outras boas opções, dependendo do time</div><div class="eqs">${r.extra.map(e=>eqView(e.n,c,all,'Alternativa','g',e.note)).join('')}</div>`:''}`
    :`<div class="empty-msg">${roleOf(c,g)?'O guia usa este personagem no banco, pelo Zenkai, então não indica equipamentos para ele.':'Os guias ainda não indicam equipamentos para este personagem.'}</div>`;
-  const outro=r&&from!==g?`<div class="tip">Ele não está no guia ${esc(tName(g))}: recomendações do guia ${esc(tName(from))}.</div>`:'';
+  const outro=from==='vx'?`<div class="tip">Ele não está nos guias dos times do app: recomendações do guia ${esc(tg(c.vx.t))} do dblvault.</div>`:r&&from!=='auto'&&from!==g?`<div class="tip">Ele não está no guia ${esc(tName(g))}: recomendações do guia ${esc(tName(from))}.</div>`:'';
   return `<div class="ecard" style="--el:var(--${esc(c.el)})"><div class="ehead"><img src="img/c${c.id}.webp" alt=""><div><h3>${esc(cn(c))}</h3><div class="note">${esc(c.code)} · ${esc(c.tags.filter(x=>/Type$/.test(x)).map(tg).join(''))}</div></div></div>${outro}${body}</div>`}).join(''):'';
 }
 
