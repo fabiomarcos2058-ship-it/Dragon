@@ -314,19 +314,24 @@ for c in want:
     if c['code'] in vt or c['code'] in xg or not c.get('_usa'): continue
     meus = set(c.get('tagn', [])) - GEN
     def sim(g): return len(meus & (set(g.get('tagn', [])) - GEN)) + (3 if estilo(g) == estilo(c) else 0)
-    perto = sorted(guiados, key=lambda x: -sim(x[0]))[:12]
+    ordem = sorted(guiados, key=lambda x: -sim(x[0]))
     pts, quem = {}, {}
-    for g, r in perto:
+    for k, (g, r) in enumerate(ordem):
+        perto = k < 12  # os 12 mais parecidos valem muito mais; os outros só desempatam e completam a lista
         lst = [(e, 3) for e in r['must']] + [(e, 2.5 - i * .4) for i, e in enumerate(r['pick'])] + [(e, .8) for e in r['extra']]
         for e, w in lst:
             n = e['n']
             if n in eqs and eid.get(n) in c['_usa']:
-                pts[n] = pts.get(n, 0) + max(w, .5) * sim(g)
+                pts[n] = pts.get(n, 0) + max(w, .5) * sim(g) * (1 if perto else .02)
                 quem.setdefault(n, [])
-                if g['id'] not in quem[n]: quem[n].append(g['id'])
-    top = sorted(pts, key=lambda n: -pts[n])[:5]
-    if top: c['ra'] = [{'n': n, 'q': len(quem[n]), 'ex': quem[n][0]} for n in top]
-print('sugestões do app', sum(1 for c in want if c.get('ra')))
+                if g['id'] not in quem[n] and perto: quem[n].append(g['id'])
+    def tipo(n): f = eqs[n]['fr']; return 'u' if 'unique' in f else 'g' if 'gold' in f else None
+    ra = []
+    for k in ('u', 'g'):  # 3 Únicos e 3 Ouro
+        ra += [{'n': n, 'k': k, 'q': len(quem[n]), **({'ex': quem[n][0]} if quem[n] else {})}
+               for n in sorted((n for n in pts if tipo(n) == k), key=lambda n: -pts[n])[:3]]
+    if ra: c['ra'] = ra
+print('sugestões do app', sum(1 for c in want if c.get('ra')), 'com 3+3:', sum(1 for c in want if len(c.get('ra', [])) == 6))
 
 # ---------- fases dos eventos: número da fase e chefe, para achar no jogo ----------
 FASES = {}

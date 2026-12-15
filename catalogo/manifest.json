@@ -1,9 +1,9 @@
 {
- "versao": "1a72ee390022",
- "gerado": "2026-12-15T01:42:20Z",
+ "versao": "e66805541fe3",
+ "gerado": "2026-12-15T01:50:17Z",
  "data": "2026-12-14",
- "conteudo": "63b732c210baf8aca3cde91b701794c263a507adb07bd3a019ee82a686235721",
- "novidades": "Agora o app tem todos os personagens Ultra e Legends Limited do jogo, com buffs e equipamentos.",
+ "conteudo": "34bbc428a936c48ffff8d265158a781d27cd4877aa8c973c14348fa6470730e0",
+ "novidades": "Personagens sem guia agora mostram os 3 melhores equipamentos Únicos e os 3 melhores Ouro para eles.",
  "exe": {
   "versao": 5,
   "sha256": "0f2ac11f6138cae2a42d50aa255f134c05de74f4ff0e42d28ef0c737281aba58"
@@ -13,7 +13,7 @@
   "sha256": "1cea20da246a01e0717873a8396559c5167d2d6829b6edcf41d666e890ecf376"
  },
  "arquivos": {
-  "data.js": "e5209463d091ffbc06e9f7e623c891e6f74e87e39e5058257147cc16b412626a",
+  "data.js": "fe86ed407f92f4ef543627ad331b2d01be35820fbb130dc6d7da011daab4b355",
   "img/EqIco_1015.webp": "58c6c9bd8d9d2ed7c4cdc745952a68cf32e13c7c83d124acfc61bae8a65db0bb",
   "img/EqIco_1060.webp": "fd769e94b870f9d701bd9ed11bbe73fb6c87fb980fe7da47013d165a5163f92a",
   "img/EqIco_1068.webp": "6c8d43916a1fc822dcd6315e69fafa10d12b37cbed7cd1ea64431ff807460700",
@@ -727,7 +727,7 @@
   "img/m_Cmn_icnEMedal_Flagment_1L.webp": "e8f82a3317ab3c0eff353be369753bdc7636f768588549cb5014ba985817368a",
   "img/m_Cmn_icnMedal_KizunaL.webp": "ec8f894378242022ed136aa7ba7055bce1ca96ccb493847633b74c3012b62350",
   "img/m_Cmn_icnMedal_RushL.webp": "08ee92fcf4bef0ae834125d3342440f5c372684b8c28c12f5dc0e16858f1aa77",
-  "index.html": "20acc0a7ec345de9bde83d39d385fa6ac6e13841be356ee26be1fff4a3342f7c"
+  "index.html": "bf9d27a74f598fcf9428defa51e03840e9bf80beba9e843d2413da43de045f78"
  },
  "personagens": {
   "DBL102-02L": "Majin Vegeta",
