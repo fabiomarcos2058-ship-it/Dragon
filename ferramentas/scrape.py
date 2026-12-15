@@ -2,7 +2,7 @@
 Depois: python zparse.py catalogo/data.json  e  python montar_catalogo.py
 Com DBL_CACHE=1 guarda as páginas em ferramentas/cache (só para testes locais).
 Se alguma página falhar, sai com erro e não escreve nada.
-Build the DBL team-helper library: characters (Universe Rep first), vault equipment picks, equipment details, images."""
+Build the DBL team-helper library: characters of the teams plus every Ultra and Legends Limited, vault equipment picks, equipment details, images."""
 import re, json, html, os, sys, urllib.request, time
 from concurrent.futures import ThreadPoolExecutor
 
@@ -122,7 +122,10 @@ with ThreadPoolExecutor(1) as ex:  # um por vez: o dblvault limita acessos
 # ---------- character details ----------
 bycode = {c['code']: c for c in allc}
 team_tags = {tag for _, tag in TEAMS}
-want = [c for c in allc if team_tags & set(c['tags']) or c['code'] in vt]
+# também todos os Ultra e Legends Limited do jogo (LL antigos têm a marca lf; os novos são raridade LEGEND)
+def topo(c): return c['ll'] or c['rar'] in ('ULTRA', 'LEGEND')
+want = [c for c in allc if team_tags & set(c['tags']) or c['code'] in vt or topo(c)]
+print('Ultra e LL', sum(map(topo, allc)), 'fora dos times', sum(1 for c in want if topo(c) and not team_tags & set(c['tags']) and c['code'] not in vt))
 print('library chars', len(want))
 
 def clean(t):
@@ -157,6 +160,8 @@ with ThreadPoolExecutor(4) as ex:
 GUIAS_EXTRA = ('fusion-warrior,saiyan,sagas-from-the-movies,future,lineage-of-evil,majin-buu-saga-z,powerful-opponent,'
                'regeneration,frieza-force,android,saiyan-saga-z,daima,dragon-ball,game-originals,super-warrior').split(',')
 slug_tag = {re.sub(r'[^a-z0-9]+', '-', v.lower()).strip('-'): v for v in tagmap.values()}
+slug_tag.update({'dragon-ball': 'Dragon Ball Saga', 'game-originals': 'Game Originals', 'majin-buu-saga-z': 'Majin Buu Saga (Z)',
+                 'sagas-from-the-movies': 'Sagas From the Movies', 'saiyan-saga-z': 'Saiyan Saga (Z)'})  # episódios, não tags
 semguia = {c['code'] for c in want} - set(vt)
 xg, jobs_x = {}, []
 for slug in GUIAS_EXTRA:

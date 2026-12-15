@@ -8,7 +8,7 @@ def stats_of(s):
     except (ValueError, KeyError): return []  # formato desconhecido: ignora a linha
 
 def _stats_of(s):
-    s = s.strip().rstrip('.')
+    s = re.sub(r'\b(Attack|Defense) and (Attack|Defense)\b', r'\1 & \2', s.strip().rstrip('.'))  # "Attack and Defense" = "Attack & Defense"
     if re.search(r'health', s, re.I) and '&' not in s: return ['hp']
     parts = [re.sub(r'\b(base|max)\b', '', p, flags=re.I).split() for p in s.split('&')]
     parts = [p for p in parts if p]
