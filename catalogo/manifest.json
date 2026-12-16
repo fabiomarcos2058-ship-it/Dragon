@@ -1,9 +1,9 @@
 {
- "versao": "a9590f833c2d",
- "gerado": "2026-12-16T04:56:47Z",
+ "versao": "93ed9b65b684",
+ "gerado": "2026-12-16T20:07:43Z",
  "data": "2026-12-16",
- "conteudo": "b8ba592edbd7f58c4dd6ce5f40c3d669375694980641cb64127a880e6e7b8789",
- "novidades": "Catálogo atualizado: recomendações e textos revisados.",
+ "conteudo": "904786a45a61199a528a88ff7501121bbf79dbb3fa4b3df468159f798bd54810",
+ "novidades": "Catálogo atualizado: 1 equipamento novo.",
  "exe": {
   "versao": 5,
   "sha256": "0f2ac11f6138cae2a42d50aa255f134c05de74f4ff0e42d28ef0c737281aba58"
@@ -13,7 +13,7 @@
   "sha256": "1cea20da246a01e0717873a8396559c5167d2d6829b6edcf41d666e890ecf376"
  },
  "arquivos": {
-  "data.js": "ea9f31bd987c9fd56e5b46c4b3f40df5b26abfbab4173c7d9e2a3e7ef0aab879",
+  "data.js": "0147b474099446531824046328c313ae3fb3b227cc1ce027cd614024d562143c",
   "img/EqIco_1015.webp": "58c6c9bd8d9d2ed7c4cdc745952a68cf32e13c7c83d124acfc61bae8a65db0bb",
   "img/EqIco_1060.webp": "fd769e94b870f9d701bd9ed11bbe73fb6c87fb980fe7da47013d165a5163f92a",
   "img/EqIco_1068.webp": "6c8d43916a1fc822dcd6315e69fafa10d12b37cbed7cd1ea64431ff807460700",
@@ -84,6 +84,7 @@
   "img/EqIco_1551.webp": "9cc60c703622cbec4bcc10dc1ccd8c7f568b40ae3d09b9af2bc3b63a93dfc190",
   "img/EqIco_1555.webp": "7bd7f9acf8405145e43ceb020aed688027f66144dc1c8e135166101f3857b69a",
   "img/EqIco_1559.webp": "df06e09b3423360e8df5fec6627b4b107c50dbb291c2f6b1741575afa2c11b52",
+  "img/EqIco_1572.webp": "ee9895df702798933b7056240448fb31a733b5b27a3eeab0a7077b93edda22e7",
   "img/EqIco_1574.webp": "b849ed7bf7f086436a71d639e9e7c0c73e8276a94aa24829412fb2180a7a02de",
   "img/EqIco_1580.webp": "4cebfad4b2a27e816d1fa1c75ba7c88647b2c73b715330c5a6707267275e68e6",
   "img/EqIco_1582.webp": "0e2a4524ff700a2f1ca6f1fc0021f2d9cabf6c634497dcd6b9ac09f91cbe777b",
@@ -252,7 +253,6 @@
   "img/EqIco_32014.webp": "40339a2cc92da5ac9d816f63e64b7cd24e0cd039fb3827053289d7b331d14524",
   "img/b_medal_list_22_ptbr.webp": "aa1ab1622e3fedcae65ae5975988cfd3a643cf40fedcd9eaea1bac55fe8e7a2f",
   "img/b_medal_list_40182_ptbr.webp": "7501c81a3c06f3c4a960ef9dc11a05f2f58493c4e21f89def331054013776f0e",
-  "img/b_medal_list_61321_ptbr.webp": "08624f8daa7735b48e85be09723d4bb6f0e174016f7098bd73525b538cfe5823",
   "img/b_medal_list_61324_ptbr.webp": "06208462eee629cd26ab0af1fa812984d864cce3ff29a8823cf0d44247eaf83b",
   "img/b_medal_list_70002_ptbr.webp": "9fcc133b578eda1365bc451ae1f12100863d4558f2f717f7b117ae54c211ed46",
   "img/b_mission_elist_2025112101.webp": "cd711947b9b0522a740ac4b6b71c4154a78b4149728a862aaca6482b7f2e325f",
@@ -1284,6 +1284,7 @@
   "This way, buddy",
   "To the Tournament of Power",
   "Too Bad, #16",
+  "Turles!!",
   "ULTRA!! - Buu: Kid",
   "ULTRA!! - Golden Frieza",
   "ULTRA!! - Super Gogeta",
@@ -1349,7 +1350,6 @@
   "[Awakened] Hraaaah...! Haaah!",
   "[Awakened] Hurry up and die!",
   "[Awakened] I can feel it. Share your power with me!",
-  "[Awakened] I have the power of nature inside!",
   "[Awakened] I only need a minute! One minute, that's all!",
   "[Awakened] I want to fight!",
   "[Awakened] I'll give it my best!",
