@@ -1,9 +1,9 @@
 {
- "versao": "e66805541fe3",
- "gerado": "2026-12-15T01:50:17Z",
- "data": "2026-12-14",
- "conteudo": "34bbc428a936c48ffff8d265158a781d27cd4877aa8c973c14348fa6470730e0",
- "novidades": "Personagens sem guia agora mostram os 3 melhores equipamentos Únicos e os 3 melhores Ouro para eles.",
+ "versao": "a9590f833c2d",
+ "gerado": "2026-12-16T04:56:47Z",
+ "data": "2026-12-16",
+ "conteudo": "b8ba592edbd7f58c4dd6ce5f40c3d669375694980641cb64127a880e6e7b8789",
+ "novidades": "Catálogo atualizado: recomendações e textos revisados.",
  "exe": {
   "versao": 5,
   "sha256": "0f2ac11f6138cae2a42d50aa255f134c05de74f4ff0e42d28ef0c737281aba58"
@@ -13,7 +13,7 @@
   "sha256": "1cea20da246a01e0717873a8396559c5167d2d6829b6edcf41d666e890ecf376"
  },
  "arquivos": {
-  "data.js": "fe86ed407f92f4ef543627ad331b2d01be35820fbb130dc6d7da011daab4b355",
+  "data.js": "ea9f31bd987c9fd56e5b46c4b3f40df5b26abfbab4173c7d9e2a3e7ef0aab879",
   "img/EqIco_1015.webp": "58c6c9bd8d9d2ed7c4cdc745952a68cf32e13c7c83d124acfc61bae8a65db0bb",
   "img/EqIco_1060.webp": "fd769e94b870f9d701bd9ed11bbe73fb6c87fb980fe7da47013d165a5163f92a",
   "img/EqIco_1068.webp": "6c8d43916a1fc822dcd6315e69fafa10d12b37cbed7cd1ea64431ff807460700",
