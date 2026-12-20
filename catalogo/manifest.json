@@ -1,8 +1,8 @@
 {
- "versao": "a4e3a877a96c",
- "gerado": "2026-12-19T15:39:58Z",
- "data": "2026-12-19",
- "conteudo": "a515735f061001e964571ad2c6dbe1c8e32ab4d368e02c83c88ef1611bf921b4",
+ "versao": "4a95f3007ee3",
+ "gerado": "2026-12-20T15:53:08Z",
+ "data": "2026-12-20",
+ "conteudo": "8f135623bc5ee1917692c8b9df9583a61c28abe88afb9b8243f9cc6c71d880d8",
  "novidades": "Catálogo atualizado: recomendações e textos revisados.",
  "exe": {
   "versao": 5,
@@ -13,7 +13,7 @@
   "sha256": "1cea20da246a01e0717873a8396559c5167d2d6829b6edcf41d666e890ecf376"
  },
  "arquivos": {
-  "data.js": "2ae416fdf7b0b3f569d841f4258048f2a96deceff27a39f528588fb7c905d926",
+  "data.js": "53be40661adc57f0ec80ec57e3df2dbd915b8fe0ff70958b157e748dec3ad93b",
   "img/EqIco_1015.webp": "58c6c9bd8d9d2ed7c4cdc745952a68cf32e13c7c83d124acfc61bae8a65db0bb",
   "img/EqIco_1068.webp": "6c8d43916a1fc822dcd6315e69fafa10d12b37cbed7cd1ea64431ff807460700",
   "img/EqIco_1089.webp": "35ce6d8be1ade0ff01886526b4dd3a749b6b1b9b8f396989690a9caac153a4f2",
