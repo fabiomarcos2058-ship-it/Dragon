@@ -1,9 +1,9 @@
 {
- "versao": "46bf33b811f9",
- "gerado": "2026-12-21T20:03:21Z",
- "data": "2026-12-21",
- "conteudo": "29ceacedd36152c80af58bc776cc5926c76a0bfbe4a8ee3478f761be684338a7",
- "novidades": "Catálogo atualizado: 6 equipamentos novos.",
+ "versao": "c967bc4309ea",
+ "gerado": "2026-12-22T17:47:29Z",
+ "data": "2026-12-22",
+ "conteudo": "85f6720ca47f887251d3a4af248d6198e2485bcb1aaccba4749dfa61c04c7657",
+ "novidades": "Catálogo atualizado: recomendações e textos revisados.",
  "exe": {
   "versao": 5,
   "sha256": "0f2ac11f6138cae2a42d50aa255f134c05de74f4ff0e42d28ef0c737281aba58"
@@ -13,7 +13,7 @@
   "sha256": "1cea20da246a01e0717873a8396559c5167d2d6829b6edcf41d666e890ecf376"
  },
  "arquivos": {
-  "data.js": "a46ba7cd882e04b351cc680b74754458abead7020c264ae5eea571e51b025dd5",
+  "data.js": "f5194764ec2b2227bcbbcb8215907e7eddea92dd12312f750f9926f03c251031",
   "img/EqIco_1015.webp": "58c6c9bd8d9d2ed7c4cdc745952a68cf32e13c7c83d124acfc61bae8a65db0bb",
   "img/EqIco_1068.webp": "6c8d43916a1fc822dcd6315e69fafa10d12b37cbed7cd1ea64431ff807460700",
   "img/EqIco_1089.webp": "35ce6d8be1ade0ff01886526b4dd3a749b6b1b9b8f396989690a9caac153a4f2",
