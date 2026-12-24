@@ -1,9 +1,9 @@
 {
- "versao": "16f9a78af48a",
- "gerado": "2026-12-23T17:36:07Z",
- "data": "2026-12-23",
- "conteudo": "2f76ad825baf514e1ceb74f48bf73b7a79aa7a54686ba8f976cf2f99c5c0999a",
- "novidades": "Catálogo atualizado: 1 personagem novo: Super Saiyan 4 Goku; 6 equipamentos novos.",
+ "versao": "a1d98c51779b",
+ "gerado": "2026-12-24T17:30:36Z",
+ "data": "2026-12-24",
+ "conteudo": "1fd2787473e11f7c2d28409cfb296a10e78d0507a49773ba136bdf3dc1144521",
+ "novidades": "Catálogo atualizado: recomendações e textos revisados.",
  "exe": {
   "versao": 5,
   "sha256": "0f2ac11f6138cae2a42d50aa255f134c05de74f4ff0e42d28ef0c737281aba58"
@@ -13,7 +13,7 @@
   "sha256": "1cea20da246a01e0717873a8396559c5167d2d6829b6edcf41d666e890ecf376"
  },
  "arquivos": {
-  "data.js": "906c3da75add4f95252b2e8e9ae4f39af7ae9412f4785151ea6571c17b867092",
+  "data.js": "1f1c7f77529c8475d1d4074ac37726412f32eb40453a8e668462d93c66d12265",
   "img/EqIco_1015.webp": "58c6c9bd8d9d2ed7c4cdc745952a68cf32e13c7c83d124acfc61bae8a65db0bb",
   "img/EqIco_1068.webp": "6c8d43916a1fc822dcd6315e69fafa10d12b37cbed7cd1ea64431ff807460700",
   "img/EqIco_1089.webp": "35ce6d8be1ade0ff01886526b4dd3a749b6b1b9b8f396989690a9caac153a4f2",
