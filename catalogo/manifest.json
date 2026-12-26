@@ -1,9 +1,9 @@
 {
- "versao": "cb8ee610200f",
- "gerado": "2026-12-25T17:25:01Z",
- "data": "2026-12-25",
- "conteudo": "515d75c9d845e09b0846b3aab2c643ed0028b4653b5be6a7cf4405b323afbda5",
- "novidades": "Catálogo atualizado: recomendações e textos revisados.",
+ "versao": "85ee1baa7206",
+ "gerado": "2026-12-26T16:38:03Z",
+ "data": "2026-12-26",
+ "conteudo": "0ff49f286ac09b707814676d9e2c582962fa2adbca1813915577ce08f7c6959b",
+ "novidades": "Catálogo atualizado: 1 equipamento novo.",
  "exe": {
   "versao": 5,
   "sha256": "0f2ac11f6138cae2a42d50aa255f134c05de74f4ff0e42d28ef0c737281aba58"
@@ -13,7 +13,7 @@
   "sha256": "1cea20da246a01e0717873a8396559c5167d2d6829b6edcf41d666e890ecf376"
  },
  "arquivos": {
-  "data.js": "5db91bf41b2a5e85b7f1911b49e7c94e2447bd4c93f6649e2ae0fdaf12ce78ca",
+  "data.js": "d142d232d963a62eb7ae91442f88cc078fa655527b0f8d31fffffc26c741adf8",
   "img/EqIco_1015.webp": "58c6c9bd8d9d2ed7c4cdc745952a68cf32e13c7c83d124acfc61bae8a65db0bb",
   "img/EqIco_1068.webp": "6c8d43916a1fc822dcd6315e69fafa10d12b37cbed7cd1ea64431ff807460700",
   "img/EqIco_1089.webp": "35ce6d8be1ade0ff01886526b4dd3a749b6b1b9b8f396989690a9caac153a4f2",
@@ -36,6 +36,7 @@
   "img/EqIco_1271.webp": "0c1926496d4808483fe2412b936003f0921f0d82e6e3c19761fff4dcedf89103",
   "img/EqIco_1280.webp": "74cbf7099b16c5b000a5dbe66edf2978a4902b04b18ab6e2c5171f0bb408bb66",
   "img/EqIco_1287.webp": "15f5d0617fc69a83e685549eabf5fe3d8908da7c6c1f7d7db6391e68021ff07f",
+  "img/EqIco_1288.webp": "f57f11650cbd1949b2c741c33c21e34797be07e3e9e259ef92fdc50a3f79825b",
   "img/EqIco_1291.webp": "265918a9290030773931290fad83b668bdc7804bf6fb9b4fc44e230a32ff2bb8",
   "img/EqIco_1295.webp": "a3f4c7798916a4c53983781e7c34cb479da5cdde5322fc5adfdc22100906aa29",
   "img/EqIco_1299.webp": "854d426f600605b00a585b16e8cc409e6d280ded6a6550809de83a2a17110b62",
@@ -1353,6 +1354,7 @@
   "[Awakened] Trunks, stay back!",
   "[Awakened] Useless against my Super Saiyan Blue form!",
   "[Awakened] Well... You made quite a mess!",
+  "[Awakened] What an amazing power level.",
   "[Awakened] Worship me! Give praise unto me!",
   "[Awakened] Y-You will pay...",
   "[Awakened] Yaaaah!!",
