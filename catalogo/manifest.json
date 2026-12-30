@@ -1,9 +1,9 @@
 {
- "versao": "274a751b7be4",
- "gerado": "2026-12-29T18:18:41Z",
- "data": "2026-12-29",
- "conteudo": "d3b16aa6cf1d257873f907d3b69ceea3d82114d7535188041b65ff281ccbfeca",
- "novidades": "Catálogo atualizado: recomendações e textos revisados.",
+ "versao": "2f7a80b69f32",
+ "gerado": "2026-12-30T18:52:59Z",
+ "data": "2026-12-30",
+ "conteudo": "7f298d141d70c879ecbd5e204ac5a726ecc2b74f031f5a09f9c3d56c316708f3",
+ "novidades": "Catálogo atualizado: 2 equipamentos novos.",
  "exe": {
   "versao": 5,
   "sha256": "0f2ac11f6138cae2a42d50aa255f134c05de74f4ff0e42d28ef0c737281aba58"
@@ -13,8 +13,9 @@
   "sha256": "1cea20da246a01e0717873a8396559c5167d2d6829b6edcf41d666e890ecf376"
  },
  "arquivos": {
-  "data.js": "84cbba0412e0e0b252f6966297020035bfd8c7551d2a182616cbbf681ebaa4f3",
+  "data.js": "46a82881dfa5a39b1d1f17eceffb92e9b59ac34e44a27d1c9ff0ebe131588dc6",
   "img/EqIco_1015.webp": "58c6c9bd8d9d2ed7c4cdc745952a68cf32e13c7c83d124acfc61bae8a65db0bb",
+  "img/EqIco_1060.webp": "fd769e94b870f9d701bd9ed11bbe73fb6c87fb980fe7da47013d165a5163f92a",
   "img/EqIco_1068.webp": "6c8d43916a1fc822dcd6315e69fafa10d12b37cbed7cd1ea64431ff807460700",
   "img/EqIco_1089.webp": "35ce6d8be1ade0ff01886526b4dd3a749b6b1b9b8f396989690a9caac153a4f2",
   "img/EqIco_1109.webp": "c5986467cca19787b0621f23b12cd23f669679c76c393338647455ccf73ed80e",
@@ -136,6 +137,7 @@
   "img/EqIco_1864.webp": "711597d7f1d9adb2cfa2b283bb5e791e9d8c978107e5c853e097f67a86fe3fb6",
   "img/EqIco_1870.webp": "7e0fbae38cce8d7b59cefc10ce60cfaf81973612960f068956f833ccd1402ba5",
   "img/EqIco_1871.webp": "e84b42ba0a763ffccebe5a5dd1583676471fbeb6ad4072a7ed97d9c66feeb698",
+  "img/EqIco_1872.webp": "0147303722ddfb5db0b9a5f9e9207270ef5d31d547a4d0e7b81294538191547d",
   "img/EqIco_1873.webp": "7e7247cd9076eaa05a6026e3400a64e6426d327a5780ff9b703899d7b3a8f035",
   "img/EqIco_1874.webp": "e545a3532e0bf724005ee9eb482f9683a0c4bbaed7a511c36ae9847da71a7f64",
   "img/EqIco_1882.webp": "ab4e788c87859bb8a60d6628751c4e88992c1e991472a6852beda068918c3dc8",
@@ -241,7 +243,6 @@
   "img/EqIco_32014.webp": "40339a2cc92da5ac9d816f63e64b7cd24e0cd039fb3827053289d7b331d14524",
   "img/b_medal_list_22_ptbr.webp": "aa1ab1622e3fedcae65ae5975988cfd3a643cf40fedcd9eaea1bac55fe8e7a2f",
   "img/b_medal_list_40182_ptbr.webp": "7501c81a3c06f3c4a960ef9dc11a05f2f58493c4e21f89def331054013776f0e",
-  "img/b_medal_list_61324_ptbr.webp": "06208462eee629cd26ab0af1fa812984d864cce3ff29a8823cf0d44247eaf83b",
   "img/b_medal_list_61325_ptbr.webp": "094d3a40fa2ac9cab452daba26baa1f8d3e270551447c5466858b979f282a560",
   "img/b_medal_list_70002_ptbr.webp": "9fcc133b578eda1365bc451ae1f12100863d4558f2f717f7b117ae54c211ed46",
   "img/b_mission_elist_2025112101.webp": "cd711947b9b0522a740ac4b6b71c4154a78b4149728a862aaca6482b7f2e325f",
@@ -1162,6 +1163,7 @@
   "Don't screw with me!",
   "Don't you dare interfere!",
   "Dragon Fist!",
+  "Earth's Energy",
   "Even if I have to do it with my own two hands...!",
   "Face of Fury",
   "Fighting Against Despair!!",
@@ -1320,6 +1322,7 @@
   "[Awakened] Come on! Let's keep this fight going!",
   "[Awakened] Daaad!",
   "[Awakened] Dad...?",
+  "[Awakened] Don't Interfere!",
   "[Awakened] Don't you dare interfere!",
   "[Awakened] Explosive Clash",
   "[Awakened] Frenzied Power",
